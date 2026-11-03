@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}</style>
+<title>Dela Brand System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+/* Layout: a single editorial column (max 1120px) of full-width bands; hero splits text and the animated symbol, the rest are grids that stack on phones. */
+:root {
+  --rosa: #E0457B; --coral: #FF6B4A; --lilas: #A98BFF; --ameixa: #2A0E1F; --blush: #F9E3EA;
+  --ok: #1D6A86; --ok-soft: #DFF0F6; --warn: #8F5400; --warn-soft: #FBEBCF; --danger: #B42318; --danger-soft: #FBE1E1; --on-danger: #FFFFFF;
+  --bg: #FBF6F4; --bg2: #F9E3EA; --surface: #FFFFFF; --ink: #2A0E1F; --ink-soft: #75566A;
+  --line: rgba(42,14,31,.12); --eyebrow: #B0194F; --accent: #C8235F; --on-accent: #FFFFFF; --code: #2A0E1F; --code-ink: #FBEFF3;
+  --orb: .55; --knock: #FBF6F4;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r-md: 16px; --r-lg: 24px; --r-xl: 36px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #170A12; --bg2: #24111C; --surface: #24111C; --ink: #FBEFF3; --ink-soft: #C7AEBB;
+  --line: rgba(255,255,255,.12); --eyebrow: #FF8FB3; --accent: #FF7AA6; --on-accent: #2A0E1F; --code: #0F060C; --code-ink: #FBEFF3;
+  --ok: #7CCFEA; --ok-soft: #173640; --warn: #F2C066; --warn-soft: #3D2C0F; --danger: #FF8A80; --danger-soft: #4A1518; --on-danger: #2A0E1F;
+  --orb: .35; --knock: #170A12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #170A12; --bg2: #24111C; --surface: #24111C; --ink: #FBEFF3; --ink-soft: #C7AEBB;
+  --line: rgba(255,255,255,.12); --eyebrow: #FF8FB3; --accent: #FF7AA6; --on-accent: #2A0E1F; --code: #0F060C; --code-ink: #FBEFF3;
+  --ok: #7CCFEA; --ok-soft: #173640; --warn: #F2C066; --warn-soft: #3D2C0F; --danger: #FF8A80; --danger-soft: #4A1518; --on-danger: #2A0E1F;
+  --orb: .35; --knock: #170A12; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font: 600 12px/16px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--eyebrow); }
+.display { font-family: var(--display); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 560; letter-spacing: -.02em; }
+.grad { background: linear-gradient(100deg, var(--rosa), var(--coral) 55%, var(--lilas)); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; font-weight: 420; padding-right: .06em; }
+:where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Header */
+.top { position: relative; z-index: 2; }
+.hero .top .wrap { display: flex; grid-template-columns: none; padding-block: 22px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+.brand svg { height: 30px; width: auto; display: block; }
+.brand .tag { font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); padding-left: 14px; border-left: 1px solid var(--line); }
+.switch { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.switch button { border: 0; background: transparent; color: var(--ink-soft); font: 600 13px/1 var(--sans); padding: 10px 14px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: var(--orb); pointer-events: none; }
+.hero::before { width: 520px; height: 520px; right: -120px; top: -160px; background: var(--rosa); }
+.hero::after { width: 420px; height: 420px; left: -180px; bottom: -200px; background: var(--lilas); }
+.hero > .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-block: 48px 96px; }
+.hero h1 { font-size: clamp(40px, 7.4vw, 92px); line-height: .98; margin-top: 18px; overflow-wrap: break-word; }
+.hero .lead { margin-top: 28px; max-width: 34em; font-size: 18px; line-height: 1.65; color: var(--ink-soft); }
+.hero .lead em { color: var(--ink); }
+.rule { margin-top: 44px; display: grid; grid-template-columns: 4px 1fr; gap: 0 20px; }
+.rule::before { content: ""; grid-row: span 2; border-radius: 4px; background: linear-gradient(var(--rosa), var(--coral), var(--lilas)); }
+.rule .eyebrow { color: var(--ink-soft); }
+.rule h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; margin-top: 6px; }
+.mark { justify-self: center; width: min(100%, 380px); }
+.mark svg { width: 100%; height: auto; display: block; }
+.mark .a { stroke-dasharray: 100; stroke-dashoffset: 0; animation: draw .9s var(--ease) both; }
+.mark .a1 { animation-delay: .32s; } .mark .a2 { animation-delay: .16s; } .mark .a3 { animation-delay: 0s; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* Sections */
+section.band { padding-block: 88px; border-top: 1px solid var(--line); }
+section.alt { background: var(--bg2); }
+.head { display: grid; gap: 12px; margin-bottom: 44px; max-width: 760px; }
+.head h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; }
+.head p { color: var(--ink-soft); font-size: 17px; max-width: 40em; }
+.head p em { color: var(--ink); }
+
+/* Colors */
+.colors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.color { border-radius: var(--r-xl); overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.swatch { height: 200px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ameixa); }
+.swatch .num { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.swatch .hex { font: 600 30px/1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.color .body { padding: 22px; display: grid; gap: 10px; }
+.color h3 { font: 560 30px/1.05 var(--display); font-variation-settings: "SOFT" 100; }
+.color .role { font-weight: 650; color: var(--eyebrow); }
+.color .txt { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.specs { margin-top: 6px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; padding-top: 14px; border-top: 1px solid var(--line); }
+.specs dt { color: var(--ink-soft); }
+.specs dd { margin: 0; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* Map */
+.map { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.map-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; padding: 20px 24px; border-top: 1px solid var(--line); align-items: center; }
+.map-row:first-child { border-top: 0; }
+.map-row.th { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); }
+.dot { display: inline-flex; align-items: center; gap: 12px; font-weight: 650; }
+.dot i { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.map-row span { color: var(--ink-soft); }
+
+/* Rules */
+.rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.rulecard { border-radius: var(--r-xl); padding: 32px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.rulecard.brandside { background: var(--ameixa); color: #FBEFF3; position: relative; overflow: hidden; }
+.rulecard.brandside::after { content: ""; position: absolute; width: 320px; height: 320px; right: -110px; bottom: -150px; border-radius: 50%; background: radial-gradient(circle, var(--rosa), transparent 70%); opacity: .55; }
+.rulecard.product { background: var(--surface); border: 1px solid var(--line); }
+.rulecard .pill { justify-self: start; font: 600 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
+.brandside .pill { background: linear-gradient(100deg, var(--rosa), var(--coral)); color: var(--ameixa); }
+.product .pill { background: var(--bg2); color: var(--eyebrow); }
+.rulecard h3 { font: 560 34px/1.05 var(--display); font-variation-settings: "SOFT" 100; position: relative; z-index: 1; }
+.rulecard .sub { font-size: 14px; opacity: .75; position: relative; z-index: 1; }
+.rulecard p.txt { position: relative; z-index: 1; font-size: 15px; line-height: 1.65; }
+.brandside p.txt { color: #E9D6DF; }
+.product p.txt { color: var(--ink-soft); }
+.tenpct { margin-top: 8px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.tenpct i { height: 10px; border-radius: 999px; background: var(--bg2); }
+.tenpct i:first-child { background: var(--accent); }
+
+/* Wordmark */
+.wm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.wmcard { border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); overflow: hidden; min-width: 0; }
+.wmcard .stage { height: 150px; display: grid; place-items: center; padding: 24px; }
+.wmcard .stage svg { height: 54px; width: auto; max-width: 100%; }
+.wmcard .meta { padding: 18px 20px; display: grid; gap: 6px; border-top: 1px solid var(--line); }
+.wmcard .meta b { font-size: 15px; }
+.wmcard .meta span { color: var(--ink-soft); font-size: 14px; }
+.badge { justify-self: start; font: 600 11px/1 var(--mono); padding: 6px 8px; border-radius: 8px; background: var(--ok-soft); color: var(--ok); }
+.never { margin-top: 20px; border-radius: var(--r-lg); padding: 24px 28px; background: var(--danger-soft); display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: start; }
+.never .x { grid-row: span 2; display: flex; gap: 8px; }
+.never .x svg { height: 34px; width: auto; }
+.never b { color: var(--danger); font-size: 16px; }
+.never p { color: var(--ink); font-size: 15px; }
+
+/* Applications */
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.app { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.app .stage { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 22px; }
+.app .stage svg { width: 82%; height: auto; }
+.app .meta { padding: 16px 18px; display: grid; gap: 4px; }
+.app .meta small { font: 600 11px/1 var(--sans); letter-spacing: .12em; color: var(--eyebrow); }
+.app .meta span { color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.g-white { background: #FFFFFF; } .g-ameixa { background: #2A0E1F; } .g-blush { background: #F9E3EA; } .g-rosa { background: #E0457B; }
+
+/* Files */
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.file { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.file .thumb { width: 52px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.file .thumb svg { width: 80%; height: 80%; }
+.file code { font: 12.5px/1.3 var(--mono); overflow-wrap: anywhere; }
+.where { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 14px; }
+.where code { font: 13px var(--mono); color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 6px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+
+/* Status */
+.status { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.st { border-radius: var(--r-lg); padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.st .chip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font: 600 13px/1 var(--sans); background: var(--surface); }
+.st svg.i { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st p { font-size: 14px; line-height: 1.55; color: var(--ink); }
+.st.ok { background: var(--ok-soft); } .st.ok .chip { color: var(--ok); }
+.st.warn { background: var(--warn-soft); } .st.warn .chip { color: var(--warn); }
+.st.danger { background: var(--danger-soft); } .st.danger .chip { color: var(--danger); }
+.st.sos { background: var(--danger); } .st.sos p { color: var(--on-danger); } .st.sos .chip { color: var(--danger); background: var(--on-danger); }
+
+/* Contrast */
+.pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pair { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.pair .stage { padding: 24px; min-height: 160px; display: grid; gap: 8px; align-content: center; }
+.pair .aa { font: 600 48px/1 var(--display); font-variation-settings: "SOFT" 100; }
+.pair .stage p { font-size: 14px; line-height: 1.45; }
+.pair .meta { padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; border-top: 1px solid var(--line); }
+.pair .meta b { font-size: 14px; }
+.pair .meta .ratio { font: 600 14px var(--mono); font-variant-numeric: tabular-nums; }
+.pair .meta span { grid-column: 1 / -1; font-size: 13px; color: var(--ink-soft); }
+
+/* Type */
+.type { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
+.spec { border-radius: var(--r-xl); padding: 32px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 14px; align-content: start; min-width: 0; }
+.spec .big { font-size: clamp(64px, 9vw, 120px); line-height: .9; }
+.spec .face { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ink-soft); font-size: 14px; }
+.spec .face b { color: var(--ink); font-size: 16px; }
+.spec .sample { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+.spec .num { font: 600 clamp(56px, 7vw, 88px)/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.spec .num small { font-size: 22px; letter-spacing: 0; color: var(--ink-soft); margin-left: 6px; }
+
+/* Tokens */
+.code { border-radius: var(--r-lg); background: var(--code); color: var(--code-ink); overflow: hidden; }
+.code .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1); font: 13px var(--mono); }
+.code .bar button { border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; font: 600 13px var(--sans); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.code pre { margin: 0; padding: 20px 22px; overflow-x: auto; font: 13px/1.75 var(--mono); }
+.code .k { color: #FF8FB3; } .code .v { color: #FFB9A6; } .code .c { color: #A88D9C; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 36px 48px; color: var(--ink-soft); font-size: 14px; }
+footer .brand svg { height: 24px; }
+
+@media (max-width: 900px) {
+  .hero > .wrap { grid-template-columns: 1fr; padding-block: 24px 64px; }
+  .mark { width: min(60%, 240px); justify-self: start; grid-row: 1; }
+  .colors, .wm { grid-template-columns: 1fr; }
+  .apps, .status, .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules, .type { grid-template-columns: 1fr; }
+  .map-row { grid-template-columns: 1fr; gap: 6px; }
+  .map-row.th { display: none; }
+  section.band { padding-block: 64px; }
+}
+@media (max-width: 520px) {
+  .apps, .status, .pairs { grid-template-columns: 1fr; }
+  .brand .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mark .a { animation: none; } }
+</style>
+
+<section class="hero">
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Dela"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_12" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_12" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_12)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_12)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg><span class="tag">Brand system</span></div>
+    <div class="switch" role="group" aria-label="Superfície da página">
+      <button type="button" id="sw-light" data-set="light">Blush</button>
+      <button type="button" id="sw-dark" data-set="dark">Ameixa</button>
+    </div>
+  </div>
+</header>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Identidade visual · três cores</p>
+      <h1 class="display">A ciência foi feita no corpo dele. O Dela parte do <span class="grad">dela</span>.</h1>
+      <p class="lead">Três cores, cada uma com um significado fixo, que se repete do símbolo ao app, da landing ao vídeo. Quando o uso é consistente, a pessoa aprende a <em>ler</em> o Dela pela cor: rosa é cuidado, coral é movimento, lilás é acolhimento.</p>
+      <div class="rule">
+        <p class="eyebrow">A regra-mãe</p>
+        <h2 class="display">A marca acolhe, o produto orienta.</h2>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_14" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_14" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B" class="a a1" pathLength="100"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" class="a a2" pathLength="100" mask="url(#sm1_14)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" class="a a3" pathLength="100" mask="url(#sm2_14)"/></g></svg></div>
+  </div>
+</section>
+
+<section class="band alt" id="cores">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">As três cores</p>
+      <h2 class="display">Cada cor carrega um cuidado</h2>
+    </div>
+    <div class="colors">
+      <article class="color">
+        <div class="swatch" style="background:#E0457B"><span class="num">01 · a causa</span><span class="hex">#E0457B</span></div>
+        <div class="body">
+          <h3>Rosa</h3>
+          <p class="role">Cuidado e prevenção</p>
+          <p class="txt">O Dela nasce do Outubro Rosa. O rosa é a causa: a mama, o rastreamento, a jornada de exames e os prazos que a lei garante. É a banda de cima do símbolo e a cor da ação principal no app.</p>
+          <dl class="specs"><dt>RGB</dt><dd>224, 69, 123</dd><dt>P3</dt><dd>0.812 0.318 0.482</dd><dt>Token</dt><dd>--brand-rosa</dd></dl>
+        </div>
+      </article>
+      <article class="color">
+        <div class="swatch" style="background:#FF6B4A"><span class="num">02 · o movimento</span><span class="hex">#FF6B4A</span></div>
+        <div class="body">
+          <h3>Coral</h3>
+          <p class="role">Energia e movimento</p>
+          <p class="txt">O treino que se adapta ao corpo dela. O coral é o calor do exercício, da força e do dia em que ela consegue mais. Aparece na intensidade, nos minutos e em tudo do domínio treino.</p>
+          <dl class="specs"><dt>RGB</dt><dd>255, 107, 74</dd><dt>P3</dt><dd>0.930 0.456 0.332</dd><dt>Token</dt><dd>--brand-coral</dd></dl>
+        </div>
+      </article>
+      <article class="color">
+        <div class="swatch" style="background:#A98BFF"><span class="num">03 · o acolhimento</span><span class="hex">#A98BFF</span></div>
+        <div class="body">
+          <h3>Lilás</h3>
+          <p class="role">Ciclo e cuidado contínuo</p>
+          <p class="txt">A base do símbolo. O lilás é o ciclo, o check-in de todo dia e o conteúdo que explica sem assustar. É o cuidado que não para: menstruação, climatério, a dor que precisa ser levada a sério.</p>
+          <dl class="specs"><dt>RGB</dt><dd>169, 139, 255</dd><dt>P3</dt><dd>0.644 0.550 0.971</dd><dt>Token</dt><dd>--brand-lilas</dd></dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mapa">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Mapa cor → significado</p>
+      <h2 class="display">A cor diz do que se trata</h2>
+      <p>Ao aplicar, pergunte <em>o que isso é?</em> antes de <em>que cor combina?</em>.</p>
+    </div>
+    <div class="map">
+      <div class="map-row th"><span>Cor</span><span>Significa</span><span>Onde aparece no Dela</span></div>
+      <div class="map-row"><b class="dot"><i style="background:#E0457B"></i>Rosa</b><span>Cuidado, prevenção, a causa</span><span>Jornada de exames, prazos legais, botão principal, Outubro Rosa</span></div>
+      <div class="map-row"><b class="dot"><i style="background:#FF6B4A"></i>Coral</b><span>Energia, movimento, treino</span><span>Treino do dia, intensidade, minutos da semana, "fiz o treino"</span></div>
+      <div class="map-row"><b class="dot"><i style="background:#A98BFF"></i>Lilás</b><span>Acolhimento, ciclo, continuidade</span><span>Check-in, fase do ciclo, climatério, conteúdo educativo</span></div>
+      <div class="map-row"><b class="dot"><i style="background:#2A0E1F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)"></i>Ameixa</b><span>A base que sustenta</span><span>Nome da marca, texto, fundos escuros de vídeo e slides</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="regras">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Regras de uso</p>
+      <h2 class="display">A marca acolhe. O produto orienta.</h2>
+    </div>
+    <div class="rules">
+      <article class="rulecard brandside">
+        <span class="pill">Força total</span>
+        <h3>Marca</h3>
+        <p class="sub">Vídeo · landing · slides · redes</p>
+        <p class="txt">As três cores aparecem com força total. O símbolo vive sobre ameixa ou blush, o degradê rosa, coral e lilás abre e fecha o vídeo, e as cores podem se misturar como linguagem própria em ilustração e motion.</p>
+      </article>
+      <article class="rulecard product">
+        <span class="pill">Acento pontual · ~10%</span>
+        <h3>Produto</h3>
+        <p class="sub">Telas do app</p>
+        <p class="txt">As cores de marca não forram superfícies. O app trabalha em neutros quentes; a cor entra na ação principal, no estado ativo e no domínio (coral no treino, lilás no ciclo). Se uma cor cobre mais de ~10% de uma tela, ela foi longe demais para o lado do marketing.</p>
+        <div class="tenpct" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="wordmark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Wordmark</p>
+      <h2 class="display">O símbolo leva a cor; o nome, a base</h2>
+      <p>O símbolo carrega a cor e brilha sozinho. O nome "dela" fica num neutro escuro porque é a base: sustenta, não disputa. Esse neutro não é preto puro, que endurece a marca; é um quase-preto ameixa, <em>#2A0E1F</em>, ainda da família do rosa.</p>
+    </div>
+    <div class="wm">
+      <div class="wmcard"><div class="stage g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" role="img" aria-label="dela em ameixa"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><div class="meta"><span class="badge">AAA 17.8:1</span><b>Primária · ameixa #2A0E1F</b><span>Sobre fundo claro e blush. Uso padrão.</span></div></div>
+      <div class="wmcard"><div class="stage g-ameixa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" role="img" aria-label="dela em branco"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><div class="meta"><span class="badge">AAA 17.8:1</span><b>Reversa · branco #FFFFFF</b><span>Sobre ameixa, foto escura ou vídeo.</span></div></div>
+      <div class="wmcard"><div class="stage g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" role="img" aria-label="dela em rosa"><g fill="none" stroke="#C8235F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><div class="meta"><span class="badge">AA 5.4:1</span><b>Vibrante · rosa #C8235F (opcional)</b><span>Peças de campanha que pedem o nome colorido.</span></div></div>
+    </div>
+    <div class="never">
+      <div class="x"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#FF6B4A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#A98BFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div>
+      <b>Nunca em coral ou lilás</b>
+      <p>Coral diria "treino" e lilás diria "ciclo", e os dois somem no branco (2.8:1 e 2.7:1). O símbolo é a energia; o nome é a base, e a base recua para a cor viver nos arcos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="aplicacoes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Aplicações</p>
+      <h2 class="display">A regra, em quatro superfícies</h2>
+      <p>A mesma decisão, cor no símbolo e nome no neutro, resolvida para cada fundo. Em cor quando dá; em uma tinta só quando o meio exige.</p>
+    </div>
+    <div class="apps">
+      <div class="app"><div class="stage g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Logo sobre fundo claro"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_18" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_18" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_18)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_18)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><div class="meta"><small>PADRÃO</small><b>Sobre fundo claro</b><span>Símbolo em cor, nome em ameixa. App, landing, slides.</span></div></div>
+      <div class="app"><div class="stage g-ameixa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Logo sobre ameixa"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_19" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_19" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_19)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_19)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><div class="meta"><small>REVERSA</small><b>Sobre ameixa</b><span>Nome em branco. Abertura e fechamento do vídeo, tema escuro.</span></div></div>
+      <div class="app"><div class="stage g-blush"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Logo em uma tinta ameixa"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_20" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_20" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#2A0E1F"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#2A0E1F" mask="url(#lm1_20)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#2A0E1F" mask="url(#lm2_20)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><div class="meta"><small>1 TINTA</small><b>Mono · fundo claro</b><span>Impressão em uma cor, carimbo, documento sem cor.</span></div></div>
+      <div class="app"><div class="stage g-rosa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Logo em branco sobre rosa"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_21" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_21" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#lm1_21)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#lm2_21)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><div class="meta"><small>1 TINTA</small><b>Mono · sobre rosa</b><span>Sobre o rosa ou foto colorida, tudo em branco.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arquivos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Arquivos</p>
+      <h2 class="display">Use a versão do fundo, nunca recolora à mão</h2>
+      <p>Todos em SVG, vetoriais e com fundo transparente.</p>
+    </div>
+    <div class="files"><div class="file"><span class="thumb g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_1)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_1)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></span><code>dela-logo-cor-fundo-claro.svg</code></div><div class="file"><span class="thumb g-ameixa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_2)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_2)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></span><code>dela-logo-cor-fundo-escuro.svg</code></div><div class="file"><span class="thumb g-blush"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#2A0E1F"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#2A0E1F" mask="url(#lm1_3)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#2A0E1F" mask="url(#lm2_3)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></span><code>dela-logo-mono-ameixa.svg</code></div><div class="file"><span class="thumb g-rosa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#lm1_4)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#lm2_4)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></span><code>dela-logo-mono-branco.svg</code></div><div class="file"><span class="thumb g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#sm1_5)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#sm2_5)"/></g></svg></span><code>dela-simbolo-cor.svg</code></div><div class="file"><span class="thumb g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><linearGradient id="g_6" gradientUnits="userSpaceOnUse" x1="13" y1="13" x2="87" y2="95"><stop offset="0" stop-color="#E0457B"/><stop offset=".55" stop-color="#FF6B4A"/><stop offset="1" stop-color="#A98BFF"/></linearGradient></defs><defs><mask id="sm1_6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="url(#g_6)"/><path d="M20 69A30 30 0 0 1 80 69" stroke="url(#g_6)" mask="url(#sm1_6)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="url(#g_6)" mask="url(#sm2_6)"/></g></svg></span><code>dela-simbolo-gradiente.svg</code></div><div class="file"><span class="thumb g-blush"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#2A0E1F"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#2A0E1F" mask="url(#sm1_7)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#2A0E1F" mask="url(#sm2_7)"/></g></svg></span><code>dela-simbolo-ameixa.svg</code></div><div class="file"><span class="thumb g-ameixa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#sm1_8)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#sm2_8)"/></g></svg></span><code>dela-simbolo-branco.svg</code></div><div class="file"><span class="thumb g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></span><code>dela-wordmark-ameixa.svg</code></div><div class="file"><span class="thumb g-ameixa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></span><code>dela-wordmark-branco.svg</code></div><div class="file"><span class="thumb g-white"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#C8235F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></span><code>dela-wordmark-rosa.svg</code></div></div>
+    <div class="where">Pasta no projeto <code id="path">codecraft-saude-delas/design/logos/</code><button type="button" class="copy" data-copy="path" id="copy-path" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px var(--sans);padding:8px 12px;border-radius:999px;cursor:pointer">Copiar caminho</button></div>
+  </div>
+</section>
+
+<section class="band alt" id="status">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Prazos e alertas</p>
+      <h2 class="display">Estado nunca só pela cor</h2>
+      <p>A jornada mostra os prazos da lei: 30 dias para os exames após a suspeita (Lei 13.896/2019) e 60 dias para começar o tratamento (Lei 12.732/2012). Cada estado leva cor, ícone e palavra. "Em dia" é azul-petróleo para não ser confundido com o vermelho por quem tem daltonismo.</p>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Em dia</span><p>Faltam 18 dias do prazo de 30 para a biópsia.</p></div>
+      <div class="st warn"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Atenção · 5 dias</span><p>Sete dias ou menos para o prazo vencer.</p></div>
+      <div class="st danger"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>Vencido</span><p>O app oferece a carta de cobrança para a unidade de saúde.</p></div>
+      <div class="st sos"><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ligue 192</span><p>Emergência do check-in. Sempre no topo da tela Hoje.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contraste">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Contraste · medido</p>
+      <h2 class="display">O que acolhe, o que some</h2>
+      <p>São cores quentes e saturadas. Estes quatro pares definem onde cada combinação funciona e onde ela trai a leitura.</p>
+    </div>
+    <div class="pairs">
+      <div class="pair"><div class="stage" style="background:#C8235F;color:#FFFFFF"><span class="aa">Aa</span><p>Texto pequeno lê com folga sobre o rosa de ação.</p></div><div class="meta"><b>Branco / Rosa ação</b><span class="ratio">5.44:1</span><span>Use à vontade</span></div></div>
+      <div class="pair"><div class="stage" style="background:#FFFFFF;color:#E0457B"><span class="aa">Aa</span><p>Em corpo pequeno o rosa da marca perde força.</p></div><div class="meta"><b>Rosa / Branco</b><span class="ratio">3.96:1</span><span>Só grande ou bold</span></div></div>
+      <div class="pair"><div class="stage" style="background:#2A0E1F;color:#FF6B4A"><span class="aa">Aa</span><p>Sobre ameixa o coral acende e lê bem.</p></div><div class="meta"><b>Coral / Ameixa</b><span class="ratio">6.31:1</span><span>Use no escuro</span></div></div>
+      <div class="pair"><div class="stage" style="background:#FFFFFF;color:#A98BFF"><span class="aa">Aa</span><p>Lilás sobre branco quase some.</p></div><div class="meta"><b>Lilás / Branco</b><span class="ratio">2.68:1</span><span>Nunca em texto</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tipografia">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tipografia</p>
+      <h2 class="display">Uma voz macia, um corpo firme</h2>
+      <p>Fraunces, com o eixo SOFT no máximo, para títulos; o itálico vai só na palavra que leva a ênfase. Hanken Grotesk, a mesma família da Actuar, para todo o resto e para os números.</p>
+    </div>
+    <div class="type">
+      <div class="spec">
+        <div class="face"><b>Fraunces</b><span>Display · 560 · itálico 420</span></div>
+        <p class="big display">o corpo <span class="grad">dela</span></p>
+        <p class="sample">Títulos de tela, de seção, de slide e do vídeo. Um título grande por tela.</p>
+      </div>
+      <div class="spec">
+        <div class="face"><b>Hanken Grotesk</b><span>Texto · 400 a 650</span></div>
+        <p class="num">18<small>dias</small></p>
+        <p class="sample">restam do prazo de 30 dias. Números sempre com algarismos tabulares, e sempre com uma frase que diz de onde vêm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tokens">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tokens</p>
+      <h2 class="display">Uma fonte de verdade</h2>
+      <p>App, landing, vídeo e slides leem os mesmos valores. O arquivo completo, com tema claro e escuro, está em <em>design/tokens.css</em>.</p>
+    </div>
+    <div class="code">
+      <div class="bar"><span>tokens.css</span><button type="button" class="copy" data-copy="tok" id="copy-tok">Copiar</button></div>
+<pre id="tok"><span class="k">:root</span> {
+  <span class="c">/* Marca */</span>
+  <span class="k">--brand-rosa</span>:   <span class="v">#E0457B</span>;  <span class="c">/* cuidado e prevenção, a causa */</span>
+  <span class="k">--brand-coral</span>:  <span class="v">#FF6B4A</span>;  <span class="c">/* energia e movimento, o treino */</span>
+  <span class="k">--brand-lilas</span>:  <span class="v">#A98BFF</span>;  <span class="c">/* acolhimento e ciclo */</span>
+  <span class="k">--brand-ameixa</span>: <span class="v">#2A0E1F</span>;  <span class="c">/* a base: wordmark, fundos escuros */</span>
+  <span class="k">--brand-blush</span>:  <span class="v">#F9E3EA</span>;  <span class="c">/* alívio: seções e cartelas */</span>
+
+  <span class="c">/* Produto */</span>
+  <span class="k">--accent</span>:      <span class="v">#C8235F</span>;  <span class="c">/* ação principal, texto on-accent branco */</span>
+  <span class="k">--accent-ink</span>:  <span class="v">#B0194F</span>;  <span class="c">/* texto rosa */</span>
+  <span class="k">--ok</span>:          <span class="v">#1D6A86</span>;  <span class="c">/* prazo em dia */</span>
+  <span class="k">--warn</span>:        <span class="v">#8F5400</span>;  <span class="c">/* atenção */</span>
+  <span class="k">--danger</span>:      <span class="v">#B42318</span>;  <span class="c">/* vencido e 192 */</span>
+
+  <span class="c">/* Gradiente (peças expressivas) */</span>
+  <span class="k">--brand-gradient</span>: <span class="v">linear-gradient(100deg, #E0457B, #FF6B4A 55%, #A98BFF)</span>;
+
+  <span class="c">/* Display P3 */</span>
+  <span class="k">--brand-rosa-p3</span>:  <span class="v">color(display-p3 0.812 0.318 0.482)</span>;
+  <span class="k">--brand-coral-p3</span>: <span class="v">color(display-p3 0.930 0.456 0.332)</span>;
+  <span class="k">--brand-lilas-p3</span>: <span class="v">color(display-p3 0.644 0.550 0.971)</span>;
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" role="img" aria-label="Dela"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_13" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_13" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_13)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_13)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg><span class="tag">Brand system</span></div>
+    <span>A marca acolhe, o produto orienta. · IV CodeCraft 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.switch button');
+  function current() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function paint() { var c = current(); btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === c)); }); }
+  try { var saved = localStorage.getItem('dela-surface'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-theme', b.dataset.set);
+      try { localStorage.setItem('dela-surface', b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  paint();
+
+  document.querySelectorAll('button.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.copy);
+      var text = el.textContent;
+      var label = b.textContent;
+      function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = label; }, 1600); }
+      function select() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selecionado'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, select);
+      else select();
+    });
+  });
+})();
+</script>
+
+</html>

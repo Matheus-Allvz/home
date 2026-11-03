@@ -76,9 +76,26 @@
                 broadcast: "PASSE O MOUSE NO PROJETO PARA SINTONIZAR A TV CRT",
                 scrollHint: "ROLE PARA BAIXO PARA MERGULHAR NO PORTAL DE TELEMETRIA",
                 ch1: {
+                    badgeLateral: "REACT 19 / FASTIFY // SAÚDE DA MULHER",
+                    metricLateral: "App no ar // Treino & Ciclo",
+                    badgeTv: "CH-01 // DELA.SAUDE",
+                    recTv: "APP NO AR // DEMO AO VIVO",
+                    term1: "&gt; APP: SAÚDE DA MULHER // CORPO DE HOJE &amp; CONSTÂNCIA",
+                    term2: "&gt; STACK: REACT 19 / FASTIFY / SQLITE / DOCKER / VPS",
+                    term3: "&gt; CORE: 10s CHECK-IN &amp; 3 OPÇÕES DE TREINO ADAPTATIVO",
+                    term4: "&gt; DESIGN SYSTEM: TOKENS MULTI-THEME &amp; 10+ COMPONENTES",
+                    footer1: "STATUS: 200 OK (VPS HOST)",
+                    footer2: "LGPD-FIRST // ZERO DADOS PARA ADS",
+                    demoBtn: "CONFERIR DEMO ↗",
+                    brandBtn: "MARCA ↗",
+                    dsBtn: "DESIGN SYSTEM ↗",
+                    brandShort: "Marca",
+                    dsShort: "Design System"
+                },
+                ch2: {
                     badgeLateral: "C# .NET 8 // GANHO DE 99.4%",
                     metricLateral: "6m02s ➔ 1.84s (GANHO DE 99.4%)",
-                    badgeTv: "CH-01 // DATACLEAN.ENGINE",
+                    badgeTv: "CH-02 // DATACLEAN.ENGINE",
                     recTv: "BENCHMARK AO VIVO",
                     term1: "&gt; MOTOR: C# .NET 8 / CLEAN ARCHITECTURE",
                     term2: "&gt; LOTE: INGESTÃO DE 48.200 REGISTROS",
@@ -87,10 +104,10 @@
                     footer1: "STATUS: 200 OK",
                     footer2: "RABBITMQ + POSTGRESQL"
                 },
-                ch2: {
+                ch3: {
                     badgeLateral: "AUTOMAÇÃO C# / JS",
                     metricLateral: "100% In-House // Zero Latência",
-                    badgeTv: "CH-02 // MEPPO.FOCUS",
+                    badgeTv: "CH-03 // MEPPO.FOCUS",
                     recTv: "AUTOMAÇÃO",
                     term1: "&gt; ORQUESTRAÇÃO: APIS CLICKUP &amp; WHATSAPP",
                     term2: "&gt; TEMPO ECONOMIZADO: 6min MANUAL ➔ 4 SEGUNDOS",
@@ -99,10 +116,10 @@
                     footer1: "STATUS: EXECUÇÃO ATIVA",
                     footer2: "100% PRODUÇÃO PRÓPRIA"
                 },
-                ch3: {
+                ch4: {
                     badgeLateral: "RABBITMQ / POSTGRES",
                     metricLateral: "Nota: 14.75 / 15.0 // 5x Top 1",
-                    badgeTv: "CH-03 // ACTUAR.RCA",
+                    badgeTv: "CH-04 // ACTUAR.RCA",
                     recTv: "DIAGNÓSTICOS",
                     term1: "&gt; MOTOR RCA: ISOLANDO VETORES DE FALHA",
                     term2: "&gt; NOTA DE CERTIFICAÇÃO: 14.75 / 15.0",
@@ -111,10 +128,10 @@
                     footer1: "PROMOVIDO N1 ➔ N2 ➔ DEV",
                     footer2: "PRODUÇÃO ACTUAR"
                 },
-                ch4: {
+                ch5: {
                     badgeLateral: "FILAS DE ALTO THROUGHPUT",
                     metricLateral: "12.400 msgs/s // Span&lt;T&gt; 0 B Heap",
-                    badgeTv: "CH-04 // ASYNC.PIPELINE",
+                    badgeTv: "CH-05 // ASYNC.PIPELINE",
                     recTv: "ALTO THROUGHPUT",
                     term1: "&gt; STREAM: IAsyncEnumerable&lt;RecordChunk&gt;",
                     term2: "&gt; TAXA: 12.400 MSGS / SEGUNDO",
@@ -123,11 +140,11 @@
                     footer1: "POSTGRESQL + EF CORE",
                     footer2: "GRAVAÇÕES EM LOTE COM DAPPER"
                 },
-                ch5: {
+                ch6: {
                     title: "TELEMETRIA EMBARCADA",
                     badgeLateral: "RP2040 / FREERTOS C++",
                     metricLateral: "Amostragem 1000 Hz // FIFO de Alta Velocidade",
-                    badgeTv: "CH-05 // TELEMETRY.IOT",
+                    badgeTv: "CH-06 // TELEMETRY.IOT",
                     recTv: "LAB DE HARDWARE",
                     term1: "&gt; MCU: DUAL ARM CORTEX-M0+ @ 133MHz",
                     term2: "&gt; AMOSTRAGEM: 1000 Hz EM TEMPO REAL SEM JITTER",
@@ -309,9 +326,26 @@
                 broadcast: "HOVER PROJECT TO TUNE VINTAGE CRT TV",
                 scrollHint: "SCROLL DOWN TO DIVE INTO TELEMETRY PORTAL",
                 ch1: {
+                    badgeLateral: "REACT 19 / FASTIFY // WOMEN'S HEALTH",
+                    metricLateral: "Live App // Workout & Cycle",
+                    badgeTv: "CH-01 // DELA.HEALTH",
+                    recTv: "LIVE DEMO ON AIR",
+                    term1: "&gt; APP: WOMEN'S HEALTH // SCIENCE &amp; CONSISTENCY",
+                    term2: "&gt; STACK: REACT 19 / FASTIFY / SQLITE / DOCKER / VPS",
+                    term3: "&gt; CORE: 10s CHECK-IN &amp; 3 ADAPTIVE WORKOUT OPTIONS",
+                    term4: "&gt; DESIGN SYSTEM: MULTI-THEME TOKENS &amp; 10+ COMPONENTS",
+                    footer1: "STATUS: 200 OK (VPS HOST)",
+                    footer2: "LGPD-FIRST // ZERO HEALTH DATA ADS",
+                    demoBtn: "CHECK DEMO ↗",
+                    brandBtn: "BRAND ↗",
+                    dsBtn: "DESIGN SYSTEM ↗",
+                    brandShort: "Brand",
+                    dsShort: "Design System"
+                },
+                ch2: {
                     badgeLateral: "C# .NET 8 // 99.4% GAIN",
                     metricLateral: "6m02s ➔ 1.84s (99.4% SPEEDUP)",
-                    badgeTv: "CH-01 // DATACLEAN.ENGINE",
+                    badgeTv: "CH-02 // DATACLEAN.ENGINE",
                     recTv: "LIVE BENCHMARK",
                     term1: "&gt; ENGINE: C# .NET 8 / CLEAN ARCHITECTURE",
                     term2: "&gt; BATCH: 48,200 RECORDS INGESTION",
@@ -320,10 +354,10 @@
                     footer1: "STATUS: 200 OK",
                     footer2: "RABBITMQ + POSTGRESQL"
                 },
-                ch2: {
+                ch3: {
                     badgeLateral: "C# / JS AUTOMATION",
                     metricLateral: "100% In-House // Zero Latency",
-                    badgeTv: "CH-02 // MEPPO.FOCUS",
+                    badgeTv: "CH-03 // MEPPO.FOCUS",
                     recTv: "AUTOMATION",
                     term1: "&gt; ORCHESTRATION: CLICKUP &amp; WHATSAPP APIS",
                     term2: "&gt; TIME SAVED: 6min MANUAL ➔ 4 SECONDS",
@@ -333,9 +367,21 @@
                     footer2: "100% IN-HOUSE PROD"
                 },
                 ch3: {
+                    badgeLateral: "C# / JS AUTOMATION",
+                    metricLateral: "100% In-House // Zero Latency",
+                    badgeTv: "CH-03 // MEPPO.FOCUS",
+                    recTv: "AUTOMATION",
+                    term1: "&gt; ORCHESTRATION: CLICKUP &amp; WHATSAPP APIS",
+                    term2: "&gt; TIME SAVED: 6min MANUAL ➔ 4 SECONDS",
+                    term3: "&gt; PROTOCOL: RESTful EVENT BUS",
+                    term4: "&gt; REDUCED COGNITIVE LOAD BY 85%",
+                    footer1: "STATUS: ACTIVE RUN",
+                    footer2: "100% IN-HOUSE PROD"
+                },
+                ch4: {
                     badgeLateral: "RABBITMQ / POSTGRES",
                     metricLateral: "Score: 14.75 / 15.0 // 5x Top 1",
-                    badgeTv: "CH-03 // ACTUAR.RCA",
+                    badgeTv: "CH-04 // ACTUAR.RCA",
                     recTv: "DIAGNOSTICS",
                     term1: "&gt; RCA ENGINE: ISOLATING INCIDENT VECTORS",
                     term2: "&gt; CERTIFICATION SCORE: 14.75 / 15.0",
@@ -344,10 +390,10 @@
                     footer1: "PROMOTED N1 ➔ N2 ➔ DEV",
                     footer2: "ACTUAR PRODUCTION"
                 },
-                ch4: {
+                ch5: {
                     badgeLateral: "HIGH-THROUGHPUT QUEUES",
                     metricLateral: "12,400 msgs/s // Span&lt;T&gt; 0 B Heap",
-                    badgeTv: "CH-04 // ASYNC.PIPELINE",
+                    badgeTv: "CH-05 // ASYNC.PIPELINE",
                     recTv: "HIGH-THROUGHPUT",
                     term1: "&gt; STREAM: IAsyncEnumerable&lt;RecordChunk&gt;",
                     term2: "&gt; RATE: 12,400 MSGS / SECOND",
@@ -356,11 +402,11 @@
                     footer1: "POSTGRESQL + EF CORE",
                     footer2: "DAPPER BULK WRITES"
                 },
-                ch5: {
+                ch6: {
                     title: "EMBEDDED TELEMETRY",
                     badgeLateral: "RP2040 / FREERTOS C++",
                     metricLateral: "1000 Hz Sampling // High-Speed FIFO",
-                    badgeTv: "CH-05 // TELEMETRY.IOT",
+                    badgeTv: "CH-06 // TELEMETRY.IOT",
                     recTv: "HARDWARE LAB",
                     term1: "&gt; MCU: DUAL ARM CORTEX-M0+ @ 133MHz",
                     term2: "&gt; SAMPLING: 1000 Hz JITTER-FREE",

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dela Design System</title>
+<meta name="description" content="Design system do Dela: guia da marca, tokens nos temas claro e escuro, tipografia, logos e componentes com preview.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+/* Dela — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand-rosa: #E0457B;
+  --brand-coral: #FF6B4A;
+  --brand-lilas: #A98BFF;
+  --brand-ameixa: #2A0E1F;
+  --brand-blush: #F9E3EA;
+  --bg: #FBF6F4;
+  --surface: #FFFFFF;
+  --surface-sunken: #F7E6EA;
+  --line: #EBD9DE;
+  --line-strong: #9C7B8C;
+  --ink: #2A0E1F;
+  --ink-muted: #75566A;
+  --accent: #C8235F;
+  --on-accent: #FFFFFF;
+  --accent-ink: #B0194F;
+  --accent-soft: #FCE3EC;
+  --coral-ink: #A63A1A;
+  --coral-soft: #FFE6DE;
+  --lilas-ink: #6B3FD6;
+  --lilas-soft: #EEE6FF;
+  --ok: #1D6A86;
+  --ok-soft: #DFF0F6;
+  --warn: #8F5400;
+  --warn-soft: #FBEBCF;
+  --danger: #B42318;
+  --danger-soft: #FBE1E1;
+  --on-danger: #FFFFFF;
+  --focus: #6B3FD6;
+  --shadow-card: 0 1px 2px rgba(42,14,31,0.06), 0 8px 24px rgba(42,14,31,0.07);
+  --shadow-float: 0 12px 40px rgba(42,14,31,0.16);
+}
+[data-theme="dark"] {
+  --bg: #170A12;
+  --surface: #24111C;
+  --surface-sunken: #2E1624;
+  --line: #3D2433;
+  --line-strong: #8A6A7B;
+  --ink: #FBEFF3;
+  --ink-muted: #C7AEBB;
+  --accent: #FF7AA6;
+  --on-accent: #2A0E1F;
+  --accent-ink: #FF8FB3;
+  --accent-soft: #4A1A33;
+  --coral-ink: #FF9A7F;
+  --coral-soft: #45201A;
+  --lilas-ink: #C9B2FF;
+  --lilas-soft: #2F2348;
+  --ok: #7CCFEA;
+  --ok-soft: #173640;
+  --warn: #F2C066;
+  --warn-soft: #3D2C0F;
+  --danger: #FF8A80;
+  --danger-soft: #4A1518;
+  --on-danger: #2A0E1F;
+  --focus: #C9B2FF;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-float: 0 12px 40px rgba(0,0,0,0.55);
+  color-scheme: dark;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 64px; line-height: 64px; font-weight: 560; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-display); font-size: 44px; line-height: 48px; font-weight: 560; letter-spacing: -0.015em; }
+.display-md { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 560; letter-spacing: -0.01em; }
+.display-italic { font-family: var(--font-display); font-size: 44px; line-height: 48px; font-weight: 400; font-style: italic; }
+.title { font-family: var(--font-sans); font-size: 19px; line-height: 24px; font-weight: 650; }
+.body-lg { font-family: var(--font-sans); font-size: 17px; line-height: 26px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em; }
+.eyebrow { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.stat-xl { font-family: var(--font-sans); font-size: 72px; line-height: 72px; font-weight: 600; letter-spacing: -0.03em; }
+.stat-md { font-family: var(--font-sans); font-size: 34px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { } }
+
+/* Dela components. Every value comes from tokens.css; nothing here declares a token. */
+
+.dl-pad { padding: var(--space-5); }
+.dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-5); }
+.dl-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); max-width: 380px; }
+.dl-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.display-xl, .display-lg, .display-md, .display-italic { font-variation-settings: "SOFT" 100, "opsz" 72; }
+.stat-xl, .stat-md { font-variant-numeric: tabular-nums; }
+
+/* Focus: 2px gap in the page colour, then a solid 2px ring. */
+:where(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--bg); }
+
+/* Button */
+.dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1.5px solid transparent; font: 600 15px/20px var(--font-sans); cursor: pointer; transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
+.dl-btn:active { transform: scale(0.97); }
+.dl-btn--primary { background: var(--accent); color: var(--on-accent); }
+.dl-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.dl-btn--ghost { background: transparent; color: var(--accent-ink); padding: 0 var(--space-3); }
+.dl-btn--danger { background: var(--danger); color: var(--on-danger); }
+.dl-btn--sm { min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-sm); font-size: 13px; }
+.dl-btn--block { width: 100%; }
+.dl-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Chip */
+.dl-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font: 600 13px/16px var(--font-sans); letter-spacing: 0.01em; white-space: nowrap; }
+.dl-chip .dl-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+.dl-chip--ok { background: var(--ok-soft); color: var(--ok); }
+.dl-chip--warn { background: var(--warn-soft); color: var(--warn); }
+.dl-chip--danger { background: var(--danger-soft); color: var(--danger); }
+.dl-chip--accent { background: var(--accent-soft); color: var(--accent-ink); }
+.dl-chip--treino { background: var(--coral-soft); color: var(--coral-ink); }
+.dl-chip--ciclo { background: var(--lilas-soft); color: var(--lilas-ink); }
+.dl-chip--neutral { background: var(--surface-sunken); color: var(--ink-muted); }
+
+/* Card */
+.dl-card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.dl-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.dl-card__title { font: 650 19px/24px var(--font-sans); margin: 0; }
+.dl-muted { color: var(--ink-muted); }
+.dl-eyebrow { font: 600 12px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* Alert (triagem do check-in) */
+.dl-alert { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); }
+.dl-alert .dl-icon { width: 22px; height: 22px; margin-top: 1px; }
+.dl-alert__title { font: 650 17px/22px var(--font-sans); margin: 0; }
+.dl-alert__body { grid-column: 2; margin: 0; color: var(--ink); }
+.dl-alert__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+.dl-alert--danger { background: var(--danger-soft); }
+.dl-alert--danger > .dl-icon, .dl-alert--danger .dl-alert__title { color: var(--danger); }
+.dl-alert--warn { background: var(--warn-soft); }
+.dl-alert--warn > .dl-icon, .dl-alert--warn .dl-alert__title { color: var(--warn); }
+.dl-alert--info { background: var(--lilas-soft); }
+.dl-alert--info > .dl-icon, .dl-alert--info .dl-alert__title { color: var(--lilas-ink); }
+
+/* Stat */
+.dl-stat { gap: var(--space-1); }
+.dl-stat__value { font: 600 72px/72px var(--font-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: var(--space-2) 0 0; }
+.dl-stat__unit { font: 600 19px/24px var(--font-sans); color: var(--ink-muted); margin-left: var(--space-1); letter-spacing: 0; }
+.dl-meter { display: flex; gap: 4px; margin-top: var(--space-3); }
+.dl-meter span { flex: 1; height: 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.dl-meter span.is-on { background: var(--accent); }
+.dl-meter--warn span.is-on { background: var(--warn); }
+
+/* Scale (check-in de energia e dor) */
+.dl-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); padding: var(--space-1); background: var(--surface-sunken); border-radius: var(--radius-pill); }
+.dl-scale button { min-height: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-muted); font: 600 15px/20px var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.dl-scale button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-card); }
+.dl-scale__ends { display: flex; justify-content: space-between; font: 400 12px/16px var(--font-sans); color: var(--ink-muted); padding: 0 var(--space-2); }
+
+/* Workout (treino do dia + por que ajustamos) */
+.dl-ex { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.dl-ex__n { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--coral-soft); color: var(--coral-ink); font: 600 13px/1 var(--font-sans); }
+.dl-ex__name { flex: 1; min-width: 0; }
+.dl-ex__dose { color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl-why { background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.dl-why__title { display: flex; align-items: center; gap: var(--space-2); font: 600 13px/16px var(--font-sans); color: var(--accent-ink); }
+.dl-why ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--space-1); }
+.dl-why small { color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+
+/* Timeline (jornada de exames) */
+.dl-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dl-step { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 var(--space-3); position: relative; padding-bottom: var(--space-5); }
+.dl-step:last-child { padding-bottom: 0; }
+.dl-step::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+.dl-step:last-child::before { display: none; }
+.dl-step__dot { width: 28px; height: 28px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); }
+.dl-step__dot .dl-icon { width: 15px; height: 15px; stroke-width: 2.6; }
+.dl-step--done .dl-step__dot { background: var(--ok); color: var(--surface); }
+.dl-step--current .dl-step__dot { background: var(--accent); color: var(--on-accent); }
+.dl-step__name { font-weight: 600; }
+.dl-step__date { color: var(--ink-muted); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+
+/* Notice (aviso médico fixo) */
+.dl-notice { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--surface-sunken); color: var(--ink-muted); font: 400 12px/16px var(--font-sans); border-radius: var(--radius-pill); }
+.dl-notice .dl-icon { width: 14px; height: 14px; }
+
+/* Nav (barra flutuante) */
+.dl-nav { display: inline-flex; gap: var(--space-1); padding: 6px; background: var(--surface); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); }
+.dl-nav a { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-pill); color: var(--ink-muted); }
+.dl-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.dl-nav .dl-icon { width: 22px; height: 22px; }
+
+/* Field */
+.dl-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.dl-field label { font: 600 13px/16px var(--font-sans); }
+.dl-input { min-height: 48px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 400 15px/22px var(--font-sans); }
+.dl-check { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-3); align-items: start; font-size: 14px; line-height: 20px; }
+.dl-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-btn, .dl-scale button { transition: none; }
+  .dl-btn:active { transform: none; }
+}
+
+
+  
+  .cv { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--bg); }
+  .cv svg { position: absolute; left: 0; top: 0; }
+  .rosa { fill: var(--brand-rosa); }
+  .coral { fill: var(--brand-coral); }
+  .lilas { fill: var(--brand-lilas); }
+  .slab { fill: var(--ink); }
+  .blush { fill: var(--brand-blush); }
+  .arc { fill: none; stroke-width: 28; stroke-linecap: round; }
+  .arc.rosa { stroke: var(--brand-rosa); }
+  .arc.coral { stroke: var(--brand-coral); }
+  .arc.lilas { stroke: var(--brand-lilas); }
+  .arc.on-ameixa { stroke: var(--ink); }
+  .name { position: absolute; left: 48px; bottom: 64px; margin: 0; max-width: 440px; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 560; font-size: 120px; line-height: .92; letter-spacing: -0.03em; color: var(--ink); }
+  .tag { position: absolute; left: 50px; bottom: 36px; margin: 0; max-width: 440px; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+
+/* ---------- guia navegável ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.ds-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(16px, env(safe-area-inset-left)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.ds-top strong { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 560; font-size: 20px; }
+.ds-top strong span { color: var(--ink-muted); font-family: var(--font-sans); font-weight: 500; font-size: 14px; margin-left: 8px; }
+.ds-theme { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+.ds-theme button { border: 0; background: transparent; color: var(--ink-muted); font: 600 13px/1 var(--font-sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.ds-theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ds-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+.ds-nav { position: sticky; top: 61px; align-self: start; max-height: calc(100vh - 61px); overflow: auto; padding: 24px 16px 40px; border-right: 1px solid var(--line); }
+.ds-nav p { margin: 18px 8px 6px; font: 600 11px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+.ds-nav a { display: block; padding: 7px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.ds-nav a:hover, .ds-nav a.is-on { background: var(--accent-soft); color: var(--accent-ink); }
+.ds-main { min-width: 0; padding: 32px max(16px, 3vw) 80px; }
+.ds-cover { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 8px; }
+.ds-cover .cv { width: 100%; max-width: 960px; }
+.ds-sec { padding: 40px 0 8px; border-bottom: 1px solid var(--line); }
+.ds-sec h2 { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 560; font-size: 34px; line-height: 1.1; letter-spacing: -.015em; margin: 4px 0 16px; }
+.ds-sec h3 { font-size: 19px; margin: 24px 0 8px; }
+.ds-sec p, .ds-sec li { max-width: 72ch; }
+.ds-sec code { font-size: .88em; background: var(--surface-sunken); padding: 1px 6px; border-radius: 6px; }
+.ds-eyebrow { margin: 0; font: 600 12px/16px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.ds-sub { color: var(--ink-muted); margin-top: -8px; }
+.ds-table { overflow-x: auto; margin: 12px 0 20px; }
+.ds-table table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ds-table th, .ds-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.ds-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.ds-sw { display: inline-block; width: 30px; height: 30px; border-radius: 8px; margin-right: 4px; box-shadow: inset 0 0 0 1px rgba(128,128,128,.35); vertical-align: middle; }
+.ds-type { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ds-type-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-muted); }
+.ds-type p { margin: 0; overflow-wrap: anywhere; }
+.ds-radius { display: inline-block; width: 56px; height: 40px; background: var(--accent-soft); border: 2px solid var(--accent); }
+.ds-space { display: inline-block; height: 14px; background: var(--accent); border-radius: 4px; }
+.ds-shadow { display: inline-block; width: 70px; height: 44px; border-radius: 12px; background: var(--surface); }
+.ds-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 12px 0 20px; }
+.ds-logo { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.ds-logo div { height: 120px; display: grid; place-items: center; padding: 18px; }
+.ds-logo svg { max-width: 100%; max-height: 72px; width: auto; height: 72px; }
+.ds-logo figcaption { padding: 8px 12px; font-size: 12px; }
+.ds-preview { border: 1px solid var(--line); border-radius: 20px; background: var(--bg); overflow: hidden; margin: 16px 0; }
+.ds-readme { padding-bottom: 16px; }
+@media (max-width: 860px) {
+  .ds-layout { grid-template-columns: 1fr; }
+  .ds-nav { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 10px 12px; }
+  .ds-nav p { display: none; }
+  .ds-nav a { white-space: nowrap; }
+  .ds-type { grid-template-columns: 1fr; gap: 6px; }
+  .ds-cover { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="ds-top">
+  <strong>Dela <span>Design System</span></strong>
+  <div class="ds-theme" role="group" aria-label="Tema">
+    <button type="button" data-set="light">Claro</button><button type="button" data-set="dark">Escuro</button>
+  </div>
+</header>
+<div class="ds-layout">
+  <nav class="ds-nav" aria-label="Seções">
+    <p>Guia</p><a href="#visao-geral">Visão geral</a><a href="#conceito-de-cor">Conceito de cor</a><a href="#status-e-prazos">Status e prazos</a><a href="#tipografia">Tipografia</a><a href="#forma-espaco-e-profundidade">Forma, espaço e profundidade</a><a href="#iconografia">Iconografia</a><a href="#movimento">Movimento</a><a href="#voz-e-texto">Voz e texto</a><a href="#onde-cada-coisa-aparece">Onde cada coisa aparece</a><a href="#acessibilidade">Acessibilidade</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#espaco-e-forma">Espaço, raios e sombras</a><a href="#movimento">Movimento</a><a href="#logos">Logos</a>
+    <p>Componentes</p><a href="#c-alert">Alert</a><a href="#c-button">Button</a><a href="#c-chip">Chip</a><a href="#c-consentfield">ConsentField</a><a href="#c-journeytimeline">JourneyTimeline</a><a href="#c-logo">Logo</a><a href="#c-navbar">NavBar</a><a href="#c-notice">Notice</a><a href="#c-scale">Scale</a><a href="#c-statcard">StatCard</a><a href="#c-workoutcard">WorkoutCard</a>
+  </nav>
+  <main class="ds-main">
+    <div class="ds-cover" aria-hidden="true">
+<div class="cv">
+  <svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+    <!--
+      blocks: ink slab 216×372 (brand-ameixa in light, bound to ink so it stays apart from the ground in dark), brand-rosa 240×196, brand-blush 240×96, corners radius-xl (36px).
+      arrangement: one tall slab bleeding off the top and bottom at the right edge, the rosa block and a blush strip stacked to its left, the strip bleeding off the bottom; all right of x = 480.
+      pattern: literal motif, the three stacked arches of the symbol (rosa, coral, lilás) over the slab, each lower arch cut by a slab-coloured knockout like the logo's gap; the arches are the brand's one shape.
+      scales: gaps space-4 (16px), corners radius-xl, arch radius 60 and 28px stroke, arch pitch 36px = space-8 + space-1.
+    -->
+    <rect class="rosa" x="488" y="24" width="240" height="196" rx="36"/>
+    <rect class="blush" x="488" y="236" width="240" height="96" rx="36"/>
+    <rect class="slab" x="744" y="-36" width="216" height="372" rx="36"/>
+    <path class="arc rosa" d="M792 150 A60 60 0 0 1 912 150"/>
+    <path class="arc on-ameixa" d="M792 186 A60 60 0 0 1 912 186" style="stroke-width:44"/>
+    <path class="arc coral" d="M792 186 A60 60 0 0 1 912 186"/>
+    <path class="arc on-ameixa" d="M792 222 A60 60 0 0 1 912 222" style="stroke-width:44"/>
+    <path class="arc lilas" d="M792 222 A60 60 0 0 1 912 222"/>
+  </svg>
+  <p class="name">Dela</p>
+  <p class="tag">Treino e cuidado feitos para o corpo dela.</p>
+</div>
+</div>
+    <section class="ds-sec" id="visao-geral"><p class=ds-eyebrow>Dela · Design System</p><h2>Visão geral</h2><p>Dela é um app de saúde da mulher: treino que se adapta ao corpo dela, inclusive durante e depois do câncer de mama, e acompanhamento dos prazos legais da jornada de exames. A marca é acolhedora e firme ao mesmo tempo. Fala como uma amiga que entende de saúde, nunca como um médico dando diagnóstico.</p></section>
+    <section class="ds-sec" id="conceito-de-cor"><p class=ds-eyebrow>Guia da marca</p><h2>Conceito de cor</h2><p>O símbolo carrega a cor; o nome carrega a base. São três arcos empilhados, um sobre o outro, e cada cor tem um papel:</p>
+<div class="ds-table"><table><thead><tr><th>Papel</th><th>Token</th><th>Cor</th><th>Significado</th></tr></thead><tbody><tr><td>Rosa</td><td><code>brand-rosa</code></td><td><code>#E0457B</code></td><td>cuidado e prevenção, a causa (Outubro Rosa)</td></tr><tr><td>Coral</td><td><code>brand-coral</code></td><td><code>#FF6B4A</code></td><td>energia e movimento, o treino</td></tr><tr><td>Lilás</td><td><code>brand-lilas</code></td><td><code>#A98BFF</code></td><td>acolhimento e ciclo, o cuidado contínuo</td></tr><tr><td>Ameixa</td><td><code>brand-ameixa</code></td><td><code>#2A0E1F</code></td><td>a base: wordmark, fundos escuros</td></tr><tr><td>Blush</td><td><code>brand-blush</code></td><td><code>#F9E3EA</code></td><td>alívio: fundos de seção e cartelas</td></tr></tbody></table></div>
+<ul><li>O neutro escuro nunca é <code>#000</code>. Use <code>brand-ameixa</code>, um quase-preto com sotaque rosado, ainda da família da marca.</li><li>As cores de marca são para o símbolo e para blocos grandes. Na interface use os tokens de papel: <code>accent</code> para a ação principal, <code>accent-ink</code> para texto rosa, <code>coral-ink</code> e <code>coral-soft</code> no domínio treino, <code>lilas-ink</code> e <code>lilas-soft</code> no domínio ciclo e acolhimento.</li><li>Coral e lilás nunca viram texto sobre fundo claro: ficam abaixo de 3:1. O rosa da marca também não serve para texto pequeno (3.7:1); para isso existe <code>accent-ink</code>.</li><li>O degradê rosa → coral → lilás (<code>dela-simbolo-gradiente</code>) é para capas, abertura de vídeo e momentos expressivos. Nunca é a assinatura padrão, nunca vai atrás de texto corrido e nunca é usado em interface.</li></ul></section><section class="ds-sec" id="status-e-prazos"><p class=ds-eyebrow>Guia da marca</p><h2>Status e prazos</h2><p>A jornada mostra prazos legais (30 dias para os exames após a suspeita, Lei 13.896/2019; 60 dias para o início do tratamento, Lei 12.732/2012). Cada estado tem cor, ícone e palavra, sempre os três:</p>
+<ul><li>Em dia: <code>ok</code> sobre <code>ok-soft</code>, ícone de check. É azul-petróleo, e não verde, para não ser confundido com o vermelho por quem tem daltonismo.</li><li>Atenção (7 dias ou menos): <code>warn</code> sobre <code>warn-soft</code>, ícone de relógio, com os dias restantes ("Atenção · 5 dias").</li><li>Vencido: <code>danger</code> sobre <code>danger-soft</code>, ícone de x. O rosa da marca é vizinho do vermelho, por isso a palavra e o ícone são obrigatórios.</li><li>Emergência do check-in: o <code>Alert</code> de <code>danger</code> com o botão "Ligar 192". Fica sempre no topo da tela Hoje.</li></ul></section><section class="ds-sec" id="tipografia"><p class=ds-eyebrow>Guia da marca</p><h2>Tipografia</h2><ul><li><code>display</code> (Fraunces, com o eixo SOFT no máximo): títulos. <code>display-xl</code> abre vídeo, capa de slide e hero da landing; <code>display-lg</code> titula seções; <code>display-md</code> titula telas do app.</li><li><code>display-italic</code>: só a palavra que leva a ênfase dentro de um título, como em "o corpo <em>dela</em>". Nunca uma frase inteira.</li><li><code>sans</code> (Hanken Grotesk, a mesma família do sistema da Actuar): todo o resto. <code>body</code> no app, <code>body-lg</code> na landing e no "por que ajustamos", <code>label</code> em chips e botões, <code>eyebrow</code> em caixa alta acima de títulos, <code>caption</code> em fontes e no aviso médico.</li><li>Números heróis (dias restantes, minutos de treino) em <code>stat-xl</code> ou <code>stat-md</code>, sempre com <code>font-variant-numeric: tabular-nums</code>. Um número grande por card, com uma frase dizendo de onde ele vem.</li><li>As duas famílias vêm do Google Fonts; o <code>components/bundle.css</code> já faz o import.</li></ul></section><section class="ds-sec" id="forma-espaco-e-profundidade"><p class=ds-eyebrow>Guia da marca</p><h2>Forma, espaço e profundidade</h2><ul><li>Cantos generosos, como nas referências de apps de bem-estar: <code>radius-lg</code> em cards, <code>radius-md</code> em botões e cards internos, <code>radius-pill</code> em chips, segmentos e na navegação, <code>radius-xl</code> no mockup do celular e nos blocos da landing.</li><li>Espaçamento em passos de 4px (<code>space-1</code> a <code>space-24</code>). Gutter lateral do app: <code>space-4</code>. Padding de card: <code>space-5</code>. Entre cards: <code>space-6</code>.</li><li>Profundidade com sombra suave, não com borda: <code>shadow-card</code> em cards sobre <code>bg</code>, <code>shadow-float</code> na navegação, em sheets e no celular dos vídeos. Card dentro de card não tem sombra; usa <code>surface-sunken</code>.</li><li>Bordas só em controles: <code>line-strong</code> em campos e no botão secundário (3:1). <code>line</code> é só divisória.</li></ul></section><section class="ds-sec" id="iconografia"><p class=ds-eyebrow>Guia da marca</p><h2>Iconografia</h2><p>Ícones de traço, 24px de grade, traço de 2px, pontas e junções arredondadas, no estilo Lucide. No app, use <code>lucide-react</code>. A cor vem de <code>currentColor</code>: <code>ink-muted</code> em repouso, <code>accent</code> ou <code>on-accent</code> quando ativos. Nos vídeos, os ícones são rosa (<code>brand-rosa</code>) sobre ameixa ou blush. Sem emoji em interface, em slides e em vídeo.</p></section><section class="ds-sec" id="movimento"><p class=ds-eyebrow>Guia da marca</p><h2>Movimento</h2><ul><li>Entradas usam <code>ease-out</code> com <code>duration-base</code> (280ms). O número herói entra em <code>duration-slow</code>, contando do zero. Hover e press usam <code>duration-fast</code>.</li><li>O que se desloca de um lugar a outro usa <code>ease-in-out</code>. Prefira molas suaves a quiques: o Dela acolhe, não pula.</li><li>O símbolo anima de baixo para cima: lilás, coral, rosa, um arco por vez, cada um com 80ms de atraso. É a assinatura de abertura e fechamento do vídeo e o loading do app.</li><li>Com <code>prefers-reduced-motion</code>, troque deslocamento e escala por fade de <code>duration-fast</code>.</li></ul></section><section class="ds-sec" id="voz-e-texto"><p class=ds-eyebrow>Guia da marca</p><h2>Voz e texto</h2><ul><li>Português do Brasil, tratando a usuária por "você". O app fala dela na terceira pessoa só na marca ("o corpo dela", "Dela").</li><li>Frases curtas e diretas. O título diz a ação ou o fato: "Treino de hoje", "Faltam 18 dias", "Ligue 192 agora".</li><li>Apoio e educação, nunca diagnóstico: "podem indicar", nunca "você está tendo". O app não interpreta exame, não estima risco e não indica terapia.</li><li>Toda recomendação mostra o motivo e a fonte ("Sua energia hoje é 2 de 5: trocamos o treino moderado pelo leve. Fonte: ACSM 2019").</li><li>O aviso "O Dela não substitui orientação médica" (componente <code>Notice</code>) aparece no cadastro, nas telas Hoje, Treino e Jornada e na landing.</li><li>Sem exclamação, sem emoji e sem urgência fabricada. A única urgência real é o 192.</li></ul></section><section class="ds-sec" id="onde-cada-coisa-aparece"><p class=ds-eyebrow>Guia da marca</p><h2>Onde cada coisa aparece</h2><ul><li>App (MVP): fundo <code>bg</code>, cards <code>surface</code>, tema claro e escuro pelos tokens. Componentes: <code>Button</code>, <code>Chip</code>, <code>Alert</code>, <code>StatCard</code>, <code>Scale</code>, <code>WorkoutCard</code>, <code>JourneyTimeline</code>, <code>Notice</code>, <code>NavBar</code>, <code>ConsentField</code>.</li><li>Landing page: hero em <code>display-xl</code> sobre <code>bg</code> com o celular em <code>radius-xl</code> e <code>shadow-float</code>; seções separadas por <code>space-16</code>, alternando <code>bg</code> e <code>brand-blush</code>; uma faixa de impacto em <code>brand-ameixa</code> com o dado de abertura ("Só 6% dos estudos de ciência do esporte foram feitos só com mulheres").</li><li>Vídeo motion (30 a 40s): abre em <code>brand-ameixa</code> com o símbolo animado, passa a frase do problema em <code>display-xl</code> com a palavra de ênfase em <code>display-italic</code>, mostra três telas do app no celular (Hoje, Treino com "por que ajustamos", Jornada com o prazo), tem um cartão de cor cheia em <code>brand-rosa</code> com a frase da marca e fecha no lockup <code>dela-logo-cor-fundo-escuro</code> com o endereço do app.</li><li>Slides do pitch: 16:9, fundo <code>bg</code> ou <code>brand-ameixa</code>, título em <code>display-lg</code>, um número herói por slide quando houver dado, fontes em <code>caption</code> no rodapé.</li></ul></section><section class="ds-sec" id="acessibilidade"><p class=ds-eyebrow>Guia da marca</p><h2>Acessibilidade</h2><ul><li>Todo texto passa 4.5:1 sobre os fundos que o seu token cita, nos dois temas. Cada token de cor diz em que fundos pode ser usado.</li><li>Foco do teclado: 2px de folga na cor <code>bg</code> e anel sólido de 2px em <code>focus</code>.</li><li>Alvos de toque com 44px no mínimo (botões com 48px).</li><li>Estado nunca só pela cor: prazo e alerta sempre têm palavra e ícone.</li></ul></section>
+    <section class="ds-sec" id="cores"><p class=ds-eyebrow>Tokens</p><h2>Cores</h2><p>Duas amostras por token: tema claro e tema escuro. As cores de marca são iguais nos dois.</p><div class="ds-table"><table><thead><tr><th>Amostra</th><th>Token</th><th>Claro</th><th>Escuro</th><th>Uso</th></tr></thead><tbody><tr>
+  <td><span class="ds-sw" style="background:#E0457B"></span><span class="ds-sw" style="background:#E0457B"></span></td>
+  <td><code>--brand-rosa</code></td><td><code>#E0457B</code></td><td><code>#E0457B</code></td><td>Rosa Dela: cuidado e prevenção, a causa (Outubro Rosa). Banda de cima do símbolo e blocos de cor grandes. Não use em texto pequeno (3.7:1 sobre bg).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FF6B4A"></span><span class="ds-sw" style="background:#FF6B4A"></span></td>
+  <td><code>--brand-coral</code></td><td><code>#FF6B4A</code></td><td><code>#FF6B4A</code></td><td>Coral: energia e movimento, o treino. Banda do meio do símbolo e marcas gráficas. Nunca texto (2.6:1 sobre bg claro).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#A98BFF"></span><span class="ds-sw" style="background:#A98BFF"></span></td>
+  <td><code>--brand-lilas</code></td><td><code>#A98BFF</code></td><td><code>#A98BFF</code></td><td>Lilás: acolhimento e ciclo, o cuidado contínuo. Banda de baixo do símbolo e marcas gráficas. Nunca texto sobre fundo claro (2.5:1).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#2A0E1F"></span><span class="ds-sw" style="background:#2A0E1F"></span></td>
+  <td><code>--brand-ameixa</code></td><td><code>#2A0E1F</code></td><td><code>#2A0E1F</code></td><td>Ameixa: quase-preto com sotaque rosado. Wordmark, fundo escuro de vídeo e slides. Nunca #000.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#F9E3EA"></span><span class="ds-sw" style="background:#F9E3EA"></span></td>
+  <td><code>--brand-blush</code></td><td><code>#F9E3EA</code></td><td><code>#F9E3EA</code></td><td>Blush: tinta de alívio para blocos grandes, fundos de seção na landing e cartelas de vídeo.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FBF6F4"></span><span class="ds-sw" style="background:#170A12"></span></td>
+  <td><code>--bg</code></td><td><code>#FBF6F4</code></td><td><code>#170A12</code></td><td>Fundo da página e da tela do app.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FFFFFF"></span><span class="ds-sw" style="background:#24111C"></span></td>
+  <td><code>--surface</code></td><td><code>#FFFFFF</code></td><td><code>#24111C</code></td><td>Cards, sheets e campos sobre bg.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#F7E6EA"></span><span class="ds-sw" style="background:#2E1624"></span></td>
+  <td><code>--surface-sunken</code></td><td><code>#F7E6EA</code></td><td><code>#2E1624</code></td><td>Áreas recuadas: trilho de segmentos, faixa do aviso médico, bloco secundário dentro de um card.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#EBD9DE"></span><span class="ds-sw" style="background:#3D2433"></span></td>
+  <td><code>--line</code></td><td><code>#EBD9DE</code></td><td><code>#3D2433</code></td><td>Divisórias e contornos decorativos. Não serve como borda de controle (contraste baixo).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#9C7B8C"></span><span class="ds-sw" style="background:#8A6A7B"></span></td>
+  <td><code>--line-strong</code></td><td><code>#9C7B8C</code></td><td><code>#8A6A7B</code></td><td>Borda de campos, checkbox e botão secundário: 3:1 sobre surface nos dois temas.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#2A0E1F"></span><span class="ds-sw" style="background:#FBEFF3"></span></td>
+  <td><code>--ink</code></td><td><code>#2A0E1F</code></td><td><code>#FBEFF3</code></td><td>Texto principal sobre bg, surface e surface-sunken.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#75566A"></span><span class="ds-sw" style="background:#C7AEBB"></span></td>
+  <td><code>--ink-muted</code></td><td><code>#75566A</code></td><td><code>#C7AEBB</code></td><td>Texto secundário, legendas e metadados sobre bg, surface, surface-sunken e accent-soft.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#C8235F"></span><span class="ds-sw" style="background:#FF7AA6"></span></td>
+  <td><code>--accent</code></td><td><code>#C8235F</code></td><td><code>#FF7AA6</code></td><td>Preenchimento do botão primário, item ativo da navegação e anel de progresso. Texto sobre ele: on-accent.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FFFFFF"></span><span class="ds-sw" style="background:#2A0E1F"></span></td>
+  <td><code>--on-accent</code></td><td><code>#FFFFFF</code></td><td><code>#2A0E1F</code></td><td>Texto e ícone sobre accent (5.4:1 no claro, 7.3:1 no escuro).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#B0194F"></span><span class="ds-sw" style="background:#FF8FB3"></span></td>
+  <td><code>--accent-ink</code></td><td><code>#B0194F</code></td><td><code>#FF8FB3</code></td><td>Links e texto de destaque rosa sobre bg, surface, surface-sunken e accent-soft.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FCE3EC"></span><span class="ds-sw" style="background:#4A1A33"></span></td>
+  <td><code>--accent-soft</code></td><td><code>#FCE3EC</code></td><td><code>#4A1A33</code></td><td>Fundo de chip ativo, seleção e realce suave. Texto sobre ele: accent-ink ou ink.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#A63A1A"></span><span class="ds-sw" style="background:#FF9A7F"></span></td>
+  <td><code>--coral-ink</code></td><td><code>#A63A1A</code></td><td><code>#FF9A7F</code></td><td>Texto e ícones do domínio treino (intensidade, minutos) sobre bg, surface e coral-soft.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FFE6DE"></span><span class="ds-sw" style="background:#45201A"></span></td>
+  <td><code>--coral-soft</code></td><td><code>#FFE6DE</code></td><td><code>#45201A</code></td><td>Fundo de tags e cards do treino.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#6B3FD6"></span><span class="ds-sw" style="background:#C9B2FF"></span></td>
+  <td><code>--lilas-ink</code></td><td><code>#6B3FD6</code></td><td><code>#C9B2FF</code></td><td>Texto e ícones do domínio ciclo e acolhimento sobre bg, surface e lilas-soft.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#EEE6FF"></span><span class="ds-sw" style="background:#2F2348"></span></td>
+  <td><code>--lilas-soft</code></td><td><code>#EEE6FF</code></td><td><code>#2F2348</code></td><td>Fundo de cards de ciclo, check-in e conteúdo educativo.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#1D6A86"></span><span class="ds-sw" style="background:#7CCFEA"></span></td>
+  <td><code>--ok</code></td><td><code>#1D6A86</code></td><td><code>#7CCFEA</code></td><td>Prazo em dia e etapa concluída. Azul-petróleo de propósito: sai do eixo vermelho-verde e se separa de danger para quem tem daltonismo. Sempre com palavra ou ícone.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#DFF0F6"></span><span class="ds-sw" style="background:#173640"></span></td>
+  <td><code>--ok-soft</code></td><td><code>#DFF0F6</code></td><td><code>#173640</code></td><td>Fundo do chip Em dia. Texto sobre ele: ok.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#8F5400"></span><span class="ds-sw" style="background:#F2C066"></span></td>
+  <td><code>--warn</code></td><td><code>#8F5400</code></td><td><code>#F2C066</code></td><td>Prazo perto de vencer e procurar atendimento. Texto sobre bg, surface e warn-soft.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FBEBCF"></span><span class="ds-sw" style="background:#3D2C0F"></span></td>
+  <td><code>--warn-soft</code></td><td><code>#FBEBCF</code></td><td><code>#3D2C0F</code></td><td>Fundo do chip Atenção e do card de procurar atendimento.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#B42318"></span><span class="ds-sw" style="background:#FF8A80"></span></td>
+  <td><code>--danger</code></td><td><code>#B42318</code></td><td><code>#FF8A80</code></td><td>Prazo vencido e emergência. Sempre com ícone e palavra, nunca só a cor (o rosa da marca é vizinho).</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FBE1E1"></span><span class="ds-sw" style="background:#4A1518"></span></td>
+  <td><code>--danger-soft</code></td><td><code>#FBE1E1</code></td><td><code>#4A1518</code></td><td>Fundo do chip Vencido e do card de emergência.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#FFFFFF"></span><span class="ds-sw" style="background:#2A0E1F"></span></td>
+  <td><code>--on-danger</code></td><td><code>#FFFFFF</code></td><td><code>#2A0E1F</code></td><td>Texto do botão Ligar 192 sobre danger.</td></tr><tr>
+  <td><span class="ds-sw" style="background:#6B3FD6"></span><span class="ds-sw" style="background:#C9B2FF"></span></td>
+  <td><code>--focus</code></td><td><code>#6B3FD6</code></td><td><code>#C9B2FF</code></td><td>Anel de foco do teclado: 2px de folga na cor bg e anel sólido de 2px. Mais de 5:1 sobre bg e surface nos dois temas.</td></tr></tbody></table></div></section>
+    <section class="ds-sec" id="tipografia"><p class=ds-eyebrow>Tokens</p><h2>Tipografia</h2><p>Famílias: <code>&quot;Fraunces&quot;, Georgia, &quot;Times New Roman&quot;, serif</code> para títulos e <code>&quot;Hanken Grotesk&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif</code> para o resto.</p><div class="ds-type">
+  <div class="ds-type-meta"><code>.display-xl</code><span>Display · 64px / 64px · 560 · -0.02em</span><span>Abertura do vídeo, capa de slide e hero da landing. Um por tela.</span></div>
+  <p class="display-xl">O corpo dela</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.display-lg</code><span>Display · 44px / 48px · 560 · -0.015em</span><span>Título de seção da landing e de slide.</span></div>
+  <p class="display-lg">Treino que se adapta</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.display-md</code><span>Display · 30px / 36px · 560 · -0.01em</span><span>Título de tela no app.</span></div>
+  <p class="display-md">Bom dia, Ana</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.display-italic</code><span>Display · 44px / 48px · 400 · itálico</span><span>Só a palavra que leva a ênfase dentro de um título (o corpo <em>dela</em>). Nunca uma frase inteira.</span></div>
+  <p class="display-italic">dela</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.title</code><span>Texto · 19px / 24px · 650</span><span>Título de card e de seção no app.</span></div>
+  <p class="title">Treino de hoje</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.body-lg</code><span>Texto · 17px / 26px · 400</span><span>Texto corrido da landing e explicações do por que ajustamos.</span></div>
+  <p class="body-lg">Reduzimos a carga do braço esquerdo por causa do linfedema.</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.body</code><span>Texto · 15px / 22px · 400</span><span>Texto padrão do app.</span></div>
+  <p class="body">Faltam 12 dias para o prazo de 30 dias da biópsia.</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.label</code><span>Texto · 13px / 16px · 600 · 0.01em</span><span>Botões pequenos, chips e rótulos de campo.</span></div>
+  <p class="label">Em dia</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.eyebrow</code><span>Texto · 12px / 16px · 600 · 0.08em</span><span>Sobretítulo em caixa alta acima de um título. Um por bloco.</span></div>
+  <p class="eyebrow">JORNADA</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.caption</code><span>Texto · 12px / 16px · 400</span><span>Fontes, notas e o aviso médico.</span></div>
+  <p class="caption">Fonte: Lei 13.896/2019</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.stat-xl</code><span>Números · 72px / 72px · 600 · -0.03em</span><span>Número herói: dias restantes, minutos de treino. Sempre com tabular-nums.</span></div>
+  <p class="stat-xl">18</p></div><div class="ds-type">
+  <div class="ds-type-meta"><code>.stat-md</code><span>Números · 34px / 38px · 600 · -0.02em</span><span>Números em cards de resumo.</span></div>
+  <p class="stat-md">150 min</p></div></section>
+    <section class="ds-sec" id="espaco-e-forma"><p class=ds-eyebrow>Tokens</p><h2>Espaço, raios e sombras</h2><h3>Espaçamento</h3><div class="ds-table"><table><tbody><tr><td><span class="ds-space" style="width:4px"></span></td><td><code>--space-1</code></td><td><code>4px</code></td><td>Folga entre ícone e texto.</td></tr><tr><td><span class="ds-space" style="width:8px"></span></td><td><code>--space-2</code></td><td><code>8px</code></td><td>Gap dentro de chips e entre rótulo e valor.</td></tr><tr><td><span class="ds-space" style="width:12px"></span></td><td><code>--space-3</code></td><td><code>12px</code></td><td>Gap entre itens de lista e padding horizontal de chip.</td></tr><tr><td><span class="ds-space" style="width:16px"></span></td><td><code>--space-4</code></td><td><code>16px</code></td><td>Padding de card compacto e gutter lateral do app.</td></tr><tr><td><span class="ds-space" style="width:20px"></span></td><td><code>--space-5</code></td><td><code>20px</code></td><td>Padding de card padrão.</td></tr><tr><td><span class="ds-space" style="width:24px"></span></td><td><code>--space-6</code></td><td><code>24px</code></td><td>Gap entre cards e padding de sheet.</td></tr><tr><td><span class="ds-space" style="width:32px"></span></td><td><code>--space-8</code></td><td><code>32px</code></td><td>Separação entre grupos de conteúdo.</td></tr><tr><td><span class="ds-space" style="width:48px"></span></td><td><code>--space-12</code></td><td><code>48px</code></td><td>Respiro entre seções no app.</td></tr><tr><td><span class="ds-space" style="width:64px"></span></td><td><code>--space-16</code></td><td><code>64px</code></td><td>Separação entre seções da landing.</td></tr><tr><td><span class="ds-space" style="width:96px"></span></td><td><code>--space-24</code></td><td><code>96px</code></td><td>Respiro de hero e de slide.</td></tr></tbody></table></div><h3>Raios</h3><div class="ds-table"><table><tbody><tr><td><span class="ds-radius" style="border-radius:10px"></span></td><td><code>--radius-sm</code></td><td><code>10px</code></td><td>Campos, checkbox e botões pequenos.</td></tr><tr><td><span class="ds-radius" style="border-radius:16px"></span></td><td><code>--radius-md</code></td><td><code>16px</code></td><td>Botões, cards compactos e cards dentro de cards.</td></tr><tr><td><span class="ds-radius" style="border-radius:24px"></span></td><td><code>--radius-lg</code></td><td><code>24px</code></td><td>Cards de conteúdo e sheets.</td></tr><tr><td><span class="ds-radius" style="border-radius:36px"></span></td><td><code>--radius-xl</code></td><td><code>36px</code></td><td>Painéis grandes, mockup do celular e blocos da landing.</td></tr><tr><td><span class="ds-radius" style="border-radius:999px"></span></td><td><code>--radius-pill</code></td><td><code>999px</code></td><td>Chips, segmentos e a barra de navegação flutuante.</td></tr></tbody></table></div><h3>Sombras</h3><div class="ds-table"><table><tbody><tr><td><span class="ds-shadow" style="box-shadow:var(--shadow-card)"></span></td><td><code>--shadow-card</code></td><td><code>0 1px 2px rgba(42,14,31,0.06), 0 8px 24px rgba(42,14,31,0.07)</code></td><td>Cards sobre bg. Card dentro de card não leva sombra.</td></tr><tr><td><span class="ds-shadow" style="box-shadow:var(--shadow-float)"></span></td><td><code>--shadow-float</code></td><td><code>0 12px 40px rgba(42,14,31,0.16)</code></td><td>Navegação flutuante, sheets e o celular nos vídeos.</td></tr></tbody></table></div></section>
+    <section class="ds-sec" id="movimento"><p class=ds-eyebrow>Tokens</p><h2>Movimento</h2><p>Movimento do app e do vídeo. Com prefers-reduced-motion, troque deslocamento e escala por fade de duration-fast.</p><div class="ds-table"><table><tbody><tr><td></td><td><code>--duration-fast</code></td><td><code>160ms</code></td><td>Hover, press e troca de chip.</td></tr><tr><td></td><td><code>--duration-base</code></td><td><code>280ms</code></td><td>Entrada de card e abertura de sheet.</td></tr><tr><td></td><td><code>--duration-slow</code></td><td><code>520ms</code></td><td>Transição de tela e entrada do número herói.</td></tr><tr><td></td><td><code>--ease-out</code></td><td><code>cubic-bezier(0.22, 1, 0.36, 1)</code></td><td>Padrão para tudo que entra na tela.</td></tr><tr><td></td><td><code>--ease-in-out</code></td><td><code>cubic-bezier(0.65, 0, 0.35, 1)</code></td><td>Algo que se move de um lugar a outro da tela (morph, câmera no vídeo).</td></tr></tbody></table></div></section>
+    <section class="ds-sec" id="logos"><p class=ds-eyebrow>Marca</p><h2>Logos</h2><div class="ds-logos"><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_1)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_1)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><figcaption><code>dela-logo-cor-fundo-claro.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#2A0E1F"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm1_2)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm2_2)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><figcaption><code>dela-logo-cor-fundo-escuro.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#2A0E1F"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#2A0E1F" mask="url(#lm1_3)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#2A0E1F" mask="url(#lm2_3)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><figcaption><code>dela-logo-mono-ameixa.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#2A0E1F"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" aria-hidden="true"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm1_4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm2_4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#lm1_4)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#lm2_4)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div><figcaption><code>dela-logo-mono-branco.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#2A0E1F"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#2A0E1F" mask="url(#sm1_5)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#2A0E1F" mask="url(#sm2_5)"/></g></svg></div><figcaption><code>dela-simbolo-ameixa.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#2A0E1F"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#sm1_6)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#sm2_6)"/></g></svg></div><figcaption><code>dela-simbolo-branco.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><mask id="sm1_7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#sm1_7)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#sm2_7)"/></g></svg></div><figcaption><code>dela-simbolo-cor.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" aria-hidden="true"><defs><linearGradient id="g_8" gradientUnits="userSpaceOnUse" x1="13" y1="13" x2="87" y2="95"><stop offset="0" stop-color="#E0457B"/><stop offset=".55" stop-color="#FF6B4A"/><stop offset="1" stop-color="#A98BFF"/></linearGradient></defs><defs><mask id="sm1_8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm2_8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="url(#g_8)"/><path d="M20 69A30 30 0 0 1 80 69" stroke="url(#g_8)" mask="url(#sm1_8)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="url(#g_8)" mask="url(#sm2_8)"/></g></svg></div><figcaption><code>dela-simbolo-gradiente.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><figcaption><code>dela-wordmark-ameixa.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#2A0E1F"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><figcaption><code>dela-wordmark-branco.svg</code></figcaption></figure><figure class="ds-logo"><div style="background:#FFFFFF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 159 69" aria-hidden="true"><g fill="none" stroke="#C8235F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></svg></div><figcaption><code>dela-wordmark-rosa.svg</code></figcaption></figure></div><p>Todos em SVG com fundo transparente. Como são exibidos por <code>&lt;img&gt;</code>, a cor está gravada em cada arquivo:</p>
+<div class="ds-table"><table><thead><tr><th>Arquivo</th><th>Tinta</th><th>Uso</th></tr></thead><tbody><tr><td><code>dela-logo-cor-fundo-claro.svg</code></td><td>símbolo rosa, coral e lilás; nome <code>#2A0E1F</code></td><td>Uso padrão, sobre fundo claro.</td></tr><tr><td><code>dela-logo-cor-fundo-escuro.svg</code></td><td>símbolo colorido; nome <code>#FFFFFF</code></td><td>Sobre ameixa, foto escura e vídeo.</td></tr><tr><td><code>dela-logo-mono-ameixa.svg</code></td><td>tudo <code>#2A0E1F</code></td><td>Uma tinta, sobre fundo claro.</td></tr><tr><td><code>dela-logo-mono-branco.svg</code></td><td>tudo <code>#FFFFFF</code></td><td>Sobre rosa, foto colorida ou fundo escuro.</td></tr><tr><td><code>dela-simbolo-cor.svg</code></td><td><code>#E0457B</code>, <code>#FF6B4A</code>, <code>#A98BFF</code></td><td>Ícone do app, favicon, avatar. Funciona em fundo claro ou escuro.</td></tr><tr><td><code>dela-simbolo-gradiente.svg</code></td><td>degradê rosa, coral e lilás</td><td>Capas, abertura de vídeo e momentos expressivos. Nunca como assinatura.</td></tr><tr><td><code>dela-simbolo-ameixa.svg</code></td><td><code>#2A0E1F</code></td><td>Uma tinta, sobre fundo claro.</td></tr><tr><td><code>dela-simbolo-branco.svg</code></td><td><code>#FFFFFF</code></td><td>Uma tinta, sobre fundo escuro ou rosa.</td></tr><tr><td><code>dela-wordmark-ameixa.svg</code></td><td><code>#2A0E1F</code></td><td>Só o nome, sobre fundo claro.</td></tr><tr><td><code>dela-wordmark-branco.svg</code></td><td><code>#FFFFFF</code></td><td>Só o nome, sobre fundo escuro.</td></tr><tr><td><code>dela-wordmark-rosa.svg</code></td><td><code>#C8235F</code></td><td>Versão vibrante do nome, opcional, em peças de campanha.</td></tr></tbody></table></div></section>
+    <section class="ds-sec ds-comp" id="c-alert">
+  <p class="ds-eyebrow">Componente · Status</p><h2>Alert</h2><p class=ds-sub>Triagem do check-in</p>
+  <div class="ds-preview">
+<div class="dl-stack">
+  <div class="dl-alert dl-alert--danger" role="alert">
+    <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p class="dl-alert__title">Ligue 192 agora</p>
+    <p class="dl-alert__body">Falta de ar com suor frio e dor no braço podem indicar um problema no coração. Em mulheres, o infarto muitas vezes não vem com dor forte no peito.</p>
+    <div class="dl-alert__actions"><button class="dl-btn dl-btn--danger dl-btn--sm"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Ligar 192</button></div>
+  </div>
+  <div class="dl-alert dl-alert--warn">
+    <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    <p class="dl-alert__title">Procure atendimento hoje</p>
+    <p class="dl-alert__body">Febre durante a quimioterapia precisa de avaliação no mesmo dia.</p>
+  </div>
+  <div class="dl-alert dl-alert--info">
+    <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <p class="dl-alert__title">Dor que te para não é normal</p>
+    <p class="dl-alert__body">Você registrou dor pélvica forte 3 vezes este mês. Vale levar esse registro à próxima consulta.</p>
+  </div>
+</div>
+</div>
+  <div class="ds-readme"><p>Card de resultado da triagem do check-in, do mais grave ao informativo.</p>
+<ul><li><code>dl-alert--danger</code>: emergência. Título no imperativo ("Ligue 192 agora"), explicação de uma frase e o botão <code>dl-btn--danger</code>. Usa <code>role="alert"</code>. Fica no topo da tela Hoje, acima de tudo.</li><li><code>dl-alert--warn</code>: procurar atendimento no mesmo dia.</li><li><code>dl-alert--info</code> (lilás): conteúdo educativo, como endometriose e sinais do climatério.</li></ul>
+<p>O consumidor fornece o título, o corpo e as ações. O texto informa e orienta; nunca diagnostica ("podem indicar", nunca "você está tendo").</p></div></section><section class="ds-sec ds-comp" id="c-button">
+  <p class="ds-eyebrow">Componente · Ações</p><h2>Button</h2><p class=ds-sub>Primário, secundário, fantasma e emergência</p>
+  <div class="ds-preview">
+<div class="dl-row">
+  <button class="dl-btn dl-btn--primary">Começar treino <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="dl-btn dl-btn--secondary">Registrar exame</button>
+  <button class="dl-btn dl-btn--ghost">Por que ajustamos?</button>
+  <button class="dl-btn dl-btn--danger"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Ligar 192</button>
+</div>
+<div class="dl-row" style="padding-top:0">
+  <button class="dl-btn dl-btn--primary dl-btn--sm">Fiz o treino</button>
+  <button class="dl-btn dl-btn--secondary dl-btn--sm"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar carta</button>
+  <button class="dl-btn dl-btn--primary" disabled>Criar conta</button>
+</div>
+</div>
+  <div class="ds-readme"><p>Botão de ação do Dela, com 48px de altura mínima para toque com o polegar.</p>
+<ul><li><code>dl-btn--primary</code> (fundo <code>accent</code>, texto <code>on-accent</code>): a ação principal da tela. Uma por tela.</li><li><code>dl-btn--secondary</code> (fundo <code>surface</code>, borda <code>line-strong</code>): ações de apoio, como registrar exame e editar perfil.</li><li><code>dl-btn--ghost</code> (texto <code>accent-ink</code>): ações de leitura, como "Por que ajustamos?" e "Ver fontes".</li><li><code>dl-btn--danger</code> (fundo <code>danger</code>, texto <code>on-danger</code>): só para "Ligar 192" no alerta de emergência. Sempre com o ícone de telefone.</li><li><code>dl-btn--sm</code>: 36px, dentro de cards. <code>dl-btn--block</code>: largura total no rodapé de formulários.</li></ul>
+<p>O consumidor fornece o rótulo como verbo no infinitivo ou imperativo curto ("Começar treino", "Copiar carta"). Ícone opcional à esquerda (ação) ou seta à direita (avançar). O botão desabilitado de "Criar conta" só habilita quando os dois consentimentos estão marcados.</p></div></section><section class="ds-sec ds-comp" id="c-chip">
+  <p class="ds-eyebrow">Componente · Status</p><h2>Chip</h2><p class=ds-sub>Estados de prazo e domínios</p>
+  <div class="ds-preview">
+<div class="dl-row">
+  <span class="dl-chip dl-chip--ok"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Em dia</span>
+  <span class="dl-chip dl-chip--warn"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Atenção · 5 dias</span>
+  <span class="dl-chip dl-chip--danger"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Vencido há 3 dias</span>
+  <span class="dl-chip dl-chip--neutral">Aguardando</span>
+</div>
+<div class="dl-row" style="padding-top:0">
+  <span class="dl-chip dl-chip--treino">Moderada</span>
+  <span class="dl-chip dl-chip--ciclo">Fase lútea</span>
+  <span class="dl-chip dl-chip--accent">Pós-mastectomia</span>
+</div>
+</div>
+  <div class="ds-readme"><p>Rótulo curto de estado ou categoria, em forma de pílula.</p>
+<ul><li>Prazo da jornada: <code>dl-chip--ok</code> (Em dia), <code>dl-chip--warn</code> (Atenção, faltam 7 dias ou menos), <code>dl-chip--danger</code> (Vencido), <code>dl-chip--neutral</code> (Aguardando a etapa anterior). Esses quatro levam ícone e palavra; a cor nunca carrega o estado sozinha.</li><li>Domínio: <code>dl-chip--treino</code> (coral) para intensidade e tipo de treino, <code>dl-chip--ciclo</code> (lilás) para fase de vida e ciclo, <code>dl-chip--accent</code> (rosa) para o perfil de tratamento.</li></ul>
+<p>O consumidor fornece o texto (até 3 palavras) e, nos estados de prazo, o ícone. Não use chip como botão.</p></div></section><section class="ds-sec ds-comp" id="c-consentfield">
+  <p class="ds-eyebrow">Componente · Entrada</p><h2>ConsentField</h2><p class=ds-sub>Cadastro com consentimento separado</p>
+  <div class="ds-preview">
+<form class="dl-stack" onsubmit="event.preventDefault()">
+  <div class="dl-field"><label for="email">E-mail</label><input class="dl-input" id="email" type="email" value="ana@demo.dela"></div>
+  <label class="dl-check"><input type="checkbox" id="c1"><span>Li e aceito os termos de uso.</span></label>
+  <label class="dl-check"><input type="checkbox" id="c2"><span>Autorizo o Dela a tratar meus dados de saúde (ciclo, sintomas, tratamento e exames) <b>somente</b> para adaptar meus treinos e acompanhar meus prazos. Posso apagar tudo a qualquer momento.</span></label>
+</form>
+</div>
+  <div class="ds-readme"><p>Campos de formulário e os dois checkboxes de consentimento do cadastro.</p>
+<p>Os dois consentimentos ficam separados e desmarcados (LGPD art. 11, I: consentimento específico e destacado para dado de saúde). O texto diz para que o dado serve e que dá para apagar tudo. Campos com rótulo visível acima, 48px de altura e borda <code>line-strong</code>.</p></div></section><section class="ds-sec ds-comp" id="c-journeytimeline">
+  <p class="ds-eyebrow">Componente · Dados</p><h2>JourneyTimeline</h2><p class=ds-sub>Etapas da jornada com prazo legal</p>
+  <div class="ds-preview">
+<div class="dl-stack" style="max-width:420px">
+  <div class="dl-card">
+    <div class="dl-card__head"><h3 class="dl-card__title">Jornada da mama</h3><span class="dl-chip dl-chip--warn"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Atenção</span></div>
+    <ol class="dl-timeline">
+      <li class="dl-step dl-step--done"><span class="dl-step__dot"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="dl-step__name">Mamografia</span><br><span class="dl-step__date">02/09/2026</span></span><span class="dl-chip dl-chip--ok">Feito</span></li>
+      <li class="dl-step dl-step--done"><span class="dl-step__dot"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><span class="dl-step__name">Laudo BI-RADS 4</span><br><span class="dl-step__date">16/09/2026</span></span><span class="dl-chip dl-chip--ok">Feito</span></li>
+      <li class="dl-step dl-step--current"><span class="dl-step__dot"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><span class="dl-step__name">Biópsia</span><br><span class="dl-step__date">prazo até 01/11/2026</span></span><span class="dl-chip dl-chip--warn"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 5 dias</span></li>
+      <li class="dl-step"><span class="dl-step__dot"></span><span><span class="dl-step__name">Consulta com oncologista</span><br><span class="dl-step__date">depois da biópsia</span></span><span class="dl-chip dl-chip--neutral">Aguardando</span></li>
+    </ol>
+    <button class="dl-btn dl-btn--secondary"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Gerar carta de cobrança</button>
+  </div>
+</div>
+</div>
+  <div class="ds-readme"><p>A jornada de exames como uma linha do tempo vertical, com o estado do prazo legal em cada etapa.</p>
+<p>Etapas: <code>dl-step--done</code> (bolinha <code>ok</code> com check), <code>dl-step--current</code> (bolinha <code>accent</code>) e futura (bolinha neutra). À direita, o chip de prazo. Datas em <code>dd/mm/aaaa</code>, com <code>tabular-nums</code>. Quando uma etapa vence, o card oferece "Gerar carta de cobrança" logo abaixo da lista.</p>
+<p>O consumidor fornece as etapas, as datas e o estado calculado pelo backend (<code>computeJourney()</code>).</p></div></section><section class="ds-sec ds-comp" id="c-logo">
+  <p class="ds-eyebrow">Componente · Marca</p><h2>Logo</h2><p class=ds-sub>Lockup, símbolo e versões</p>
+  <div class="ds-preview"><style>
+  .lg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); padding: var(--space-5); }
+  .lg-tile { border-radius: var(--radius-lg); padding: var(--space-6); display: flex; align-items: center; justify-content: center; gap: var(--space-5); min-height: 110px; }
+  .lg-tile svg { display: block; width: auto; max-width: 100%; }
+  /* Fundos fixos de marca: cada versão do logo foi feita para um deles, em qualquer tema. */
+  .lg-light { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
+  .lg-dark { background: var(--brand-ameixa); }
+  .lg-blush { background: var(--brand-blush); }
+  .lg-rosa { background: var(--brand-rosa); }
+</style>
+<div class="lg-grid">
+  <div class="lg-tile lg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" height="56" role="img" aria-label="Dela, logo colorido"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm11" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm21" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm11)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm21)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#2A0E1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div>
+  <div class="lg-tile lg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" height="56" role="img" aria-label="Dela, logo colorido sobre ameixa"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm12" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm22" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#lm12)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#lm22)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div>
+  <div class="lg-tile lg-blush"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" height="64" role="img" aria-label="Símbolo Dela"><defs><mask id="sm13" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm23" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#sm13)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#sm23)"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" height="32" role="img" aria-label="Símbolo Dela, 32px"><defs><mask id="sm14" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm24" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#sm14)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#sm24)"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 9 90 90" height="16" role="img" aria-label="Símbolo Dela, 16px"><defs><mask id="sm15" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="sm25" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#E0457B"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FF6B4A" mask="url(#sm15)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#A98BFF" mask="url(#sm25)"/></g></svg></div>
+  <div class="lg-tile lg-rosa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 236 69" height="48" role="img" aria-label="Dela, logo branco sobre rosa"><g transform="translate(-10.78 2.72) scale(0.8293)"><defs><mask id="lm16" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 50A30 30 0 0 1 80 50" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask><mask id="lm26" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="110"><rect width="100" height="110" fill="#fff"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#000" stroke-width="21.0" stroke-linecap="round" fill="none"/></mask></defs><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M20 50A30 30 0 0 1 80 50" stroke="#FFFFFF"/><path d="M20 69A30 30 0 0 1 80 69" stroke="#FFFFFF" mask="url(#lm16)"/><path d="M20 88A30 30 0 0 1 80 88" stroke="#FFFFFF" mask="url(#lm26)"/></g></g><g transform="translate(77.37 0)"><g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="60" r="17"/><path d="M39 18V77"/><path d="M55 60H89A17 17 0 1 0 84 72"/><path d="M106 18V77"/><circle cx="137" cy="60" r="17"/><path d="M154 43V77"/></g></g></svg></div>
+</div>
+</div>
+  <div class="ds-readme"><p>O lockup do Dela (símbolo de três arcos e o nome "dela") e onde usar cada versão.</p>
+<ul><li>Fundo claro (<code>bg</code>, <code>surface</code>, <code>brand-blush</code>): <code>dela-logo-cor-fundo-claro</code>. É o uso padrão.</li><li>Fundo ameixa, foto escura ou vídeo: <code>dela-logo-cor-fundo-escuro</code>.</li><li>Fundo rosa (<code>brand-rosa</code>, <code>accent</code>) ou foto colorida: <code>dela-logo-mono-branco</code>. O símbolo colorido some sobre o rosa.</li><li>Uma tinta (carimbo, impressão em 1 cor): <code>dela-logo-mono-ameixa</code>.</li><li>Ícone do app, favicon e avatar: só o símbolo, <code>dela-simbolo-cor</code>, com 16px no mínimo.</li></ul>
+<p>Respiro mínimo em volta do lockup: a altura de uma banda do símbolo. Não gire, não contorne, não troque a ordem das cores e não aplique sombra.</p></div></section><section class="ds-sec ds-comp" id="c-navbar">
+  <p class="ds-eyebrow">Componente · Navegação</p><h2>NavBar</h2><p class=ds-sub>Barra flutuante do app</p>
+  <div class="ds-preview">
+<div class="dl-row"><nav class="dl-nav" aria-label="Principal">
+  <a href="#" aria-current="page" aria-label="Hoje"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></a>
+  <a href="#" aria-label="Treino"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></a>
+  <a href="#" aria-label="Jornada"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></a>
+  <a href="#" aria-label="Conta"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></a>
+</nav></div>
+</div>
+  <div class="ds-readme"><p>Barra de navegação flutuante em pílula, presa ao rodapé da tela do app com <code>space-4</code> de margem e o safe-area inferior.</p>
+<p>Quatro destinos, nesta ordem: Hoje, Treino, Jornada e Conta. O item da tela atual tem <code>aria-current="page"</code> e fundo <code>accent</code>. Só ícone, com <code>aria-label</code> em cada link.</p></div></section><section class="ds-sec ds-comp" id="c-notice">
+  <p class="ds-eyebrow">Componente · Status</p><h2>Notice</h2><p class=ds-sub>Aviso médico fixo</p>
+  <div class="ds-preview">
+<div class="dl-row"><div class="dl-notice"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> O Dela não substitui orientação médica. Em emergência, ligue 192.</div></div>
+</div>
+  <div class="ds-readme"><p>Faixa discreta com o aviso "O Dela não substitui orientação médica". Aparece no cadastro, no rodapé das telas Hoje, Treino e Jornada, e na landing.</p>
+<p>Texto fixo, em <code>caption</code>, sobre <code>surface-sunken</code>. Não feche, não esconda e não troque o texto sem revisão.</p></div></section><section class="ds-sec ds-comp" id="c-scale">
+  <p class="ds-eyebrow">Componente · Entrada</p><h2>Scale</h2><p class=ds-sub>Check-in de energia de 1 a 5</p>
+  <div class="ds-preview">
+<div class="dl-stack">
+  <span class="dl-eyebrow">Como está sua energia hoje?</span>
+  <div class="dl-scale" role="group" aria-label="Energia de 1 a 5">
+    <button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button><button aria-pressed="false">4</button><button aria-pressed="false">5</button>
+  </div>
+  <div class="dl-scale__ends"><span>Sem energia</span><span>Muita energia</span></div>
+</div>
+</div>
+  <div class="ds-readme"><p>Seletor segmentado de 1 a 5 para o check-in diário (energia, dor, sono).</p>
+<p>Os botões usam <code>aria-pressed</code>; só um fica ativo. As pontas da escala são nomeadas em <code>dl-scale__ends</code>, porque número sem âncora não significa nada. Para dor, use 0 a 10 em duas linhas ou um slider; a escala de 5 serve para energia e sono.</p>
+<p>O consumidor fornece a pergunta, o valor atual e os textos das pontas.</p></div></section><section class="ds-sec ds-comp" id="c-statcard">
+  <p class="ds-eyebrow">Componente · Dados</p><h2>StatCard</h2><p class=ds-sub>Número herói com régua de prazo</p>
+  <div class="ds-preview">
+<div class="dl-row" style="align-items:stretch">
+  <div class="dl-card dl-stat" style="width:300px">
+    <div class="dl-card__head"><span class="dl-eyebrow">Prazo da biópsia</span><span class="dl-chip dl-chip--ok"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Em dia</span></div>
+    <p class="dl-stat__value">18<span class="dl-stat__unit">dias</span></p>
+    <span class="dl-muted">restam do prazo de 30 dias (Lei 13.896/2019)</span>
+    <div class="dl-meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="dl-card dl-stat" style="width:300px">
+    <div class="dl-card__head"><span class="dl-eyebrow">Início do tratamento</span><span class="dl-chip dl-chip--warn"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Atenção</span></div>
+    <p class="dl-stat__value">6<span class="dl-stat__unit">dias</span></p>
+    <span class="dl-muted">restam do prazo de 60 dias (Lei 12.732/2012)</span>
+    <div class="dl-meter dl-meter--warn" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></div>
+  </div>
+</div>
+</div>
+  <div class="ds-readme"><p>Card com um número grande, para o dado que a pessoa precisa ver primeiro.</p>
+<p>Use para dias restantes de um prazo legal ou minutos de treino da semana. Número em <code>stat-xl</code> com <code>tabular-nums</code>, unidade ao lado em <code>ink-muted</code>, uma frase que diz de onde vem o número (a lei ou a meta da OMS) e, se fizer sentido, a régua de 10 segmentos (<code>dl-meter</code>) com o quanto do prazo já passou.</p>
+<p>O consumidor fornece o sobretítulo, o número, a unidade, a frase de origem, o chip de estado e a fração consumida. Um StatCard por assunto; não monte grades de números sem pergunta por trás.</p></div></section><section class="ds-sec ds-comp" id="c-workoutcard">
+  <p class="ds-eyebrow">Componente · Dados</p><h2>WorkoutCard</h2><p class=ds-sub>Treino do dia com por que ajustamos</p>
+  <div class="ds-preview">
+<div class="dl-stack" style="max-width:400px">
+  <div class="dl-card">
+    <div class="dl-card__head"><h3 class="dl-card__title">Treino de hoje</h3><span class="dl-chip dl-chip--treino">Leve · 25 min</span></div>
+    <div>
+      <div class="dl-ex"><span class="dl-ex__n">1</span><span class="dl-ex__name">Caminhada</span><span class="dl-ex__dose">10 min</span></div>
+      <div class="dl-ex"><span class="dl-ex__n">2</span><span class="dl-ex__name">Agachamento na cadeira</span><span class="dl-ex__dose">2 × 10</span></div>
+      <div class="dl-ex"><span class="dl-ex__n">3</span><span class="dl-ex__name">Elevação de braço com elástico leve</span><span class="dl-ex__dose">2 × 8</span></div>
+    </div>
+    <div class="dl-why">
+      <span class="dl-why__title"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg> Por que ajustamos</span>
+      <ul>
+        <li>Sua energia hoje é 2 de 5: trocamos o treino moderado pelo leve.</li>
+        <li>Linfedema no braço esquerdo: carga baixa e progressão lenta no membro superior.</li>
+      </ul>
+      <small>Fontes: ACSM 2019, exercício para sobreviventes de câncer · OMS 2020</small>
+    </div>
+    <button class="dl-btn dl-btn--primary dl-btn--block">Fiz o treino</button>
+  </div>
+</div>
+</div>
+  <div class="ds-readme"><p>O treino do dia com a explicação de cada ajuste e a fonte. É o coração do argumento "o treino feito para o corpo dela".</p>
+<p>Estrutura: título e chip de intensidade (<code>dl-chip--treino</code>), lista de exercícios (<code>dl-ex</code>, número em coral), o bloco <code>dl-why</code> com um item por ajuste e a linha de fontes, e o botão "Fiz o treino".</p>
+<p>Cada item do <code>dl-why</code> diz o dado que motivou e a mudança feita ("Sua energia hoje é 2 de 5: trocamos..."). Nunca esconda o <code>dl-why</code>: a transparência é a proposta do produto. O consumidor fornece os exercícios, os ajustes e as fontes.</p></div></section>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.ds-theme button');
+  function set(t) { root.setAttribute('data-theme', t); btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === t)); }); }
+  var saved = null; try { saved = localStorage.getItem('dela-ds-theme'); } catch (e) {}
+  set(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); try { localStorage.setItem('dela-ds-theme', b.dataset.set); } catch (e) {} }); });
+  // destaca na navegação a seção visível
+  var links = {}; document.querySelectorAll('.ds-nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { Object.values(links).forEach(function (a) { a.classList.remove('is-on'); }); var a = links[e.target.id]; if (a) a.classList.add('is-on'); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.ds-sec').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

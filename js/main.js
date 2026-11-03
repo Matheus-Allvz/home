@@ -725,8 +725,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const nextSlide = Array.from(portalSlides).find(s => s.dataset.channel === 'NEXT');
             if (nextSlide && nextSlide.classList.contains('active')) return;
 
-            currentPortalCh = (currentPortalCh % 5) + 1;
-            const chStr = `0${currentPortalCh}`;
+            const availableSlides = Array.from(portalSlides).filter(s => s.dataset.channel !== 'NEXT');
+            const totalChannels = availableSlides.length || 6;
+            currentPortalCh = (currentPortalCh % totalChannels) + 1;
+            const chStr = currentPortalCh < 10 ? `0${currentPortalCh}` : `${currentPortalCh}`;
             portalSlides.forEach(slide => {
                 slide.classList.toggle('active', slide.dataset.channel === chStr);
             });
