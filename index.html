@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css?v=20260929_fix2">
+    <link rel="stylesheet" href="css/style.css?v=20261102_v4">
 </head>
 <body class="editorial-body" data-audio="off">
 
@@ -362,28 +362,21 @@
                             <!-- Real TV Channel Content Broadcasting Live -->
                             <div class="tv-channel-container" id="tvChannelContainer">
                                 <!-- Channel 01: Dela (Saúde Delas) -->
-                                <div class="tv-channel-slide active" id="portalCh1" data-channel="01">
+                                <div class="tv-channel-slide active tv-channel-slide--media" id="portalCh1" data-channel="01">
                                     <div class="tv-hud-header">
                                         <span class="tv-ch-badge highlight-dela" data-i18n="works.ch1.badgeTv">CH-01 // DELA.SAUDE</span>
-                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch1.recTv">LIVE DEMO ON AIR</span></span>
+                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch1.recTv">MOTION BROADCAST</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-dela" data-i18n-html="works.ch1.term1">&gt; APP: SAÚDE DA MULHER // CORPO DE HOJE &amp; CONSTÂNCIA</div>
-                                        <div class="term-row" data-i18n-html="works.ch1.term2">&gt; STACK: REACT 19 / FASTIFY / SQLITE / DOCKER / VPS</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch1.term3">&gt; CORE: 10s CHECK-IN &amp; 3 OPÇÕES DE TREINO ADAPTATIVO</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch1.term4">&gt; DESIGN SYSTEM: TOKENS MULTI-THEME &amp; 10+ COMPONENTES</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 100%; background: linear-gradient(90deg, #E0457B, #FF6B4A);"></div>
+                                    <a href="https://dela.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-project-clip" aria-label="Conferir Dela ao vivo">
+                                        <video class="tv-clip-video" src="img/dela-filme.mp4" poster="img/dela-preview.jpg" autoplay loop muted playsinline></video>
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge">DEMO AO VIVO</span>
+                                            <span class="tv-clip-action">dela.matheus-alves.dev ↗</span>
                                         </div>
-                                        <div class="tv-terminal-actions">
-                                            <a href="https://dela.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-action-btn tv-action-btn--primary magnetic-item" data-i18n="works.ch1.demoBtn">CONFERIR DEMO ↗</a>
-                                            <a href="https://dela.matheus-alves.dev/brand" target="_blank" rel="noopener noreferrer" class="tv-action-btn tv-action-btn--ghost magnetic-item" data-i18n="works.ch1.brandBtn">MARCA ↗</a>
-                                            <a href="https://dela.matheus-alves.dev/design-system" target="_blank" rel="noopener noreferrer" class="tv-action-btn tv-action-btn--ghost magnetic-item" data-i18n="works.ch1.dsBtn">DESIGN SYSTEM ↗</a>
-                                        </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
                                         <span data-i18n="works.ch1.footer1">STATUS: 200 OK (VPS HOST)</span>
-                                        <span data-i18n="works.ch1.footer2">LGPD-FIRST // ZERO HEALTH ADS</span>
+                                        <span data-i18n="works.ch1.footer2">TREINO ADAPTATIVO &amp; CICLO</span>
                                     </div>
                                 </div>
 
@@ -533,17 +526,12 @@
                         <article class="lateral-item active" data-channel="01" data-work="dela">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-01</span>
-                                <span class="lateral-item__badge" data-i18n="works.ch1.badgeLateral">REACT 19 / FASTIFY // SAÚDE DA MULHER</span>
+                                <span class="lateral-item__badge" data-i18n="works.ch1.badgeLateral">REACT 19 / FASTIFY // FEMTECH</span>
                             </div>
                             <h3 class="lateral-item__title">DELA — SAÚDE DELAS</h3>
                             <div class="lateral-item__footer">
-                                <span class="lateral-item__metric" data-i18n="works.ch1.metricLateral">App no ar // Treino &amp; Ciclo</span>
+                                <span class="lateral-item__metric" data-i18n="works.ch1.metricLateral">10s Check-in // Treino Adaptativo</span>
                                 <span class="lateral-item__arrow">↗</span>
-                            </div>
-                            <div class="lateral-item__actions">
-                                <a href="https://dela.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="lateral-demo-btn" onclick="event.stopPropagation()" data-i18n="works.ch1.demoBtn">Conferir Demo ↗</a>
-                                <a href="https://dela.matheus-alves.dev/brand" target="_blank" rel="noopener noreferrer" class="lateral-sub-link" onclick="event.stopPropagation()" data-i18n="works.ch1.brandShort">Marca</a>
-                                <a href="https://dela.matheus-alves.dev/design-system" target="_blank" rel="noopener noreferrer" class="lateral-sub-link" onclick="event.stopPropagation()" data-i18n="works.ch1.dsShort">Design System</a>
                             </div>
                         </article>
 
@@ -1044,7 +1032,7 @@
     <script src="js/lenis.min.js?v=20260930_v1"></script>
     <script src="js/gsap.min.js?v=20260930_v1"></script>
     <script src="js/ScrollTrigger.min.js?v=20260930_v1"></script>
-    <script src="js/i18n.js?v=20260930_v1"></script>
-    <script src="js/main.js?v=20260930_v1"></script>
+    <script src="js/i18n.js?v=20261102_v4"></script>
+    <script src="js/main.js?v=20261102_v4"></script>
 </body>
 </html>
