@@ -73,7 +73,7 @@
             works: {
                 counter: "[01.0 // PROJETOS SELECIONADOS 2024 — 2026]",
                 heading: "REPERTÓRIO DE ENGENHARIA",
-                broadcast: "PASSE O MOUSE NO PROJETO PARA SINTONIZAR A TV CRT",
+                broadcast: "CLIQUE NO PROJETO PARA SINTONIZAR A TV CRT",
                 scrollHint: "ROLE PARA BAIXO PARA MERGULHAR NO PORTAL DE TELEMETRIA",
                 ch1: {
                     badgeTv: "CH-01 // DELA.SAUDE",
@@ -125,29 +125,30 @@
                     footer2: "PRODUÇÃO ACTUAR"
                 },
                 ch5: {
-                    badgeLateral: "FILAS DE ALTO THROUGHPUT",
-                    metricLateral: "12.400 msgs/s // Span&lt;T&gt; 0 B Heap",
-                    badgeTv: "CH-05 // ASYNC.PIPELINE",
-                    recTv: "ALTO THROUGHPUT",
-                    term1: "&gt; STREAM: IAsyncEnumerable&lt;RecordChunk&gt;",
-                    term2: "&gt; TAXA: 12.400 MSGS / SEGUNDO",
-                    term3: "&gt; MEMÓRIA: 0 B NO HEAP (Span&lt;T&gt;)",
-                    term4: "&gt; SAÚDE: IDEMPOTENTE &amp; ZERO PERDAS",
-                    footer1: "POSTGRESQL + EF CORE",
-                    footer2: "GRAVAÇÕES EM LOTE COM DAPPER"
+                    title: "IDENTITY SERVICE",
+                    badgeLateral: "C# .NET 10 // MULTI-TENANT",
+                    metricLateral: "Postgres RLS // 109 CAs // Blue-Green",
+                    badgeTv: "CH-05 // IDENTITY.CORE",
+                    recTv: "SPEC &amp; DEMO",
+                    term1: "&gt; ARQUITETURA: C# .NET 10 / ASP.NET CORE",
+                    term2: "&gt; SEGURANÇA: MULTI-TENANT RBAC + POSTGRES RLS",
+                    term3: "&gt; ISOLAMENTO: 109 CASOS DE TESTE @ BORDA",
+                    term4: "&gt; DEPLOY: BLUE/GREEN ZERO-DOWNTIME",
+                    footer1: "STATUS: 200 OK (PAGES)",
+                    footer2: "C# .NET 10 + POSTGRES RLS"
                 },
                 ch6: {
-                    title: "TELEMETRIA EMBARCADA",
-                    badgeLateral: "RP2040 / FREERTOS C++",
-                    metricLateral: "Amostragem 1000 Hz // FIFO de Alta Velocidade",
-                    badgeTv: "CH-06 // TELEMETRY.IOT",
-                    recTv: "LAB DE HARDWARE",
-                    term1: "&gt; MCU: DUAL ARM CORTEX-M0+ @ 133MHz",
-                    term2: "&gt; AMOSTRAGEM: 1000 Hz EM TEMPO REAL SEM JITTER",
-                    term3: "&gt; PROTOCOLO: FIFO DE ALTA VELOCIDADE UART / SPI",
-                    term4: "&gt; ACADÊMICO: PUC GOIÁS CS (CR 8.6)",
-                    footer1: "FREERTOS C++",
-                    footer2: "ANALISADO EM ANALISADOR LÓGICO"
+                    title: "COFRE AES — SECRETS VAULT",
+                    badgeLateral: "FASTAPI // AES-256-GCM",
+                    metricLateral: "Zero-Knowledge // PBKDF2 // Supabase",
+                    badgeTv: "CH-06 // COFRE.VAULT",
+                    recTv: "DEMO AO VIVO",
+                    term1: "&gt; CRIPTOGRAFIA: AES-256-GCM + PBKDF2",
+                    term2: "&gt; DERIVAÇÃO: 600.000 ITERAÇÕES SHA-256",
+                    term3: "&gt; ZERO-KNOWLEDGE: NENHUMA CHAVE NO SERVIDOR",
+                    term4: "&gt; BACKEND: FASTAPI + SUPABASE POSTGRES",
+                    footer1: "STATUS: 200 OK (PROD)",
+                    footer2: "ZERO-KNOWLEDGE // 256-BIT"
                 },
                 chNext: {
                     badgeTv: "CH-NEXT // HUB DE TELEMETRIA",
@@ -319,7 +320,7 @@
             works: {
                 counter: "[01.0 // SELECTED WORKS 2024 — 2026]",
                 heading: "ENGINEERING REPERTORY",
-                broadcast: "HOVER PROJECT TO TUNE VINTAGE CRT TV",
+                broadcast: "CLICK PROJECT TO TUNE VINTAGE CRT TV",
                 scrollHint: "SCROLL DOWN TO DIVE INTO TELEMETRY PORTAL",
                 ch1: {
                     badgeTv: "CH-01 // DELA.HEALTH",
@@ -358,18 +359,6 @@
                     footer1: "STATUS: ACTIVE RUN",
                     footer2: "100% IN-HOUSE PROD"
                 },
-                ch3: {
-                    badgeLateral: "C# / JS AUTOMATION",
-                    metricLateral: "100% In-House // Zero Latency",
-                    badgeTv: "CH-03 // MEPPO.FOCUS",
-                    recTv: "AUTOMATION",
-                    term1: "&gt; ORCHESTRATION: CLICKUP &amp; WHATSAPP APIS",
-                    term2: "&gt; TIME SAVED: 6min MANUAL ➔ 4 SECONDS",
-                    term3: "&gt; PROTOCOL: RESTful EVENT BUS",
-                    term4: "&gt; REDUCED COGNITIVE LOAD BY 85%",
-                    footer1: "STATUS: ACTIVE RUN",
-                    footer2: "100% IN-HOUSE PROD"
-                },
                 ch4: {
                     badgeLateral: "RABBITMQ / POSTGRES",
                     metricLateral: "Score: 14.75 / 15.0 // 5x Top 1",
@@ -383,29 +372,30 @@
                     footer2: "ACTUAR PRODUCTION"
                 },
                 ch5: {
-                    badgeLateral: "HIGH-THROUGHPUT QUEUES",
-                    metricLateral: "12,400 msgs/s // Span&lt;T&gt; 0 B Heap",
-                    badgeTv: "CH-05 // ASYNC.PIPELINE",
-                    recTv: "HIGH-THROUGHPUT",
-                    term1: "&gt; STREAM: IAsyncEnumerable&lt;RecordChunk&gt;",
-                    term2: "&gt; RATE: 12,400 MSGS / SECOND",
-                    term3: "&gt; MEMORY: 0 B ON HEAP (Span&lt;T&gt;)",
-                    term4: "&gt; HEALTH: IDEMPOTENT &amp; ZERO LOSS",
-                    footer1: "POSTGRESQL + EF CORE",
-                    footer2: "DAPPER BULK WRITES"
+                    title: "IDENTITY SERVICE",
+                    badgeLateral: "C# .NET 10 // MULTI-TENANT",
+                    metricLateral: "Postgres RLS // 109 CAs // Blue-Green",
+                    badgeTv: "CH-05 // IDENTITY.CORE",
+                    recTv: "SPEC &amp; DEMO",
+                    term1: "&gt; ARCHITECTURE: C# .NET 10 / ASP.NET CORE",
+                    term2: "&gt; SECURITY: MULTI-TENANT RBAC + POSTGRES RLS",
+                    term3: "&gt; ISOLATION: 109 TEST CASES @ EDGE",
+                    term4: "&gt; DEPLOY: BLUE/GREEN ZERO-DOWNTIME",
+                    footer1: "STATUS: 200 OK (PAGES)",
+                    footer2: "C# .NET 10 + POSTGRES RLS"
                 },
                 ch6: {
-                    title: "EMBEDDED TELEMETRY",
-                    badgeLateral: "RP2040 / FREERTOS C++",
-                    metricLateral: "1000 Hz Sampling // High-Speed FIFO",
-                    badgeTv: "CH-06 // TELEMETRY.IOT",
-                    recTv: "HARDWARE LAB",
-                    term1: "&gt; MCU: DUAL ARM CORTEX-M0+ @ 133MHz",
-                    term2: "&gt; SAMPLING: 1000 Hz JITTER-FREE",
-                    term3: "&gt; PROTOCOL: UART / SPI HIGH-SPEED FIFO",
-                    term4: "&gt; ACADEMIC: PUC GOIÁS CS (CR 8.6)",
-                    footer1: "FREERTOS C++",
-                    footer2: "LOGIC ANALYZED"
+                    title: "COFRE AES — SECRETS VAULT",
+                    badgeLateral: "FASTAPI // AES-256-GCM",
+                    metricLateral: "Zero-Knowledge // PBKDF2 // Supabase",
+                    badgeTv: "CH-06 // COFRE.VAULT",
+                    recTv: "LIVE DEMO",
+                    term1: "&gt; CRYPTO: AES-256-GCM + PBKDF2",
+                    term2: "&gt; DERIVATION: 600,000 SHA-256 ITERATIONS",
+                    term3: "&gt; ZERO-KNOWLEDGE: NO RAW KEYS ON SERVER",
+                    term4: "&gt; BACKEND: FASTAPI + SUPABASE POSTGRES",
+                    footer1: "STATUS: 200 OK (PROD)",
+                    footer2: "ZERO-KNOWLEDGE // 256-BIT"
                 },
                 chNext: {
                     badgeTv: "CH-NEXT // TELEMETRY HUB",

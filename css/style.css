@@ -1485,12 +1485,16 @@ body.cursor-hovering .cursor-label {
 }
 
 .lateral-item__arrow {
+    text-decoration: none;
+    display: inline-block;
     color: var(--accent-vermilion);
     font-weight: 700;
     transition: transform 0.2s ease;
 }
 
 .lateral-item:hover .lateral-item__arrow {
+    text-decoration: none;
+    display: inline-block;
     transform: translate(2px, -2px);
 }
 
@@ -3413,12 +3417,35 @@ body.cursor-hovering .cursor-label {
     box-shadow: 0 0 14px rgba(255, 107, 74, 0.45);
 }
 
-.tv-clip-video {
+.tv-clip-video,
+.tv-clip-media,
+.tv-clip-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     filter: contrast(1.08) saturate(1.15);
+}
+
+.tv-project-clip--dataclean {
+    border-color: rgba(0, 229, 255, 0.45);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.tv-project-clip--dataclean:hover {
+    border-color: #00E5FF;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+
+.tv-clip-badge.dc-badge {
+    background: rgba(0, 210, 106, 0.9);
+    color: #07090E;
+}
+
+.tv-ch-badge.highlight-dataclean {
+    color: #00E5FF;
+    border-color: rgba(0, 229, 255, 0.5);
+    background: rgba(0, 229, 255, 0.1);
 }
 
 .tv-clip-overlay {
@@ -3455,4 +3482,81 @@ body.cursor-hovering .cursor-label {
     border-radius: 2px;
     letter-spacing: 0.2px;
     line-height: 1;
+}
+
+/* Additional TV Channel Project Clips */
+.tv-project-clip--meppo {
+    border-color: rgba(245, 158, 11, 0.45);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+.tv-project-clip--meppo:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+.tv-clip-badge.meppo-badge {
+    background: rgba(245, 158, 11, 0.95);
+    color: #0d0d0d;
+}
+
+.tv-project-clip--actuar {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+.tv-project-clip--actuar:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+}
+.tv-clip-badge.actuar-badge {
+    background: rgba(59, 130, 246, 0.95);
+    color: #ffffff;
+}
+
+.tv-project-clip--identity {
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+.tv-project-clip--identity:hover {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.45);
+}
+.tv-clip-badge.identity-badge {
+    background: rgba(139, 92, 246, 0.95);
+    color: #ffffff;
+}
+
+.tv-project-clip--vault {
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+.tv-project-clip--vault:hover {
+    border-color: #10b981;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+}
+.tv-clip-badge.vault-badge {
+    background: rgba(16, 185, 129, 0.95);
+    color: #021a14;
+}
+
+.tv-ch-badge.highlight-meppo {
+    color: #f59e0b;
+    border-color: rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.tv-ch-badge.highlight-actuar {
+    color: #3b82f6;
+    border-color: rgba(59, 130, 246, 0.5);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.tv-ch-badge.highlight-identity {
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.tv-ch-badge.highlight-vault {
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.5);
+    background: rgba(16, 185, 129, 0.1);
 }

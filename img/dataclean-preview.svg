@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080C14" />
+      <stop offset="100%" stop-color="#04060A" />
+    </linearGradient>
+    <linearGradient id="dcLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#00D26A" />
+    </linearGradient>
+    <linearGradient id="hudGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1526" />
+      <stop offset="50%" stop-color="#0E2138" />
+      <stop offset="100%" stop-color="#0A1526" />
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(0, 229, 255, 0.2)" />
+      <stop offset="100%" stop-color="rgba(0, 210, 106, 0.2)" />
+    </linearGradient>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+
+  <!-- Subtle Cyber Grid -->
+  <g opacity="0.06" stroke="#00E5FF" stroke-width="0.8">
+    <line x1="0" y1="50" x2="800" y2="50" />
+    <line x1="0" y1="100" x2="800" y2="100" />
+    <line x1="0" y1="150" x2="800" y2="150" />
+    <line x1="0" y1="200" x2="800" y2="200" />
+    <line x1="0" y1="250" x2="800" y2="250" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="350" x2="800" y2="350" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="100" y1="0" x2="100" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="500" />
+    <line x1="300" y1="0" x2="300" y2="500" />
+    <line x1="400" y1="0" x2="400" y2="500" />
+    <line x1="500" y1="0" x2="500" y2="500" />
+    <line x1="600" y1="0" x2="600" y2="500" />
+    <line x1="700" y1="0" x2="700" y2="500" />
+  </g>
+
+  <!-- Top App Header -->
+  <rect x="0" y="0" width="800" height="52" fill="#0C121E" />
+  <line x1="0" y1="52" x2="800" y2="52" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Logo DC -->
+  <rect x="22" y="14" width="24" height="24" rx="5" fill="url(#dcLogoGrad)" />
+  <text x="34" y="31" class="mono" font-size="13" font-weight="800" fill="#07090E" text-anchor="middle">DC</text>
+
+  <!-- Title & Stack -->
+  <text x="56" y="31" class="mono" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">DATACLEAN SUITE</text>
+  <rect x="210" y="17" width="138" height="18" rx="3" fill="rgba(0, 229, 255, 0.1)" stroke="rgba(0, 229, 255, 0.35)" stroke-width="0.8" />
+  <text x="279" y="30" class="mono" font-size="9.5" font-weight="600" fill="#00E5FF" text-anchor="middle">.NET 9 + REACT 19</text>
+
+  <!-- Status indicators -->
+  <text x="640" y="31" class="mono" font-size="10" fill="#64748B">PIPELINE: STREAMING</text>
+  <circle cx="738" cy="27" r="4.5" fill="#00D26A" filter="url(#glowGreen)" />
+  <text x="750" y="31" class="mono" font-size="10.5" font-weight="600" fill="#00D26A">LIVE</text>
+
+  <!-- Ribbon Toolbar -->
+  <rect x="0" y="52" width="800" height="42" fill="#090E18" />
+  <line x1="0" y1="94" x2="800" y2="94" stroke="#1A2536" stroke-width="1" />
+
+  <!-- Scopes Buttons -->
+  <g transform="translate(22, 60)">
+    <rect width="180" height="26" rx="4" fill="#060A10" stroke="#1E293B" stroke-width="1" />
+    <rect x="2" y="2" width="94" height="22" rx="3" fill="rgba(0, 229, 255, 0.16)" stroke="rgba(0, 229, 255, 0.5)" stroke-width="0.8" />
+    <text x="49" y="17" class="mono" font-size="9" font-weight="700" fill="#00E5FF" text-anchor="middle">THE_NEW (ATIVO)</text>
+    <text x="136" y="17" class="mono" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">LEGACY</text>
+  </g>
+
+  <!-- Action Badges -->
+  <g transform="translate(225, 62)">
+    <!-- Pill 1 -->
+    <rect x="0" y="0" width="130" height="22" rx="3" fill="rgba(0, 210, 106, 0.1)" stroke="rgba(0, 210, 106, 0.4)" stroke-width="0.8" />
+    <text x="65" y="15" class="mono" font-size="8.5" font-weight="600" fill="#00D26A" text-anchor="middle">✓ CPF/CNPJ HIGIENE</text>
+
+    <!-- Pill 2 -->
+    <rect x="138" y="0" width="120" height="22" rx="3" fill="rgba(0, 210, 106, 0.1)" stroke="rgba(0, 210, 106, 0.4)" stroke-width="0.8" />
+    <text x="198" y="15" class="mono" font-size="8.5" font-weight="600" fill="#00D26A" text-anchor="middle">✓ SPLIT NOME REAL</text>
+
+    <!-- Pill 3 -->
+    <rect x="266" y="0" width="134" height="22" rx="3" fill="#111B2B" stroke="#1E293B" stroke-width="0.8" />
+    <text x="333" y="15" class="mono" font-size="8.5" font-weight="600" fill="#94A3B8" text-anchor="middle">RFC E-MAIL VALIDATOR</text>
+
+    <!-- Pill 4 -->
+    <rect x="408" y="0" width="105" height="22" rx="3" fill="#111B2B" stroke="#1E293B" stroke-width="0.8" />
+    <text x="460" y="15" class="mono" font-size="8.5" font-weight="600" fill="#94A3B8" text-anchor="middle">DIFF VISUALIZER</text>
+  </g>
+
+  <!-- Table Container -->
+  <g transform="translate(22, 108)">
+    <!-- Outer Table Frame -->
+    <rect width="756" height="282" rx="6" fill="#070B12" stroke="#1E293B" stroke-width="1.2" />
+
+    <!-- Table Header Row -->
+    <rect width="756" height="34" rx="6" fill="#0F172A" />
+    <rect y="28" width="756" height="6" fill="#0F172A" />
+    <line x1="0" y1="34" x2="756" y2="34" stroke="#1E293B" stroke-width="1" />
+
+    <!-- Column Headers -->
+    <text x="20" y="22" class="mono" font-size="9.5" font-weight="700" fill="#00E5FF" letter-spacing="0.5">STATUS</text>
+    <text x="105" y="22" class="mono" font-size="9.5" font-weight="700" fill="#00E5FF" letter-spacing="0.5">DOCUMENTO (DIFF VISUAL)</text>
+    <text x="320" y="22" class="mono" font-size="9.5" font-weight="700" fill="#00E5FF" letter-spacing="0.5">NOME HIGIENIZADO</text>
+    <text x="515" y="22" class="mono" font-size="9.5" font-weight="700" fill="#00E5FF" letter-spacing="0.5">E-MAIL SANITIZADO</text>
+    <text x="700" y="22" class="mono" font-size="9.5" font-weight="700" fill="#00E5FF" letter-spacing="0.5" text-anchor="middle">SCORE</text>
+
+    <!-- Header Divider Lines -->
+    <line x1="88" y1="0" x2="88" y2="282" stroke="#141E30" stroke-width="1" />
+    <line x1="305" y1="0" x2="305" y2="282" stroke="#141E30" stroke-width="1" />
+    <line x1="498" y1="0" x2="498" y2="282" stroke="#141E30" stroke-width="1" />
+    <line x1="660" y1="0" x2="660" y2="282" stroke="#141E30" stroke-width="1" />
+
+    <!-- ROW 1 -->
+    <g transform="translate(0, 34)">
+      <rect width="756" height="48" fill="#090E17" />
+      <rect x="18" y="14" width="52" height="20" rx="3" fill="rgba(0, 210, 106, 0.15)" stroke="rgba(0, 210, 106, 0.5)" stroke-width="0.8" />
+      <text x="44" y="28" class="mono" font-size="9" font-weight="800" fill="#00D26A" text-anchor="middle">CLEAN</text>
+
+      <text x="105" y="24" class="mono" font-size="8.5" fill="#64748B" text-decoration="line-through">48192031809</text>
+      <text x="105" y="38" class="mono" font-size="10.5" font-weight="600" fill="#00D26A">481.920.318-09</text>
+
+      <text x="320" y="30" class="mono" font-size="11" font-weight="600" fill="#F1F5F9">Carlos Eduardo Silva</text>
+      <text x="515" y="30" class="mono" font-size="10.5" fill="#CBD5E1">carlos.silva@corp.com.br</text>
+      <text x="700" y="30" class="mono" font-size="11" font-weight="700" fill="#00D26A" text-anchor="middle">100%</text>
+      <line x1="0" y1="48" x2="756" y2="48" stroke="#141E30" stroke-width="1" />
+    </g>
+
+    <!-- ROW 2 -->
+    <g transform="translate(0, 82)">
+      <rect width="756" height="48" fill="#0B111C" />
+      <rect x="18" y="14" width="52" height="20" rx="3" fill="rgba(0, 229, 255, 0.15)" stroke="rgba(0, 229, 255, 0.5)" stroke-width="0.8" />
+      <text x="44" y="28" class="mono" font-size="9" font-weight="800" fill="#00E5FF" text-anchor="middle">FIXED</text>
+
+      <text x="105" y="24" class="mono" font-size="8.5" fill="#64748B" text-decoration="line-through">04281992000144</text>
+      <text x="105" y="38" class="mono" font-size="10.5" font-weight="600" fill="#00E5FF">04.281.992/0001-44</text>
+
+      <text x="320" y="30" class="mono" font-size="11" font-weight="600" fill="#F1F5F9">Matheus Alves Tech Ltda</text>
+      <text x="515" y="30" class="mono" font-size="10.5" fill="#CBD5E1">contato@matheus-alves.dev</text>
+      <text x="700" y="30" class="mono" font-size="11" font-weight="700" fill="#00E5FF" text-anchor="middle">99.8%</text>
+      <line x1="0" y1="48" x2="756" y2="48" stroke="#141E30" stroke-width="1" />
+    </g>
+
+    <!-- ROW 3 -->
+    <g transform="translate(0, 130)">
+      <rect width="756" height="48" fill="#090E17" />
+      <rect x="18" y="14" width="52" height="20" rx="3" fill="rgba(0, 210, 106, 0.15)" stroke="rgba(0, 210, 106, 0.5)" stroke-width="0.8" />
+      <text x="44" y="28" class="mono" font-size="9" font-weight="800" fill="#00D26A" text-anchor="middle">CLEAN</text>
+
+      <text x="105" y="24" class="mono" font-size="8.5" fill="#64748B" text-decoration="line-through">39210982144</text>
+      <text x="105" y="38" class="mono" font-size="10.5" font-weight="600" fill="#00D26A">392.109.821-44</text>
+
+      <text x="320" y="30" class="mono" font-size="11" font-weight="600" fill="#F1F5F9">Mariana Duarte Ramos</text>
+      <text x="515" y="30" class="mono" font-size="10.5" fill="#CBD5E1">m.duarte@empresa.com.br</text>
+      <text x="700" y="30" class="mono" font-size="11" font-weight="700" fill="#00D26A" text-anchor="middle">100%</text>
+      <line x1="0" y1="48" x2="756" y2="48" stroke="#141E30" stroke-width="1" />
+    </g>
+
+    <!-- ROW 4 -->
+    <g transform="translate(0, 178)">
+      <rect width="756" height="48" fill="#0B111C" />
+      <rect x="18" y="14" width="52" height="20" rx="3" fill="rgba(0, 229, 255, 0.15)" stroke="rgba(0, 229, 255, 0.5)" stroke-width="0.8" />
+      <text x="44" y="28" class="mono" font-size="9" font-weight="800" fill="#00E5FF" text-anchor="middle">FIXED</text>
+
+      <text x="105" y="24" class="mono" font-size="8.5" fill="#64748B" text-decoration="line-through">81234901278</text>
+      <text x="105" y="38" class="mono" font-size="10.5" font-weight="600" fill="#00E5FF">812.349.012-78</text>
+
+      <text x="320" y="30" class="mono" font-size="11" font-weight="600" fill="#F1F5F9">Lucas Fernandes Prado</text>
+      <text x="515" y="30" class="mono" font-size="10.5" fill="#CBD5E1">l.prado@inovacao.io</text>
+      <text x="700" y="30" class="mono" font-size="11" font-weight="700" fill="#00E5FF" text-anchor="middle">99.5%</text>
+      <line x1="0" y1="48" x2="756" y2="48" stroke="#141E30" stroke-width="1" />
+    </g>
+
+    <!-- ROW 5 (Fade row) -->
+    <g transform="translate(0, 226)" opacity="0.6">
+      <rect width="756" height="56" fill="#090E17" />
+      <rect x="18" y="16" width="52" height="20" rx="3" fill="rgba(0, 210, 106, 0.15)" stroke="rgba(0, 210, 106, 0.5)" stroke-width="0.8" />
+      <text x="44" y="30" class="mono" font-size="9" font-weight="800" fill="#00D26A" text-anchor="middle">CLEAN</text>
+
+      <text x="105" y="34" class="mono" font-size="10.5" font-weight="600" fill="#00D26A">190.281.442-99</text>
+      <text x="320" y="34" class="mono" font-size="11" font-weight="600" fill="#F1F5F9">Beatriz Alencar Souza</text>
+      <text x="515" y="34" class="mono" font-size="10.5" fill="#CBD5E1">beatriz.souza@fintech.com</text>
+      <text x="700" y="34" class="mono" font-size="11" font-weight="700" fill="#00D26A" text-anchor="middle">100%</text>
+    </g>
+  </g>
+
+  <!-- Bottom Benchmark HUD -->
+  <rect x="0" y="415" width="800" height="85" fill="url(#hudGrad)" />
+  <line x1="0" y1="415" x2="800" y2="415" stroke="rgba(0, 229, 255, 0.35)" stroke-width="1.2" />
+
+  <!-- Stat 1: 48,200 Records -->
+  <g transform="translate(30, 432)">
+    <text x="0" y="24" class="mono" font-size="24" font-weight="800" fill="#00D26A" filter="url(#glowGreen)">48.200</text>
+    <text x="105" y="15" class="mono" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5">REGISTROS</text>
+    <text x="105" y="27" class="mono" font-size="9" font-weight="600" fill="#64748B" letter-spacing="0.5">HIGIENIZADOS</text>
+  </g>
+
+  <line x1="225" y1="432" x2="225" y2="480" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Stat 2: 1.84s Latency -->
+  <g transform="translate(250, 432)">
+    <text x="0" y="24" class="mono" font-size="24" font-weight="800" fill="#00E5FF" filter="url(#glowCyan)">1.84s</text>
+    <text x="82" y="15" class="mono" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.5">TEMPO DE INGESTÃO</text>
+    <text x="82" y="27" class="mono" font-size="9" font-weight="600" fill="#64748B" letter-spacing="0.5">(LEGADO: 6m02s)</text>
+  </g>
+
+  <line x1="455" y1="432" x2="455" y2="480" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Stat 3: 99.4% Speedup Badge -->
+  <g transform="translate(480, 434)">
+    <rect width="295" height="44" rx="5" fill="url(#pillGrad)" stroke="rgba(0, 229, 255, 0.5)" stroke-width="1" />
+    <text x="22" y="22" font-size="16">⚡</text>
+    <text x="44" y="21" class="mono" font-size="11.5" font-weight="800" fill="#00E5FF" letter-spacing="0.5">99.4% SPEED GAIN</text>
+    <text x="44" y="34" class="mono" font-size="8.5" font-weight="600" fill="#00D26A" letter-spacing="0.3">ZERO GC STALLS // STREAMING PARSER</text>
+  </g>
+</svg>

@@ -329,7 +329,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         lateralItems.forEach(item => {
-            item.addEventListener('mouseenter', () => tuneChannel(item));
             item.addEventListener('click', () => tuneChannel(item));
             item.addEventListener('touchstart', () => tuneChannel(item), { passive: true });
         });
@@ -709,34 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-    // Auto cycle portal TV channels gently every 4.5s until user hovers manually
-    let currentPortalCh = 1;
-    if (portalSlides.length > 0) {
-        setInterval(() => {
-            if (userHasManuallyTuned) return;
-            // Only cycle if user is not in the zoom-in zone
-            const worksEl = document.getElementById('works');
-            if (worksEl) {
-                const rect = worksEl.getBoundingClientRect();
-                if (rect.top > 0 || rect.bottom < 0) return; // not currently visible
-            }
-
-            // Don't auto-cycle if NEXT channel is active during zoom
-            const nextSlide = Array.from(portalSlides).find(s => s.dataset.channel === 'NEXT');
-            if (nextSlide && nextSlide.classList.contains('active')) return;
-
-            const availableSlides = Array.from(portalSlides).filter(s => s.dataset.channel !== 'NEXT');
-            const totalChannels = availableSlides.length || 6;
-            currentPortalCh = (currentPortalCh % totalChannels) + 1;
-            const chStr = currentPortalCh < 10 ? `0${currentPortalCh}` : `${currentPortalCh}`;
-            portalSlides.forEach(slide => {
-                slide.classList.toggle('active', slide.dataset.channel === chStr);
-            });
-            lateralItems.forEach(item => {
-                item.classList.toggle('active', item.dataset.channel === chStr);
-            });
-        }, 4500);
-    }
+    // Channels remain fixed on CH-01 during scroll, switching only on explicit click or zoom plunge
 
 
     // -------------------------------------------------------------

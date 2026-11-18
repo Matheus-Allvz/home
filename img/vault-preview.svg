@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="vaultBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041210" />
+      <stop offset="50%" stop-color="#061c17" />
+      <stop offset="100%" stop-color="#020a08" />
+    </linearGradient>
+    <linearGradient id="vaultGreenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="vaultTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#065f46" />
+    </linearGradient>
+    <pattern id="vaultGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#10b981" stroke-width="0.7" opacity="0.08" />
+    </pattern>
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#vaultBg)" />
+  <rect width="800" height="500" fill="url(#vaultGrid)" />
+
+  <!-- Top App Navigation Bar -->
+  <rect x="0" y="0" width="800" height="46" fill="#03110d" opacity="0.95" />
+  <line x1="0" y1="46" x2="800" y2="46" stroke="#10b981" stroke-width="1.5" opacity="0.3" />
+
+  <!-- Window controls -->
+  <circle cx="28" cy="23" r="5.5" fill="#ef4444" />
+  <circle cx="48" cy="23" r="5.5" fill="#f59e0b" />
+  <circle cx="68" cy="23" r="5.5" fill="#10b981" />
+
+  <!-- App Title & Domain -->
+  <g transform="translate(100, 16)">
+    <rect x="0" y="0" width="16" height="15" rx="3" fill="#10b981" opacity="0.2" />
+    <path d="M 4 7 L 4 5 A 4 4 0 0 1 12 5 L 12 7 M 2 7 L 14 7 L 14 13 L 2 13 Z" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" />
+    <text x="24" y="11" font-family="'Space Grotesk', 'Segoe UI', monospace" font-size="12" font-weight="700" fill="#ecfdf5" letter-spacing="1">COFRE AES // ZERO-KNOWLEDGE VAULT</text>
+  </g>
+  <rect x="520" y="10" width="250" height="26" rx="13" fill="#06221c" stroke="#10b981" stroke-width="0.8" opacity="0.7" />
+  <circle cx="535" cy="23" r="4" fill="#34d399" filter="url(#glowGreen)" />
+  <text x="548" y="27" font-family="monospace" font-size="11" fill="#a7f3d0">keep.matheus-alves.dev</text>
+
+  <!-- Left Column: Master Key & Encryption Status -->
+  <g transform="translate(36, 70)">
+    <!-- Security Card -->
+    <rect x="0" y="0" width="310" height="230" rx="10" fill="#051c16" stroke="#10b981" stroke-width="1.2" opacity="0.85" />
+    <rect x="0" y="0" width="310" height="38" rx="10" fill="#082b22" />
+    <text x="18" y="24" font-family="'Space Grotesk', monospace" font-size="12" font-weight="700" fill="#34d399" letter-spacing="1.5">CRYPTOGRAPHIC STATE</text>
+    <rect x="230" y="9" width="65" height="20" rx="10" fill="#10b981" fill-opacity="0.2" />
+    <text x="240" y="23" font-family="monospace" font-size="10" font-weight="700" fill="#6ee7b7">LOCKED</text>
+
+    <!-- Derivation Flow -->
+    <g transform="translate(18, 54)">
+      <text x="0" y="12" font-family="monospace" font-size="10" fill="#6ee7b7" letter-spacing="1">ALGORITHM</text>
+      <text x="0" y="28" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="700" fill="#f0fdf4">AES-256-GCM + PBKDF2</text>
+
+      <text x="0" y="52" font-family="monospace" font-size="10" fill="#6ee7b7" letter-spacing="1">KEY DERIVATION</text>
+      <text x="0" y="68" font-family="monospace" font-size="12" fill="#a7f3d0">600,000 Iterations (SHA-256)</text>
+
+      <text x="0" y="92" font-family="monospace" font-size="10" fill="#6ee7b7" letter-spacing="1">CLIENT-SIDE PRIVACY</text>
+      <text x="0" y="108" font-family="monospace" font-size="12" fill="#a7f3d0">Zero-Knowledge // No Raw Keys on Server</text>
+
+      <!-- Key Visualizer -->
+      <rect x="0" y="122" width="274" height="38" rx="6" fill="#03110d" stroke="#10b981" stroke-width="0.8" />
+      <text x="12" y="145" font-family="monospace" font-size="11" fill="#34d399">IV: 9f8a...4b | TAG: 31c0...9a | AES-GCM</text>
+    </g>
+
+    <!-- Stat Pills below Security Card -->
+    <g transform="translate(0, 246)">
+      <rect x="0" y="0" width="145" height="66" rx="8" fill="#051c16" stroke="#10b981" stroke-width="0.8" />
+      <text x="14" y="24" font-family="monospace" font-size="10" fill="#6ee7b7">SECRETS STORED</text>
+      <text x="14" y="52" font-family="'Space Grotesk', sans-serif" font-size="24" font-weight="700" fill="#34d399">100%</text>
+      <text x="75" y="50" font-family="monospace" font-size="11" fill="#a7f3d0">CIPHER</text>
+
+      <rect x="165" y="0" width="145" height="66" rx="8" fill="#051c16" stroke="#10b981" stroke-width="0.8" />
+      <text x="179" y="24" font-family="monospace" font-size="10" fill="#6ee7b7">STORAGE BACKEND</text>
+      <text x="179" y="52" font-family="'Space Grotesk', sans-serif" font-size="17" font-weight="700" fill="#ecfdf5">SUPABASE</text>
+    </g>
+
+    <g transform="translate(0, 328)">
+      <rect x="0" y="0" width="310" height="52" rx="8" fill="#041611" stroke="#34d399" stroke-width="1" />
+      <circle cx="24" cy="26" r="6" fill="#10b981" filter="url(#glowGreen)" />
+      <text x="40" y="23" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#ecfdf5">BACKEND: FASTAPI (ASYNC)</text>
+      <text x="40" y="39" font-family="monospace" font-size="10" fill="#6ee7b7">Python 3.12 + Cryptography Engine</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Secrets Explorer Mockup -->
+  <g transform="translate(370, 70)">
+    <rect x="0" y="0" width="394" height="388" rx="10" fill="#051c16" stroke="#10b981" stroke-width="1.2" opacity="0.9" />
+
+    <!-- Explorer Header -->
+    <rect x="0" y="0" width="394" height="42" rx="10" fill="#082b22" />
+    <text x="18" y="26" font-family="'Space Grotesk', monospace" font-size="12" font-weight="700" fill="#34d399" letter-spacing="1">ENCRYPTED CREDENTIAL REPOSITORY</text>
+
+    <!-- Search / Filter Bar -->
+    <rect x="18" y="54" width="358" height="32" rx="6" fill="#020f0c" stroke="#10b981" stroke-width="0.7" />
+    <circle cx="34" cy="70" r="5" fill="none" stroke="#6ee7b7" stroke-width="1.5" />
+    <line x1="38" y1="74" x2="44" y2="80" stroke="#6ee7b7" stroke-width="1.5" />
+    <text x="54" y="74" font-family="monospace" font-size="11" fill="#6ee7b7" opacity="0.8">Filtrar credenciais por tag, serviço ou chave...</text>
+
+    <!-- Secret Item 1: Cloudflare API Token -->
+    <g transform="translate(18, 98)">
+      <rect x="0" y="0" width="358" height="58" rx="6" fill="#041712" stroke="#10b981" stroke-width="0.8" />
+      <circle cx="20" cy="22" r="5" fill="#10b981" />
+      <text x="34" y="24" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">CLOUDFLARE_GLOBAL_DNS_KEY</text>
+      <rect x="270" y="12" width="76" height="18" rx="4" fill="#065f46" />
+      <text x="278" y="25" font-family="monospace" font-size="9" font-weight="700" fill="#a7f3d0">PRODUCTION</text>
+      <text x="34" y="44" font-family="monospace" font-size="11" fill="#6ee7b7">Cipher: c8f4a10e... [256-bit AES-GCM Encrypted]</text>
+    </g>
+
+    <!-- Secret Item 2: PostgreSQL DB Master -->
+    <g transform="translate(18, 166)">
+      <rect x="0" y="0" width="358" height="58" rx="6" fill="#041712" stroke="#10b981" stroke-width="0.8" />
+      <circle cx="20" cy="22" r="5" fill="#34d399" />
+      <text x="34" y="24" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">DATABASE_URL_CLUSTER_PRIMARY</text>
+      <rect x="278" y="12" width="68" height="18" rx="4" fill="#065f46" />
+      <text x="286" y="25" font-family="monospace" font-size="9" font-weight="700" fill="#a7f3d0">INFRA / DB</text>
+      <text x="34" y="44" font-family="monospace" font-size="11" fill="#6ee7b7">Cipher: 73bd90ea... [256-bit AES-GCM Encrypted]</text>
+    </g>
+
+    <!-- Secret Item 3: Supabase Service Role Secret -->
+    <g transform="translate(18, 234)">
+      <rect x="0" y="0" width="358" height="58" rx="6" fill="#041712" stroke="#10b981" stroke-width="0.8" />
+      <circle cx="20" cy="22" r="5" fill="#10b981" />
+      <text x="34" y="24" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">SUPABASE_SERVICE_ROLE_TOKEN</text>
+      <rect x="294" y="12" width="52" height="18" rx="4" fill="#065f46" />
+      <text x="302" y="25" font-family="monospace" font-size="9" font-weight="700" fill="#a7f3d0">AUTH</text>
+      <text x="34" y="44" font-family="monospace" font-size="11" fill="#6ee7b7">Cipher: ea487bc1... [256-bit AES-GCM Encrypted]</text>
+    </g>
+
+    <!-- Vault Action Bar -->
+    <g transform="translate(18, 306)">
+      <rect x="0" y="0" width="358" height="64" rx="6" fill="#03110d" stroke="#34d399" stroke-width="0.8" />
+      <rect x="14" y="15" width="156" height="34" rx="6" fill="url(#vaultGreenGrad)" />
+      <text x="26" y="36" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#021a14">+ NOVO SEGREDO</text>
+
+      <rect x="180" y="15" width="164" height="34" rx="6" fill="#062920" stroke="#10b981" stroke-width="1" />
+      <text x="194" y="36" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#34d399">EXPORTAR CIPHER</text>
+    </g>
+  </g>
+
+  <!-- Live Status Footer HUD -->
+  <rect x="0" y="476" width="800" height="24" fill="#020a08" />
+  <line x1="0" y1="476" x2="800" y2="476" stroke="#10b981" stroke-width="1" opacity="0.3" />
+  <text x="36" y="492" font-family="monospace" font-size="10" fill="#34d399">ZERO-KNOWLEDGE VAULT // 256-BIT ENCRYPTED // BACKEND FASTAPI // SUPABASE POSTGRES</text>
+  <text x="764" y="492" font-family="monospace" font-size="10" font-weight="700" fill="#6ee7b7" text-anchor="end">ONLINE // keep.matheus-alves.dev</text>
+</svg>

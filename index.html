@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus Alves — Backend Engineer & C# .NET 8 Architect</title>
+    <title>Matheus Alves — Backend Engineer &amp; C# .NET 8 Architect</title>
     <meta name="description" content="Portfolio de Matheus Alves da Costa: Desenvolvedor Backend C# (.NET 8), Microsserviços, Clean Architecture e Sistemas Distribuídos de Alta Performance.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Matheus Alves — Backend Architect & C# Engineer">
+    <meta property="og:title" content="Matheus Alves — Backend Architect &amp; C# Engineer">
     <meta property="og:description" content="Sistemas resilientes em C# (.NET 8), RabbitMQ, PostgreSQL e Clean Architecture.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://matheus-alves.dev/">
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css?v=20261102_v4">
+    <link rel="stylesheet" href="css/style.css?v=20261117_v1">
 </head>
 <body class="editorial-body" data-audio="off">
 
@@ -146,7 +146,7 @@
             </div>
             <button class="hud-audio-btn magnetic-item" id="audioToggle" title="Toggle Synthesizer Sound FX" data-i18n-attr="title:hud.audioTitle">
                 <span class="audio-icon">◈</span>
-                <span class="audio-text"><span data-i18n="hud.audioLabel">SOUND:</span> <strong id="audioStateText">OFF</strong></span>
+                <span class="audio-text"><span data-i18n="hud.audioLabel">SOM:</span> <strong id="audioStateText">OFF</strong></span>
             </button>
             <nav class="hud-nav">
                 <a href="#hero" class="nav-link magnetic-item" data-i18n-html="hud.navIntro"><span class="num">00.</span>INTRO</a>
@@ -381,107 +381,97 @@
                                 </div>
 
                                 <!-- Channel 02: DataClean Suite -->
-                                <div class="tv-channel-slide" id="portalCh2" data-channel="02">
+                                <div class="tv-channel-slide tv-channel-slide--media" id="portalCh2" data-channel="02">
                                     <div class="tv-hud-header">
-                                        <span class="tv-ch-badge" data-i18n="works.ch2.badgeTv">CH-02 // DATACLEAN.ENGINE</span>
+                                        <span class="tv-ch-badge highlight-dataclean" data-i18n="works.ch2.badgeTv">CH-02 // DATACLEAN.STUDIO</span>
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch2.recTv">LIVE BENCHMARK</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-vermilion" data-i18n-html="works.ch2.term1">&gt; ENGINE: C# .NET 8 / CLEAN ARCHITECTURE</div>
-                                        <div class="term-row" data-i18n-html="works.ch2.term2">&gt; BATCH: 48,200 RECORDS INGESTION</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch2.term3">&gt; LATENCY: 6m02s ➔ 1.84s (99.4% SPEED GAIN)</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch2.term4">&gt; MEMORY: ZERO GC STALLS // STREAMING PARSER</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 99.4%;"></div>
+                                    <a href="https://dataclean.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--dataclean" aria-label="Conferir DataClean ao vivo">
+                                        <img class="tv-clip-image" src="img/dataclean-preview.svg" alt="DataClean Suite Interface" />
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge dc-badge">DEMO AO VIVO</span>
+                                            <span class="tv-clip-action">dataclean.matheus-alves.dev ↗</span>
                                         </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
-                                        <span data-i18n="works.ch2.footer1">STATUS: 200 OK</span>
-                                        <span data-i18n="works.ch2.footer2">RABBITMQ + POSTGRESQL</span>
+                                        <span data-i18n="works.ch2.footer1">STATUS: 200 OK (VPS HOST)</span>
+                                        <span data-i18n="works.ch2.footer2">6m02s ➔ 1.84s (99.4% SPEEDUP)</span>
                                     </div>
                                 </div>
 
                                 <!-- Channel 03: Meppo Focus Engine -->
-                                <div class="tv-channel-slide" id="portalCh3" data-channel="03">
+                                <div class="tv-channel-slide tv-channel-slide--media" id="portalCh3" data-channel="03">
                                     <div class="tv-hud-header">
-                                        <span class="tv-ch-badge" data-i18n="works.ch3.badgeTv">CH-03 // MEPPO.FOCUS</span>
+                                        <span class="tv-ch-badge highlight-meppo" data-i18n="works.ch3.badgeTv">CH-03 // MEPPO.FOCUS</span>
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch3.recTv">AUTOMATION</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-vermilion" data-i18n-html="works.ch3.term1">&gt; ORCHESTRATION: CLICKUP &amp; WHATSAPP APIS</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch3.term2">&gt; TIME SAVED: 6min MANUAL ➔ 4 SECONDS</div>
-                                        <div class="term-row" data-i18n-html="works.ch3.term3">&gt; PROTOCOL: RESTful EVENT BUS</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch3.term4">&gt; REDUCED COGNITIVE LOAD BY 85%</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 98.0%;"></div>
+                                    <a href="https://lnkd.in/p/d5euu87a" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--meppo" aria-label="Conferir artigo do Meppo no LinkedIn">
+                                        <img class="tv-clip-image" src="img/meppo-preview.svg" alt="Meppo Focus Engine Architecture" />
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge meppo-badge">ARTIGO // LINKEDIN</span>
+                                            <span class="tv-clip-action">lnkd.in/p/d5euu87a ↗</span>
                                         </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
-                                        <span data-i18n="works.ch3.footer1">STATUS: ACTIVE RUN</span>
-                                        <span data-i18n="works.ch3.footer2">100% IN-HOUSE PROD</span>
+                                        <span data-i18n="works.ch3.footer1">STATUS: EXECUÇÃO ATIVA</span>
+                                        <span data-i18n="works.ch3.footer2">6min ➔ 4 SECONDS RPA</span>
                                     </div>
                                 </div>
 
                                 <!-- Channel 04: Actuar Core & RCA Framework -->
-                                <div class="tv-channel-slide" id="portalCh4" data-channel="04">
+                                <div class="tv-channel-slide tv-channel-slide--media" id="portalCh4" data-channel="04">
                                     <div class="tv-hud-header">
-                                        <span class="tv-ch-badge" data-i18n="works.ch4.badgeTv">CH-04 // ACTUAR.RCA</span>
-                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch4.recTv">DIAGNOSTICS</span></span>
+                                        <span class="tv-ch-badge highlight-actuar" data-i18n="works.ch4.badgeTv">CH-04 // ACTUAR.RCA</span>
+                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch4.recTv">DIAGNÓSTICOS</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-vermilion" data-i18n-html="works.ch4.term1">&gt; RCA ENGINE: ISOLATING INCIDENT VECTORS</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch4.term2">&gt; CERTIFICATION SCORE: 14.75 / 15.0</div>
-                                        <div class="term-row" data-i18n-html="works.ch4.term3">&gt; METRICS: 5x TOP 1 ANALYST OF THE MONTH</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch4.term4">&gt; TIER-2 HIGH COMPLEXITY RESILIENCE</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 98.3%;"></div>
+                                    <a href="https://lnkd.in/p/dZ4gCJhJ" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--actuar" aria-label="Ver post de promoção no LinkedIn">
+                                        <img class="tv-clip-image" src="img/actuar-preview.svg" alt="Actuar Core & RCA Framework" />
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge actuar-badge">PROMOÇÃO N2 // LINKEDIN</span>
+                                            <span class="tv-clip-action">lnkd.in/p/dZ4gCJhJ ↗</span>
                                         </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
-                                        <span data-i18n="works.ch4.footer1">PROMOTED N1 ➔ N2 ➔ DEV</span>
-                                        <span data-i18n="works.ch4.footer2">ACTUAR PRODUCTION</span>
+                                        <span data-i18n="works.ch4.footer1">PROMOVIDO N1 ➔ N2 ➔ DEV</span>
+                                        <span data-i18n="works.ch4.footer2">SCORE 14.75 // 5x TOP 1</span>
                                     </div>
                                 </div>
 
-                                <!-- Channel 05: Async Data Ingestion Pipeline -->
-                                <div class="tv-channel-slide" id="portalCh5" data-channel="05">
+                                <!-- Channel 05: Identity Service -->
+                                <div class="tv-channel-slide tv-channel-slide--media" id="portalCh5" data-channel="05">
                                     <div class="tv-hud-header">
-                                        <span class="tv-ch-badge" data-i18n="works.ch5.badgeTv">CH-05 // ASYNC.PIPELINE</span>
-                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch5.recTv">HIGH-THROUGHPUT</span></span>
+                                        <span class="tv-ch-badge highlight-identity" data-i18n="works.ch5.badgeTv">CH-05 // IDENTITY.CORE</span>
+                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch5.recTv">SPEC &amp; DEMO</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-vermilion" data-i18n-html="works.ch5.term1">&gt; STREAM: IAsyncEnumerable&lt;RecordChunk&gt;</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch5.term2">&gt; RATE: 12,400 MSGS / SECOND</div>
-                                        <div class="term-row" data-i18n-html="works.ch5.term3">&gt; MEMORY: 0 B ON HEAP (Span&lt;T&gt;)</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch5.term4">&gt; HEALTH: IDEMPOTENT &amp; ZERO LOSS</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 99.8%;"></div>
+                                    <a href="https://pages-identity.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--identity" aria-label="Conferir Identity Service ao vivo">
+                                        <img class="tv-clip-image" src="img/identity-preview.svg" alt="Identity Service Multi-Tenant Architecture" />
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge identity-badge">SPEC &amp; DEMO // .NET 10</span>
+                                            <span class="tv-clip-action">pages-identity.matheus-alves.dev ↗</span>
                                         </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
-                                        <span data-i18n="works.ch5.footer1">POSTGRESQL + EF CORE</span>
-                                        <span data-i18n="works.ch5.footer2">DAPPER BULK WRITES</span>
+                                        <span data-i18n="works.ch5.footer1">STATUS: 200 OK (PAGES)</span>
+                                        <span data-i18n="works.ch5.footer2">C# .NET 10 + POSTGRES RLS</span>
                                     </div>
                                 </div>
 
-                                <!-- Channel 06: Embedded Telemetry -->
-                                <div class="tv-channel-slide" id="portalCh6" data-channel="06">
+                                <!-- Channel 06: Cofre AES — Secrets Vault -->
+                                <div class="tv-channel-slide tv-channel-slide--media" id="portalCh6" data-channel="06">
                                     <div class="tv-hud-header">
-                                        <span class="tv-ch-badge" data-i18n="works.ch6.badgeTv">CH-06 // TELEMETRY.IOT</span>
-                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch6.recTv">HARDWARE LAB</span></span>
+                                        <span class="tv-ch-badge highlight-vault" data-i18n="works.ch6.badgeTv">CH-06 // COFRE.VAULT</span>
+                                        <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch6.recTv">DEMO AO VIVO</span></span>
                                     </div>
-                                    <div class="tv-terminal-content">
-                                        <div class="term-row text-vermilion" data-i18n-html="works.ch6.term1">&gt; MCU: DUAL ARM CORTEX-M0+ @ 133MHz</div>
-                                        <div class="term-row highlight-green" data-i18n-html="works.ch6.term2">&gt; SAMPLING: 1000 Hz REAL-TIME JITTER-FREE</div>
-                                        <div class="term-row" data-i18n-html="works.ch6.term3">&gt; PROTOCOL: UART / SPI HIGH-SPEED FIFO</div>
-                                        <div class="term-row text-dim" data-i18n-html="works.ch6.term4">&gt; ACADEMIC: PUC GOIÁS CS (CR 8.6)</div>
-                                        <div class="term-progress-track">
-                                            <div class="term-progress-bar" style="width: 100%;"></div>
+                                    <a href="https://keep.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--vault" aria-label="Conferir Cofre AES ao vivo">
+                                        <img class="tv-clip-image" src="img/vault-preview.svg" alt="Cofre AES Secrets Vault" />
+                                        <div class="tv-clip-overlay">
+                                            <span class="tv-clip-badge vault-badge">DEMO AO VIVO // VAULT</span>
+                                            <span class="tv-clip-action">keep.matheus-alves.dev ↗</span>
                                         </div>
-                                    </div>
+                                    </a>
                                     <div class="tv-hud-footer">
-                                        <span data-i18n="works.ch6.footer1">FREERTOS C++</span>
-                                        <span data-i18n="works.ch6.footer2">LOGIC ANALYZED</span>
+                                        <span data-i18n="works.ch6.footer1">STATUS: 200 OK (PROD)</span>
+                                        <span data-i18n="works.ch6.footer2">ZERO-KNOWLEDGE // 256-BIT</span>
                                     </div>
                                 </div>
 
@@ -517,7 +507,7 @@
                         <h2 class="lateral-heading" data-i18n="works.heading">ENGINEERING REPERTORY</h2>
                         <div class="lateral-broadcast-indicator">
                             <span class="broadcast-dot"></span>
-                            <span class="broadcast-text" data-i18n="works.broadcast">HOVER PROJECT TO TUNE VINTAGE CRT TV</span>
+                            <span class="broadcast-text" data-i18n="works.broadcast">CLICK PROJECT TO TUNE VINTAGE CRT TV</span>
                         </div>
                     </div>
 
@@ -531,7 +521,7 @@
                             <h3 class="lateral-item__title">DELA — SAÚDE DELAS</h3>
                             <div class="lateral-item__footer">
                                 <span class="lateral-item__metric" data-i18n="works.ch1.metricLateral">10s Check-in // Treino Adaptativo</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <a href="https://dela.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Acessar Dela ao vivo" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
 
@@ -539,12 +529,12 @@
                         <article class="lateral-item" data-channel="02" data-work="dataclean">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-02</span>
-                                <span class="lateral-item__badge" data-i18n="works.ch2.badgeLateral">C# .NET 8 // 99.4% GAIN</span>
+                                <span class="lateral-item__badge" data-i18n="works.ch2.badgeLateral">C# .NET 9 // 99.4% GAIN</span>
                             </div>
                             <h3 class="lateral-item__title">DATACLEAN SUITE</h3>
                             <div class="lateral-item__footer">
                                 <span class="lateral-item__metric" data-i18n="works.ch2.metricLateral">6m02s ➔ 1.84s (99.4% SPEEDUP)</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <a href="https://dataclean.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Acessar DataClean ao vivo" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
 
@@ -557,7 +547,7 @@
                             <h3 class="lateral-item__title">MEPPO FOCUS ENGINE</h3>
                             <div class="lateral-item__footer">
                                 <span class="lateral-item__metric" data-i18n="works.ch3.metricLateral">100% In-House // Zero Latency</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <a href="https://lnkd.in/p/d5euu87a" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Acessar artigo do Meppo no LinkedIn" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
 
@@ -570,33 +560,33 @@
                             <h3 class="lateral-item__title">ACTUAR CORE &amp; RCA</h3>
                             <div class="lateral-item__footer">
                                 <span class="lateral-item__metric" data-i18n="works.ch4.metricLateral">Score: 14.75 / 15.0 // 5x Top 1</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <a href="https://lnkd.in/p/dZ4gCJhJ" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Ver post de promoção no LinkedIn" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
 
-                        <!-- Project 05: Async Data Ingestion Pipeline -->
-                        <article class="lateral-item" data-channel="05" data-work="pipeline">
+                        <!-- Project 05: Identity Service -->
+                        <article class="lateral-item" data-channel="05" data-work="identity">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-05</span>
-                                <span class="lateral-item__badge" data-i18n="works.ch5.badgeLateral">HIGH-THROUGHPUT QUEUES</span>
+                                <span class="lateral-item__badge" data-i18n="works.ch5.badgeLateral">C# .NET 10 // MULTI-TENANT</span>
                             </div>
-                            <h3 class="lateral-item__title">ASYNC DATA PIPELINE</h3>
+                            <h3 class="lateral-item__title" data-i18n="works.ch5.title">IDENTITY SERVICE</h3>
                             <div class="lateral-item__footer">
-                                <span class="lateral-item__metric" data-i18n="works.ch5.metricLateral">12,400 msgs/s // Span&lt;T&gt; 0 B Heap</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <span class="lateral-item__metric" data-i18n="works.ch5.metricLateral">Postgres RLS // 109 CAs // Blue-Green</span>
+                                <a href="https://pages-identity.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Acessar Identity Service" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
 
-                        <!-- Project 06: Embedded Sensor Telemetry -->
-                        <article class="lateral-item" data-channel="06" data-work="telemetry">
+                        <!-- Project 06: Cofre AES — Secrets Vault -->
+                        <article class="lateral-item" data-channel="06" data-work="vault">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-06</span>
-                                <span class="lateral-item__badge" data-i18n="works.ch6.badgeLateral">RP2040 / FREERTOS C++</span>
+                                <span class="lateral-item__badge" data-i18n="works.ch6.badgeLateral">FASTAPI // AES-256-GCM</span>
                             </div>
-                            <h3 class="lateral-item__title" data-i18n="works.ch6.title">EMBEDDED TELEMETRY</h3>
+                            <h3 class="lateral-item__title" data-i18n="works.ch6.title">COFRE AES — SECRETS VAULT</h3>
                             <div class="lateral-item__footer">
-                                <span class="lateral-item__metric" data-i18n="works.ch6.metricLateral">1000 Hz Sampling // High-Speed FIFO</span>
-                                <span class="lateral-item__arrow">↗</span>
+                                <span class="lateral-item__metric" data-i18n="works.ch6.metricLateral">Zero-Knowledge // PBKDF2 // Supabase</span>
+                                <a href="https://keep.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="lateral-item__arrow" aria-label="Acessar Cofre AES ao vivo" onclick="event.stopPropagation()">↗</a>
                             </div>
                         </article>
                     </div>
@@ -1032,7 +1022,7 @@
     <script src="js/lenis.min.js?v=20260930_v1"></script>
     <script src="js/gsap.min.js?v=20260930_v1"></script>
     <script src="js/ScrollTrigger.min.js?v=20260930_v1"></script>
-    <script src="js/i18n.js?v=20261102_v4"></script>
-    <script src="js/main.js?v=20261102_v4"></script>
+    <script src="js/i18n.js?v=20261117_v1"></script>
+    <script src="js/main.js?v=20261117_v1"></script>
 </body>
 </html>

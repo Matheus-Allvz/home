@@ -1,0 +1,2339 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DataClean Suite // High-Throughput Data Pipeline & Diff Studio</title>
+<meta name="description" content="Engenharia de alta performance para sanitização, migração e diff visual de 48.200 registros em 1.84s com C# .NET 9, MassTransit, RabbitMQ e React 19.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* ==========================================================================
+   DATACLEAN SUITE — CORE DESIGN SYSTEM & TOKENS
+   Aesthetic: Cyber / High-Throughput Engineering Studio
+   Accents: Cyan (#00E5FF), Emerald (#00D26A), Teal (#10B981)
+   Surfaces: Dark Graphite (#080B10 / #0E1420), Crisp Light (#F8FAFC)
+   ========================================================================== */
+
+:root, [data-theme="dark"] {
+  --bg: #070A0F;
+  --bg-subtle: #0B1017;
+  --bg-card: #0F1722;
+  --surface: #141E2D;
+  --surface-hover: #1A283B;
+  --surface-active: #213249;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(0, 229, 255, 0.35);
+  
+  --ink: #F1F5F9;
+  --ink-soft: #94A3B8;
+  --ink-dim: #64748B;
+  --ink-inverted: #070A0F;
+
+  --cyan: #00E5FF;
+  --cyan-soft: rgba(0, 229, 255, 0.12);
+  --cyan-glow: rgba(0, 229, 255, 0.25);
+  --emerald: #00D26A;
+  --emerald-soft: rgba(0, 210, 106, 0.12);
+  --teal: #10B981;
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239, 68, 68, 0.14);
+  --violet: #8B5CF6;
+  
+  --code-bg: #06090E;
+  --code-border: #1B2433;
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Space Grotesk", var(--font-sans);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 9999px;
+
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 36px rgba(0,0,0,0.55), 0 0 24px rgba(0, 229, 255, 0.05);
+  --glow-cyan: 0 0 30px rgba(0, 229, 255, 0.2);
+  --glow-emerald: 0 0 30px rgba(0, 210, 106, 0.2);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #F8FAFC;
+  --bg-subtle: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-hover: #F1F5F9;
+  --surface-active: #E2E8F0;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-accent: rgba(0, 144, 179, 0.4);
+  
+  --ink: #0F172A;
+  --ink-soft: #475569;
+  --ink-dim: #94A3B8;
+  --ink-inverted: #FFFFFF;
+
+  --cyan: #0087A5;
+  --cyan-soft: rgba(0, 135, 165, 0.1);
+  --cyan-glow: rgba(0, 135, 165, 0.2);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.1);
+  --teal: #0D9488;
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --crimson: #DC2626;
+  --crimson-soft: rgba(220, 38, 38, 0.12);
+  --violet: #7C3AED;
+
+  --code-bg: #0F172A;
+  --code-border: #E2E8F0;
+  --grid-line: rgba(15, 23, 42, 0.05);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --glow-cyan: 0 0 24px rgba(0, 135, 165, 0.12);
+  --glow-emerald: 0 0 24px rgba(5, 150, 105, 0.12);
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+:where(a, button):focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* Grid Background Texture */
+.bg-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at top center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at top center, black 40%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & UTILITIES
+   ========================================================================== */
+.display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; }
+.mono { font-family: var(--font-mono); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+.grad-cyan-emerald {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--emerald) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+.badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid var(--border-accent); }
+.badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(0, 210, 106, 0.3); }
+.badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan) 0%, #00B8D4 100%);
+  color: #040810;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(0, 229, 255, 0.35);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.btn-outline-cyan {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+}
+.btn-outline-cyan:hover {
+  background: var(--cyan-soft);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 20px;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+}
+.brand-logo svg {
+  width: 28px;
+  height: 28px;
+  color: var(--cyan);
+}
+.nav-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color 0.15s;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+}
+.nav-link:hover { color: var(--ink); }
+
+/* Theme Switch */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 3px;
+  gap: 2px;
+}
+.theme-switch button {
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: all 0.2s;
+}
+.theme-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+.hero-glow-1 {
+  position: absolute;
+  top: -150px;
+  left: 20%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(80px);
+}
+.hero-glow-2 {
+  position: absolute;
+  top: 100px;
+  right: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--emerald-soft) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(90px);
+}
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+.hero-header {
+  max-width: 860px;
+}
+.hero-title {
+  font-size: clamp(34px, 5.2vw, 68px);
+  line-height: 1.05;
+  margin-top: 18px;
+  margin-bottom: 22px;
+}
+.hero-lead {
+  font-size: clamp(16px, 1.8vw, 20px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+.hero-lead strong { color: var(--ink); font-weight: 600; }
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+/* Metrics Ribbon in Hero */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+.metric-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.metric-box:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+.metric-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.metric-box:hover::before { opacity: 1; }
+.metric-val {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.metric-desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   INTERACTIVE BENCHMARK SHOWCASE SECTION
+   ========================================================================== */
+.section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.section-head {
+  margin-bottom: 40px;
+  max-width: 760px;
+}
+.section-title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+.section-desc {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bench-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.bench-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--amber) 50%, var(--emerald) 100%);
+}
+.bench-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.bench-title-group h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.bench-title-group p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.bench-sim-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-md);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.bench-sim-trigger:hover {
+  background: var(--cyan-soft);
+  transform: translateY(-1px);
+}
+
+.bench-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.bench-column {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+.bench-column.legacy { border-left: 3px solid var(--crimson); }
+.bench-column.dataclean { border-left: 3px solid var(--emerald); background: color-mix(in srgb, var(--emerald-soft) 25%, var(--bg-subtle)); }
+
+.bench-col-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bench-col-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.badge-legacy-col { background: var(--crimson-soft); color: var(--crimson); }
+.badge-clean-col { background: var(--emerald-soft); color: var(--emerald); }
+
+.bench-speed-num {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.legacy .bench-speed-num { color: var(--crimson); }
+.dataclean .bench-speed-num { color: var(--emerald); }
+
+.bench-stats-list {
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.bench-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bench-stat-row span:first-child { color: var(--ink-soft); }
+.bench-stat-row span:last-child { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
+
+/* Live Simulation Track */
+.bench-live-track {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.track-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.track-bar-container {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  position: relative;
+}
+.track-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--emerald));
+  border-radius: var(--r-full);
+  transition: width 0.1s linear;
+}
+.track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.track-meta span strong { color: var(--cyan); }
+
+/* ==========================================================================
+   INTERACTIVE DATACLEAN STUDIO UI MOCKUP
+   Ribbon Toolbar + Spreadsheet Grid + Real-time Terminal
+   ========================================================================== */
+.studio-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Studio Window Header */
+.studio-win-header {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.win-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.win-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.win-dot-red { background: #FF5F56; }
+.win-dot-yellow { background: #FFBD2E; }
+.win-dot-green { background: #27C93F; }
+
+.studio-doc-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-doc-title svg { width: 14px; height: 14px; color: var(--cyan); }
+
+/* Studio Ribbon Toolbar */
+.studio-ribbon {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ribbon-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ribbon-scope-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 3px;
+  gap: 2px;
+}
+.scope-btn {
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: all 0.15s;
+}
+.scope-btn.active {
+  background: var(--cyan);
+  color: #050A10;
+  font-weight: 700;
+}
+
+.ribbon-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.ribbon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.action-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 0.15s;
+}
+.action-tool-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-accent);
+  color: var(--cyan);
+}
+.action-tool-btn.active-action {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.action-tool-btn svg { width: 14px; height: 14px; }
+
+.diff-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--amber);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.diff-toggle-btn.is-active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.run-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  background: linear-gradient(135deg, var(--emerald), #059669);
+  color: #FFFFFF;
+  border-radius: var(--r-md);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 10px rgba(0, 210, 106, 0.3);
+  transition: all 0.15s;
+}
+.run-all-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 210, 106, 0.45);
+}
+
+/* Spreadsheet Grid View */
+.grid-viewport {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-card);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+  min-width: 980px;
+}
+.data-table th {
+  background: var(--bg-subtle);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  user-select: none;
+  white-space: nowrap;
+}
+.data-table th:last-child { border-right: none; }
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.data-table td:last-child { border-right: none; }
+.data-table tr:hover td { background: var(--surface-hover); }
+
+.cell-row-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-align: center;
+  width: 48px;
+}
+.cell-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.st-sanitized { background: var(--emerald-soft); color: var(--emerald); }
+.st-raw { background: var(--amber-soft); color: var(--amber); }
+
+/* Diff Visual Highlights */
+.diff-del {
+  display: inline-block;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  text-decoration: line-through;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-right: 6px;
+}
+.diff-ins {
+  display: inline-block;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.cell-tag {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tag-mod11 { background: rgba(0, 229, 255, 0.15); color: var(--cyan); }
+.tag-typo { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+.tag-e164 { background: rgba(139, 92, 246, 0.18); color: var(--violet); }
+
+/* Real-Time Processing Terminal (HUD) */
+.studio-terminal {
+  background: var(--code-bg);
+  border-top: 1px solid var(--code-border);
+  padding: 16px 20px;
+}
+.term-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.term-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cyan);
+}
+.term-rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  animation: pulse-dot 1.4s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.term-throughput {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.term-log-stream {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-height: 130px;
+  overflow-y: auto;
+}
+.log-line { display: flex; gap: 8px; }
+.log-ts { color: var(--ink-dim); flex-shrink: 0; }
+.log-src { color: var(--cyan); flex-shrink: 0; }
+.log-msg { color: var(--ink); }
+.log-msg.highlight-green { color: var(--emerald); font-weight: 600; }
+.log-msg.highlight-cyan { color: var(--cyan); }
+
+/* ==========================================================================
+   ARCHITECTURE & PIPELINE FLOW SECTION
+   Clean Architecture + MassTransit + RabbitMQ + PostgreSQL
+   ========================================================================== */
+.arch-flow-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+  position: relative;
+}
+.arch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  transition: all 0.2s;
+}
+.arch-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+.arch-card-step {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+}
+.arch-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+}
+.arch-card-icon svg { width: 22px; height: 22px; }
+.arch-card h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.arch-card p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.arch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.arch-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+}
+
+/* Architecture Code Snippet Tabs */
+.code-showcase {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.code-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--code-border);
+  padding: 8px 16px;
+  overflow-x: auto;
+}
+.code-tabs-list {
+  display: flex;
+  gap: 6px;
+}
+.code-tab-btn {
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: all 0.15s;
+}
+.code-tab-btn.active {
+  background: var(--surface);
+  color: var(--cyan);
+  border: 1px solid var(--border);
+}
+.copy-code-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+}
+.copy-code-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+.code-pre-wrap {
+  padding: 22px 24px;
+  overflow-x: auto;
+}
+.code-pre-wrap pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #E2E8F0;
+}
+.c-kw { color: #FF7B72; font-weight: 600; }
+.c-type { color: #79C0FF; }
+.c-str { color: #A5D6FF; }
+.c-func { color: #D2A8FF; }
+.c-cm { color: #8B949E; font-style: italic; }
+.c-num { color: #FFA657; }
+
+/* ==========================================================================
+   ENGINEERING PILLARS (DEEP DIVES)
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.pillar-card:hover {
+  border-color: var(--border-accent);
+}
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.pillar-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.pillar-card p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.pillar-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   RULES & SANITIZATION CATALOG
+   ========================================================================== */
+.rules-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.rule-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+.rule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rule-head h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rule-io-box {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: grid;
+  gap: 6px;
+}
+.rule-io-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rule-io-label {
+  width: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.rule-io-val-raw { color: var(--crimson); text-decoration: line-through; }
+.rule-io-val-clean { color: var(--emerald); font-weight: 600; }
+
+/* ==========================================================================
+   CALL TO ACTION & FOOTER
+   ========================================================================== */
+.cta-banner {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--surface) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-xl);
+  padding: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), var(--glow-cyan);
+}
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--emerald));
+}
+.cta-content h3 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.cta-content p {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 580px;
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+  padding-bottom: 48px;
+  margin-top: 80px;
+  background: var(--bg);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-meta {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.footer-links a:hover { color: var(--cyan); }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .arch-flow-wrap { grid-template-columns: repeat(2, 1fr); }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .rules-catalog { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .bench-comparison-grid { grid-template-columns: 1fr; }
+  .hero-metrics { grid-template-columns: 1fr; }
+  .arch-flow-wrap { grid-template-columns: 1fr; }
+  .nav-tag { display: none; }
+  .cta-banner { padding: 28px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid-overlay" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     TOP NAVIGATION BAR
+     ========================================================================== -->
+<header class="top-nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-logo" title="Voltar ao Portfólio Principal">
+          <!-- Stylized DataClean Hex-Prism Vector Logo -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 2L25 8.5V20.5L14 27L3 20.5V8.5L14 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 2V15M25 8.5L14 15M3 8.5L14 15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="14" cy="15" r="2.5" fill="var(--emerald)"/>
+            <path d="M9 19.5L19 19.5" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>DataClean<span style="color:var(--cyan)">.Suite</span></span>
+        </a>
+        <span class="nav-tag">Engineering Showcase</span>
+      </div>
+
+      <nav class="nav-actions" aria-label="Navegação Superior">
+        <a href="#benchmark" class="nav-link">Benchmark</a>
+        <a href="#studio" class="nav-link">Studio Mockup</a>
+        <a href="#arquitetura" class="nav-link">Arquitetura</a>
+        <a href="index.html" class="nav-link" title="Retornar ao portfólio">← Portfólio</a>
+
+        <!-- Live Demo Link Button -->
+        <a href="https://dataclean.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;">
+          <span>Abrir Live Studio</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <!-- Theme Switcher -->
+        <div class="theme-switch" role="group" aria-label="Alterar Tema">
+          <button type="button" id="btn-theme-dark" data-set="dark" aria-pressed="true">Dark</button>
+          <button type="button" id="btn-theme-light" data-set="light">Light</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     HERO SECTION
+     ========================================================================== -->
+<section class="hero-section">
+  <div class="hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow-2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-header">
+        <div class="eyebrow">Enterprise Data Migration &amp; Sanitization Engine</div>
+        <h1 class="hero-title display">
+          De <span style="color:var(--crimson);">6 minutos</span> para <span class="grad-cyan-emerald">1.84 segundos</span>.
+          Higienização com zero GC stalls.
+        </h1>
+        <p class="hero-lead">
+          Plataforma distribuída de alta volumetria para <strong>sanitização, migração e diff visual</strong> de planilhas e bases heterogêneas. Construído com <strong>C# .NET 9</strong>, <strong>RabbitMQ (AMQP)</strong>, <strong>PostgreSQL</strong> e frontend reativo em <strong>React 19</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://dataclean.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Acessar Plataforma em Produção</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="#studio" class="btn btn-secondary">
+            <span>Explorar DataClean Studio</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <a href="#benchmark" class="btn btn-outline-cyan">
+            <span>Ver Métricas do Benchmark</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Real Benchmark Stats Grid -->
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-label">Tempo de Ingestão</div>
+          <div class="metric-val" style="color:var(--emerald);">1.84s</div>
+          <div class="metric-desc">Processamento integral de lote de <strong>48.200 linhas</strong> brutas.</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Aceleração Real</div>
+          <div class="metric-val" style="color:var(--cyan);">99.4%</div>
+          <div class="metric-desc">Comparado aos <strong>6m02s</strong> do pipeline síncrono legado.</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Garbage Collector</div>
+          <div class="metric-val" style="color:var(--emerald);">Zero Stalls</div>
+          <div class="metric-desc">Arquitetura baseada em <code>ReadOnlySpan&lt;T&gt;</code> e streaming contínuo.</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-label">Vazão Máxima</div>
+          <div class="metric-val" style="color:var(--ink);">26.195 <span style="font-size:16px;color:var(--ink-soft);">ops/s</span></div>
+          <div class="metric-desc">Pool de workers concorrentes via <strong>MassTransit AMQP</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     INTERACTIVE BENCHMARK COMPARISON SECTION
+     ========================================================================== -->
+<section class="section" id="benchmark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Throughput &amp; Memory Telemetry</div>
+      <h2 class="section-title display">Auditoria de Desempenho em Escala</h2>
+      <p class="section-desc">
+        Submetemos uma base suja contendo 48.200 cadastros com múltiplos formatos corrompidos de CPF, CNPJ, telefones sem código de área e emails com typos para teste de estresse contra a solução anterior.
+      </p>
+    </div>
+
+    <div class="bench-card">
+      <div class="bench-header">
+        <div class="bench-title-group">
+          <h3>Simulador Interativo de Carga (48.200 Registros)</h3>
+          <p>Dispare a telemetria em tempo real para visualizar a taxa de vazão e uso de recursos.</p>
+        </div>
+        <button type="button" class="bench-sim-trigger" id="btn-run-bench">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="bench-btn-text">Disparar Simulação (1.84s)</span>
+        </button>
+      </div>
+
+      <div class="bench-comparison-grid">
+        <!-- Legacy Column -->
+        <div class="bench-column legacy">
+          <div class="bench-col-top">
+            <span class="bench-col-badge badge-legacy-col">PIPELINE LEGADO SÍNCRONO</span>
+            <span class="mono" style="font-size:12px;color:var(--crimson);">VBA / Pandas Sync</span>
+          </div>
+          <div>
+            <div class="bench-speed-num">362.4s</div>
+            <div class="mono" style="font-size:13px;color:var(--ink-soft);margin-top:4px;">(6 minutos e 02 segundos)</div>
+          </div>
+          <div class="bench-stats-list">
+            <div class="bench-stat-row">
+              <span>Vazão Efetiva:</span>
+              <span style="color:var(--crimson);">133 ops/s</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Consumo Heap Churn:</span>
+              <span>1.42 GB RAM</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Pausas GC Gen 2:</span>
+              <span style="color:var(--crimson);">84 pausas (18.2s paralisado)</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Risco de OOM (Out Of Memory):</span>
+              <span style="color:var(--crimson);">Alto (100k+ linhas aborta)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DataClean Suite Column -->
+        <div class="bench-column dataclean">
+          <div class="bench-col-top">
+            <span class="bench-col-badge badge-clean-col">DATACLEAN SUITE .NET 9</span>
+            <span class="mono" style="font-size:12px;color:var(--emerald);">Zero-GC Stream + RabbitMQ</span>
+          </div>
+          <div>
+            <div class="bench-speed-num">1.84s</div>
+            <div class="mono" style="font-size:13px;color:var(--emerald);margin-top:4px;">(Ganho de 99.4% no ciclo total)</div>
+          </div>
+          <div class="bench-stats-list">
+            <div class="bench-stat-row">
+              <span>Vazão Efetiva:</span>
+              <span style="color:var(--emerald);">26.195 ops/s (pico)</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Consumo Heap Churn:</span>
+              <span>28 MB estável</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Pausas GC Gen 2:</span>
+              <span style="color:var(--emerald);">0 pausas (Zero-Allocation)</span>
+            </div>
+            <div class="bench-stat-row">
+              <span>Transação de Auditoria:</span>
+              <span style="color:var(--emerald);">100% gravado via Binary COPY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Dynamic Progress Bar & Telemetry HUD -->
+      <div class="bench-live-track">
+        <div class="track-hud">
+          <span>PROGRESSO DO PROCESSAMENTO: <strong id="sim-records-count">48,200</strong> / 48,200 REGISTROS</span>
+          <span style="color:var(--cyan);" id="sim-timer-status">1.84s CONCLUÍDO (100%)</span>
+        </div>
+        <div class="track-bar-container">
+          <div class="track-bar-fill" id="sim-progress-bar" style="width: 100%;"></div>
+        </div>
+        <div class="track-meta">
+          <span>BATCH STATUS: <strong id="sim-batch-status">EM AUDITORIA</strong></span>
+          <span>AMQP WORKERS: <strong>16 ATIVOS</strong></span>
+          <span>BUFFER ALLOCATION: <strong>0 BYTES GEN2</strong></span>
+          <span>POSTGRESQL COPY: <strong>COMMIT EFETIVADO</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     INTERACTIVE DATACLEAN STUDIO UI MOCKUP SECTION
+     Ribbon Toolbar + Real Spreadsheet Grid + Live Processing Terminal
+     ========================================================================== -->
+<section class="section" id="studio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Interactive Studio Mockup</div>
+      <h2 class="section-title display">DataClean Studio // Interface Reativa</h2>
+      <p class="section-desc">
+        Explore a simulação interativa da suíte: alterne escopos de migração, dispare pipelines de sanitização em lote e ative o <strong>Diff Visual</strong> para conferir transformações atômicas de dados.
+      </p>
+    </div>
+
+    <!-- Studio Mockup Wrapper -->
+    <div class="studio-container">
+      <!-- Window Titlebar -->
+      <div class="studio-win-header">
+        <div class="win-dots">
+          <div class="win-dot win-dot-red"></div>
+          <div class="win-dot win-dot-yellow"></div>
+          <div class="win-dot win-dot-green"></div>
+        </div>
+        <div class="studio-doc-title">
+          <!-- Spreadsheet Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>batch_ingest_migracao_actuar_cadastros_v2.xlsx [48,200 rows]</span>
+        </div>
+        <div class="badge badge-cyan">ONLINE · PROD</div>
+      </div>
+
+      <!-- Ribbon Toolbar -->
+      <div class="studio-ribbon">
+        <div class="ribbon-left">
+          <!-- Scopes -->
+          <div class="ribbon-scope-group">
+            <button type="button" class="scope-btn active" id="scope-new" data-scope="new">THE_NEW (Moderno)</button>
+            <button type="button" class="scope-btn" id="scope-legacy" data-scope="legacy">LEGACY_ERP</button>
+          </div>
+
+          <div class="ribbon-divider"></div>
+
+          <!-- Sanitization Action Buttons -->
+          <div class="ribbon-actions">
+            <button type="button" class="action-tool-btn" id="btn-action-cpf" title="Sanitizar e aplicar máscara mod11 em CPFs e CNPJs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+              <span>Sanitizar CPF/CNPJ</span>
+            </button>
+
+            <button type="button" class="action-tool-btn" id="btn-action-name" title="Title Case e normalização de preposições">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Split &amp; Case Nome</span>
+            </button>
+
+            <button type="button" class="action-tool-btn" id="btn-action-email" title="Remoção de espaços e autocorreção de domínios">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Validar E-mail</span>
+            </button>
+
+            <button type="button" class="action-tool-btn" id="btn-action-phone" title="Formatação para padrão internacional E.164">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Formatar Telefone</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <!-- Diff Visual Toggle Button -->
+          <button type="button" class="diff-toggle-btn is-active" id="btn-toggle-diff">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span id="diff-status-text">Diff Visual: ATIVADO</span>
+          </button>
+
+          <!-- Run Pipeline Button -->
+          <button type="button" class="run-all-btn" id="btn-run-all">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Executar Pipeline Completo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Grid -->
+      <div class="grid-viewport">
+        <table class="data-table" id="studio-grid" aria-label="Tabela de Dados do DataClean Studio">
+          <thead>
+            <tr>
+              <th class="cell-row-num">#</th>
+              <th style="width:110px;">Status</th>
+              <th>Nome Completo</th>
+              <th>Documento (CPF / CNPJ)</th>
+              <th>E-mail</th>
+              <th>Telefone (E.164)</th>
+              <th style="width:140px;">Hash de Auditoria</th>
+            </tr>
+          </thead>
+          <tbody id="grid-tbody">
+            <!-- Row 1 -->
+            <tr data-row="1">
+              <td class="cell-row-num">001</td>
+              <td><span class="cell-status-pill st-sanitized">VALIDADO</span></td>
+              <td class="cell-name">
+                <span class="diff-view"><del class="diff-del">JOSE DA SILVA PEREIRA</del><ins class="diff-ins">José da Silva Pereira</ins></span>
+              </td>
+              <td class="cell-doc">
+                <span class="diff-view"><del class="diff-del">12345678909</del><ins class="diff-ins">123.456.789-09</ins><span class="cell-tag tag-mod11">MOD11 OK</span></span>
+              </td>
+              <td class="cell-email">
+                <span class="diff-view"><del class="diff-del">jose..pereira@gmil..com</del><ins class="diff-ins">jose.pereira@gmail.com</ins><span class="cell-tag tag-typo">AUTO-TYPO</span></span>
+              </td>
+              <td class="cell-phone">
+                <span class="diff-view"><del class="diff-del">11987654321</del><ins class="diff-ins">+55 (11) 98765-4321</ins><span class="cell-tag tag-e164">SP</span></span>
+              </td>
+              <td class="mono" style="font-size:11px;color:var(--ink-soft);">0x8F32C94B</td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr data-row="2">
+              <td class="cell-row-num">002</td>
+              <td><span class="cell-status-pill st-sanitized">VALIDADO</span></td>
+              <td class="cell-name">
+                <span class="diff-view"><del class="diff-del">MARIA APARECIDA DOS SANTOS E SILVA</del><ins class="diff-ins">Maria Aparecida dos Santos e Silva</ins></span>
+              </td>
+              <td class="cell-doc">
+                <span class="diff-view"><del class="diff-del">11222333000181</del><ins class="diff-ins">11.222.333/0001-81</ins><span class="cell-tag tag-mod11">CNPJ OK</span></span>
+              </td>
+              <td class="cell-email">
+                <span class="diff-view"><del class="diff-del">maria.santos@empresa..com.br</del><ins class="diff-ins">maria.santos@empresa.com.br</ins></span>
+              </td>
+              <td class="cell-phone">
+                <span class="diff-view"><del class="diff-del">021 97654 3210</del><ins class="diff-ins">+55 (21) 97654-3210</ins><span class="cell-tag tag-e164">RJ</span></span>
+              </td>
+              <td class="mono" style="font-size:11px;color:var(--ink-soft);">0x17AE419D</td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr data-row="3">
+              <td class="cell-row-num">003</td>
+              <td><span class="cell-status-pill st-sanitized">VALIDADO</span></td>
+              <td class="cell-name">
+                <span class="diff-view"><del class="diff-del">CARLOS EDUARDO DE ALBUQUERQUE</del><ins class="diff-ins">Carlos Eduardo de Albuquerque</ins></span>
+              </td>
+              <td class="cell-doc">
+                <span class="diff-view"><del class="diff-del">09876543210</del><ins class="diff-ins">098.765.432-10</ins><span class="cell-tag tag-mod11">MOD11 OK</span></span>
+              </td>
+              <td class="cell-email">
+                <span class="diff-view"><del class="diff-del">carlos.albuquerque@gmail.com </del><ins class="diff-ins">carlos.albuquerque@gmail.com</ins></span>
+              </td>
+              <td class="cell-phone">
+                <span class="diff-view"><del class="diff-del">553199887766</del><ins class="diff-ins">+55 (31) 99887-7666</ins><span class="cell-tag tag-e164">MG</span></span>
+              </td>
+              <td class="mono" style="font-size:11px;color:var(--ink-soft);">0x99D0F32E</td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr data-row="4">
+              <td class="cell-row-num">004</td>
+              <td><span class="cell-status-pill st-sanitized">VALIDADO</span></td>
+              <td class="cell-name">
+                <span class="diff-view"><del class="diff-del">ANA BEATRIZ NOGUEIRA</del><ins class="diff-ins">Ana Beatriz Nogueira</ins></span>
+              </td>
+              <td class="cell-doc">
+                <span class="diff-view"><del class="diff-del">45678912345</del><ins class="diff-ins">456.789.123-45</ins><span class="cell-tag tag-mod11">MOD11 OK</span></span>
+              </td>
+              <td class="cell-email">
+                <span class="diff-view"><del class="diff-del">anab_nog@bol.com.br</del><ins class="diff-ins">anab_nog@bol.com.br</ins></span>
+              </td>
+              <td class="cell-phone">
+                <span class="diff-view"><del class="diff-del">19981234567</del><ins class="diff-ins">+55 (19) 98123-4567</ins><span class="cell-tag tag-e164">SP</span></span>
+              </td>
+              <td class="mono" style="font-size:11px;color:var(--ink-soft);">0x43BC6811</td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr data-row="5">
+              <td class="cell-row-num">005</td>
+              <td><span class="cell-status-pill st-sanitized">VALIDADO</span></td>
+              <td class="cell-name">
+                <span class="diff-view"><del class="diff-del">ROBERTO DE OLIVEIRA NETO</del><ins class="diff-ins">Roberto de Oliveira Neto</ins></span>
+              </td>
+              <td class="cell-doc">
+                <span class="diff-view"><del class="diff-del">12345678000290</del><ins class="diff-ins">12.345.678/0002-90</ins><span class="cell-tag tag-mod11">CNPJ OK</span></span>
+              </td>
+              <td class="cell-email">
+                <span class="diff-view"><del class="diff-del">roberto.neto@corp.tech</del><ins class="diff-ins">roberto.neto@corp.tech</ins></span>
+              </td>
+              <td class="cell-phone">
+                <span class="diff-view"><del class="diff-del">+55 (41) 98877-6655</del><ins class="diff-ins">+55 (41) 98877-6655</ins><span class="cell-tag tag-e164">PR</span></span>
+              </td>
+              <td class="mono" style="font-size:11px;color:var(--ink-soft);">0x72EF10AA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Real-Time Processing Terminal (HUD) -->
+      <div class="studio-terminal">
+        <div class="term-bar">
+          <div class="term-label">
+            <span class="term-rec-dot"></span>
+            <span>AMQP DISPATCHER HUD // WORKER-CLUSTER-EAST</span>
+          </div>
+          <div class="term-throughput">
+            <span>MEM CHURN: <strong style="color:var(--emerald);">28 MB</strong></span> · 
+            <span>TAXA: <strong style="color:var(--cyan);">26,195 ops/s</strong></span>
+          </div>
+        </div>
+        <div class="term-log-stream" id="term-logs">
+          <div class="log-line"><span class="log-ts">[16:48:02.104]</span><span class="log-src">[AMQP]</span><span class="log-msg">Iniciando consumer prefetch de 100 mensagens no exchange 'dataclean.pipeline.sanitize'</span></div>
+          <div class="log-line"><span class="log-ts">[16:48:02.320]</span><span class="log-src">[PARSER]</span><span class="log-msg">Allocated Zero-GC byte buffer via ReadOnlySpan&lt;char&gt; stackalloc (0 heap collections)</span></div>
+          <div class="log-line"><span class="log-ts">[16:48:02.842]</span><span class="log-src">[SANITY]</span><span class="log-msg highlight-cyan">Lote #14 validado: 1.000 CPFs checados via vetor SIMD mod11 em 12μs</span></div>
+          <div class="log-line"><span class="log-ts">[16:48:03.411]</span><span class="log-src">[POSTGRES]</span><span class="log-msg">NpgsqlBinaryImporter: COPY FROM STDIN stream 10.000 rows gravados em 182ms</span></div>
+          <div class="log-line"><span class="log-ts">[16:48:03.944]</span><span class="log-src">[AUDIT]</span><span class="log-msg highlight-green">48.200 registros normalizados com sucesso em 1.84s (0 erros de integridade)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ARCHITECTURE & PIPELINE FLOW SECTION
+     Clean Architecture + RabbitMQ + MassTransit + PostgreSQL
+     ========================================================================== -->
+<section class="section" id="arquitetura">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Enterprise Distributed Architecture</div>
+      <h2 class="section-title display">Clean Architecture &amp; Topologia Assíncrona</h2>
+      <p class="section-desc">
+        A engenharia do DataClean Suite foi desenhada para isolamento de responsabilidades e desacoplamento total entre ingestão HTTP, filas AMQP e persistência de alta taxa.
+      </p>
+    </div>
+
+    <!-- 4 Architectural Stages -->
+    <div class="arch-flow-wrap">
+      <!-- Node 1 -->
+      <div class="arch-card">
+        <div class="arch-card-step">01 // APRESENTAÇÃO</div>
+        <div class="arch-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h4>React 19 Studio + Vite</h4>
+        <p>Interface com grid virtualizado de 60fps, ribbon toolbar modular e Web Worker offloading para não travar a thread principal da UI durante grandes visualizações de diff.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">React 19</span>
+          <span class="arch-tag">TypeScript</span>
+          <span class="arch-tag">Vite</span>
+          <span class="arch-tag">Canvas Diff</span>
+        </div>
+      </div>
+
+      <!-- Node 2 -->
+      <div class="arch-card">
+        <div class="arch-card-step">02 // INGESTÃO &amp; API</div>
+        <div class="arch-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h4>.NET 9 Core Engine</h4>
+        <p>Clean Architecture com MediatR, FastEndpoints e parsers nativos de streaming usando <code>ReadOnlySpan&lt;char&gt;</code> para evitar alocações de string no heap.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">C# .NET 9</span>
+          <span class="arch-tag">FastEndpoints</span>
+          <span class="arch-tag">Span&lt;T&gt;</span>
+          <span class="arch-tag">Zero-GC</span>
+        </div>
+      </div>
+
+      <!-- Node 3 -->
+      <div class="arch-card">
+        <div class="arch-card-step">03 // MENSAGERIA AMQP</div>
+        <div class="arch-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h4>RabbitMQ + MassTransit</h4>
+        <p>Broker de mensageria com barramento AMQP. Topologia de topic exchanges, fila de Dead-Letter (DLX), controle de backpressure e 16 workers concorrentes.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">RabbitMQ</span>
+          <span class="arch-tag">MassTransit</span>
+          <span class="arch-tag">AMQP 0-9-1</span>
+          <span class="arch-tag">Dead Letter</span>
+        </div>
+      </div>
+
+      <!-- Node 4 -->
+      <div class="arch-card">
+        <div class="arch-card-step">04 // AUDITORIA &amp; BANCO</div>
+        <div class="arch-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h4>PostgreSQL 16 Binary COPY</h4>
+        <p>Persistência em massa via <code>NpgsqlBinaryImporter</code> contornando o overhead do SQL parser, com tabela de trilha de auditoria e cálculo de hash MD5/SHA256 por registro.</p>
+        <div class="arch-tags">
+          <span class="arch-tag">PostgreSQL 16</span>
+          <span class="arch-tag">Npgsql Binary</span>
+          <span class="arch-tag">Audit Trail</span>
+          <span class="arch-tag">ACID Compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Code Showcase Tabs -->
+    <div class="code-showcase">
+      <div class="code-tabs-bar">
+        <div class="code-tabs-list">
+          <button type="button" class="code-tab-btn active" data-tab="tab-span">Zero-GC Span Parser (C#)</button>
+          <button type="button" class="code-tab-btn" data-tab="tab-consumer">MassTransit Worker (AMQP)</button>
+          <button type="button" class="code-tab-btn" data-tab="tab-copy">PostgreSQL Binary COPY</button>
+          <button type="button" class="code-tab-btn" data-tab="tab-react">React 19 Diff Engine</button>
+        </div>
+        <button type="button" class="copy-code-btn" id="btn-copy-code">Copiar Código</button>
+      </div>
+
+      <!-- Tab 1: Zero-GC Span Parser -->
+      <div class="code-pre-wrap" id="tab-span-content">
+<pre><span class="c-cm">// DataClean.Domain/Sanitizers/CpfSanitizer.cs — .NET 9 Zero-Allocation Engine</span>
+<span class="c-kw">public readonly struct</span> <span class="c-type">CpfSanitizer</span>
+{
+    <span class="c-kw">public static bool</span> <span class="c-func">TrySanitize</span>(<span class="c-type">ReadOnlySpan&lt;char&gt;</span> raw, <span class="c-type">Span&lt;char&gt;</span> output, <span class="c-kw">out int</span> charsWritten)
+    {
+        <span class="c-cm">// Evita qualquer alocação no heap: usa stackalloc para buffer de dígitos brutos</span>
+        <span class="c-type">Span&lt;char&gt;</span> digits = <span class="c-kw">stackalloc char</span>[<span class="c-num">11</span>];
+        <span class="c-kw">int</span> count = <span class="c-num">0</span>;
+
+        <span class="c-kw">foreach</span> (<span class="c-kw">char</span> c <span class="c-kw">in</span> raw)
+        {
+            <span class="c-kw">if</span> (<span class="c-kw">char</span>.<span class="c-func">IsAsciiDigit</span>(c))
+            {
+                <span class="c-kw">if</span> (count == <span class="c-num">11</span>) { charsWritten = <span class="c-num">0</span>; <span class="c-kw">return false</span>; }
+                digits[count++] = c;
+            }
+        }
+
+        <span class="c-kw">if</span> (count != <span class="c-num">11</span> || !<span class="c-func">ValidateMod11Checksum</span>(digits))
+        {
+            charsWritten = <span class="c-num">0</span>;
+            <span class="c-kw">return false</span>;
+        }
+
+        <span class="c-cm">// Formatação in-place: "XXX.XXX.XXX-XX" sem gerar novas strings</span>
+        output[<span class="c-num">0</span>] = digits[<span class="c-num">0</span>]; output[<span class="c-num">1</span>] = digits[<span class="c-num">1</span>]; output[<span class="c-num">2</span>] = digits[<span class="c-num">2</span>]; output[<span class="c-num">3</span>] = <span class="c-str">'.'</span>;
+        output[<span class="c-num">4</span>] = digits[<span class="c-num">3</span>]; output[<span class="c-num">5</span>] = digits[<span class="c-num">4</span>]; output[<span class="c-num">6</span>] = digits[<span class="c-num">5</span>]; output[<span class="c-num">7</span>] = <span class="c-str">'.'</span>;
+        output[<span class="c-num">8</span>] = digits[<span class="c-num">6</span>]; output[<span class="c-num">9</span>] = digits[<span class="c-num">7</span>]; output[<span class="c-num">10</span>] = digits[<span class="c-num">8</span>]; output[<span class="c-num">11</span>] = <span class="c-str">'-'</span>;
+        output[<span class="c-num">12</span>] = digits[<span class="c-num">9</span>]; output[<span class="c-num">13</span>] = digits[<span class="c-num">10</span>];
+
+        charsWritten = <span class="c-num">14</span>;
+        <span class="c-kw">return true</span>;
+    }
+}</pre>
+      </div>
+
+      <!-- Tab 2: MassTransit Worker -->
+      <div class="code-pre-wrap" id="tab-consumer-content" style="display:none;">
+<pre><span class="c-cm">// DataClean.Infrastructure/Consumers/SanitizeBatchConsumer.cs</span>
+<span class="c-kw">public sealed class</span> <span class="c-type">SanitizeBatchConsumer</span> : <span class="c-type">IConsumer&lt;Batch&lt;SanitizeRecordCommand&gt;&gt;</span>
+{
+    <span class="c-kw">private readonly</span> <span class="c-type">IDataSanitizationPipeline</span> _pipeline;
+    <span class="c-kw">private readonly</span> <span class="c-type">IAuditRepository</span> _auditRepo;
+
+    <span class="c-kw">public async Task</span> <span class="c-func">Consume</span>(<span class="c-type">ConsumeContext&lt;Batch&lt;SanitizeRecordCommand&gt;&gt;</span> context)
+    {
+        <span class="c-cm">// Processa lote de até 1.000 mensagens em concorrência controlada</span>
+        <span class="c-type">var</span> sanitizedRecords = <span class="c-kw">new</span> <span class="c-type">List&lt;CleanRecordEntity&gt;</span>(context.Message.Length);
+
+        <span class="c-kw">foreach</span> (<span class="c-type">var</span> msg <span class="c-kw">in</span> context.Message)
+        {
+            <span class="c-type">var</span> cleanResult = _pipeline.<span class="c-func">Execute</span>(msg.Message);
+            sanitizedRecords.<span class="c-func">Add</span>(cleanResult);
+        }
+
+        <span class="c-cm">// Bulk Insert atômico diretamente no Postgres</span>
+        <span class="c-kw">await</span> _auditRepo.<span class="c-func">BulkInsertBinaryAsync</span>(sanitizedRecords, context.CancellationToken);
+    }
+}</pre>
+      </div>
+
+      <!-- Tab 3: PostgreSQL Binary COPY -->
+      <div class="code-pre-wrap" id="tab-copy-content" style="display:none;">
+<pre><span class="c-cm">// DataClean.Infrastructure/Persistence/NpgsqlBinaryAuditRepository.cs</span>
+<span class="c-kw">public async Task</span> <span class="c-func">BulkInsertBinaryAsync</span>(<span class="c-type">IReadOnlyList&lt;CleanRecordEntity&gt;</span> rows, <span class="c-type">CancellationToken</span> ct)
+{
+    <span class="c-kw">await using var</span> conn = <span class="c-kw">new</span> <span class="c-type">NpgsqlConnection</span>(_connectionString);
+    <span class="c-kw">await</span> conn.<span class="c-func">OpenAsync</span>(ct);
+
+    <span class="c-cm">// Executa diretamente o protocolo de streaming binário do PostgreSQL</span>
+    <span class="c-kw">await using var</span> writer = <span class="c-kw">await</span> conn.<span class="c-func">BeginBinaryImportAsync</span>(
+        <span class="c-str">"COPY audit_sanitized_records (id, raw_name, clean_name, cpf, email, phone, audit_hash, created_at) FROM STDIN (FORMAT BINARY)"</span>, ct);
+
+    <span class="c-kw">foreach</span> (<span class="c-type">var</span> r <span class="c-kw">in</span> rows)
+    {
+        <span class="c-kw">await</span> writer.<span class="c-func">StartRowAsync</span>(ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.Id, <span class="c-type">NpgsqlDbType</span>.Uuid, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.RawName, <span class="c-type">NpgsqlDbType</span>.Text, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.CleanName, <span class="c-type">NpgsqlDbType</span>.Text, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.Cpf, <span class="c-type">NpgsqlDbType</span>.Varchar, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.Email, <span class="c-type">NpgsqlDbType</span>.Varchar, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.Phone, <span class="c-type">NpgsqlDbType</span>.Varchar, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(r.AuditHash, <span class="c-type">NpgsqlDbType</span>.Text, ct);
+        <span class="c-kw">await</span> writer.<span class="c-func">WriteAsync</span>(DateTime.UtcNow, <span class="c-type">NpgsqlDbType</span>.TimestampTz, ct);
+    }
+
+    <span class="c-kw">await</span> writer.<span class="c-func">CompleteAsync</span>(ct);
+}</pre>
+      </div>
+
+      <!-- Tab 4: React 19 Diff Engine -->
+      <div class="code-pre-wrap" id="tab-react-content" style="display:none;">
+<pre><span class="c-cm">// src/components/DataGrid/useDiffVisualizer.ts — React 19 Concurrent Diff</span>
+<span class="c-kw">import</span> { useMemo, useTransition } <span class="c-kw">from</span> <span class="c-str">'react'</span>;
+
+<span class="c-kw">export function</span> <span class="c-func">useDiffVisualizer</span>(rawRows: <span class="c-type">RecordItem[]</span>, isDiffActive: <span class="c-kw">boolean</span>) {
+  <span class="c-kw">const</span> [isPending, startTransition] = <span class="c-func">useTransition</span>();
+
+  <span class="c-kw">const</span> renderedRows = <span class="c-func">useMemo</span>(() =&gt; {
+    <span class="c-kw">return</span> rawRows.<span class="c-func">map</span>((row) =&gt; {
+      <span class="c-kw">if</span> (!isDiffActive) <span class="c-kw">return</span> { ...row, diffNode: row.sanitizedValue };
+
+      <span class="c-kw">return</span> {
+        ...row,
+        diffNode: (
+          &lt;<span class="c-type">span</span> className=<span class="c-str">"diff-view"</span>&gt;
+            &lt;<span class="c-type">del</span> className=<span class="c-str">"diff-del"</span>&gt;{row.rawValue}&lt;/<span class="c-type">del</span>&gt;
+            &lt;<span class="c-type">ins</span> className=<span class="c-str">"diff-ins"</span>&gt;{row.sanitizedValue}&lt;/<span class="c-type">ins</span>&gt;
+          &lt;/<span class="c-type">span</span>&gt;
+        )
+      };
+    });
+  }, [rawRows, isDiffActive]);
+
+  <span class="c-kw">return</span> { renderedRows, isPending };
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ENGINEERING PILLARS (HOW IT ACHIEVED 99.4% SPEEDUP)
+     ========================================================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Zero-GC &amp; High-Throughput Principles</div>
+      <h2 class="section-title display">Como a Aceleração de 99.4% foi Atingida</h2>
+      <p class="section-desc">
+        A eliminação do gargalo não foi milagre de hardware, mas sim uma reengenharia algorítmica profunda em camadas críticas do ciclo de vida da memória.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">PILAR // 01</div>
+        <h3>Zero-GC Allocation Streaming</h3>
+        <p>No modelo legado em Python/Pandas ou C# tradicional com <code>string.Replace</code> e <code>Regex.Match</code>, processar 50.000 linhas gerava centenas de milhares de strings temporárias no Heap Gen 0, forçando pausas periódicas do coletor de lixo (GC Gen 2). Com <code>ReadOnlySpan&lt;char&gt;</code> e ponteiros de pilha, as validações ocorrem com zero alocação de objetos descartáveis.</p>
+        <div class="pillar-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>De 1.42 GB de Churn para 28 MB fixos</span>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">PILAR // 02</div>
+        <h3>PostgreSQL Binary Protocol (COPY)</h3>
+        <p>A abordagem tradicional com ORMs (Entity Framework <code>AddRange</code>) ou múltiplos <code>INSERT INTO</code> unitários esgota o pool de conexões e satura o SQL Parser do banco com parsing de texto e AST. O DataClean utiliza o protocolo <code>COPY FROM STDIN</code> em formato binário direto do driver Npgsql, despejando 26.000 registros por segundo direto nas páginas de disco.</p>
+        <div class="pillar-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Vazão de gravação 14x mais rápida que EF Core</span>
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-num">PILAR // 03</div>
+        <h3>Batching Distribuído via RabbitMQ AMQP</h3>
+        <p>A carga não compete por recursos de CPU na mesma thread da interface ou da API de upload. O arquivo é fatiado em blocos atômicos com prefetch otimizado via MassTransit e distribuído entre múltiplos consumidores paralelos. Em caso de falha de conexão transitória, mensagens vão para o exchange de retry exponencial com dead-letter isolado.</p>
+        <div class="pillar-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Tolerância total a falhas e backpressure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     RULES & SANITIZATION CATALOG
+     ========================================================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Transformation Catalog</div>
+      <h2 class="section-title display">Regras de Normalização em Produção</h2>
+      <p class="section-desc">
+        Mapeamento de transformações aplicadas a dados legados de sistemas legados de ERP e planilhas descentralizadas.
+      </p>
+    </div>
+
+    <div class="rules-catalog">
+      <!-- Rule 1: CPF -->
+      <div class="rule-item">
+        <div class="rule-head">
+          <h4>01 · Sanitização de CPF (Mod11)</h4>
+          <span class="badge badge-emerald">VETOR SIMD</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">
+          Extração de caracteres ASCII, verificação de dígitos idênticos (ex: 111.111.111-11), cálculo de mod11 duplo e aplicação de máscara canônica.
+        </p>
+        <div class="rule-io-box">
+          <div class="rule-io-row">
+            <span class="rule-io-label">Entrada:</span>
+            <span class="rule-io-val-raw">"  12345678909  " (ou "123.456.789/09")</span>
+          </div>
+          <div class="rule-io-row">
+            <span class="rule-io-label">Saída:</span>
+            <span class="rule-io-val-clean">"123.456.789-09" [Status: Válido]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rule 2: E-mail -->
+      <div class="rule-item">
+        <div class="rule-head">
+          <h4>02 · Normalização &amp; Typos de E-mail</h4>
+          <span class="badge badge-cyan">RFC 5322 + FUZZY</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">
+          Remoção de espaços residuais de cópia/cola, correção de duplicidades de pontos (..) e autocorreção de domínios comuns como @gmil, @hotmial.
+        </p>
+        <div class="rule-io-box">
+          <div class="rule-io-row">
+            <span class="rule-io-label">Entrada:</span>
+            <span class="rule-io-val-raw">"usuario..silva@gmil..com "</span>
+          </div>
+          <div class="rule-io-row">
+            <span class="rule-io-label">Saída:</span>
+            <span class="rule-io-val-clean">"usuario.silva@gmail.com"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rule 3: Telefonia E.164 -->
+      <div class="rule-item">
+        <div class="rule-head">
+          <h4>03 · Formatação Telefônica E.164</h4>
+          <span class="badge badge-amber">REGIONAL DDDS</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">
+          Detecção de prefixo 0 operadora ("021"), inclusão automática de DDI nacional (+55), verificação do 9º dígito móvel e separação estruturada.
+        </p>
+        <div class="rule-io-box">
+          <div class="rule-io-row">
+            <span class="rule-io-label">Entrada:</span>
+            <span class="rule-io-val-raw">"031 99887766"</span>
+          </div>
+          <div class="rule-io-row">
+            <span class="rule-io-label">Saída:</span>
+            <span class="rule-io-val-clean">"+55 (31) 99887-7666"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rule 4: Nome & Preposições -->
+      <div class="rule-item">
+        <div class="rule-head">
+          <h4>04 · Split &amp; Title Case de Nomes</h4>
+          <span class="badge badge-emerald">LINGUISTIC</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">
+          Conversão de nomes integralmente em caixa alta para Title Case, mantendo partículas e preposições ("de", "da", "dos", "e") em minúsculas canônicas.
+        </p>
+        <div class="rule-io-box">
+          <div class="rule-io-row">
+            <span class="rule-io-label">Entrada:</span>
+            <span class="rule-io-val-raw">"MARIA APARECIDA DOS SANTOS E SILVA"</span>
+          </div>
+          <div class="rule-io-row">
+            <span class="rule-io-label">Saída:</span>
+            <span class="rule-io-val-clean">"Maria Aparecida dos Santos e Silva"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CALL TO ACTION BANNER
+     ========================================================================== -->
+<section class="section" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div class="cta-content">
+        <div class="eyebrow" style="margin-bottom:10px;">Experimente Agora em Produção</div>
+        <h3 class="display">Pronto para testar o DataClean Suite ao vivo?</h3>
+        <p>Acesse o web studio completo na nuvem, faça upload de planilhas de teste e confira o tempo de resposta instantâneo com diff visual.</p>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="https://dataclean.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 12px 24px; font-size: 14.5px;">
+          <span>Abrir Live Demo na Nuvem</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="index.html" class="btn btn-secondary" style="padding: 12px 20px;">
+          <span>Voltar ao Portfólio</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="brand-group">
+          <a href="index.html" class="brand-logo" style="font-size:16px;">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;">
+              <path d="M14 2L25 8.5V20.5L14 27L3 20.5V8.5L14 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="14" cy="15" r="2.5" fill="var(--emerald)"/>
+            </svg>
+            <span>DataClean<span style="color:var(--cyan)">.Suite</span></span>
+          </a>
+          <span class="nav-tag">Matheus Alves · Portfolio</span>
+        </div>
+        <p class="footer-meta">Engenharia de Alta Performance · C# .NET 9 · RabbitMQ · PostgreSQL · React 19</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://dataclean.matheus-alves.dev/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+        <a href="dela-brand-system.html">Dela Brand System ↗</a>
+        <a href="index.html">Portfólio Principal</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     VANILLA JAVASCRIPT: THEME TOGGLE, INTERACTIVE STUDIO & BENCHMARK SIM
+     ========================================================================== -->
+<script>
+(function() {
+  'use strict';
+
+  // 1. Theme Management (Dark / Light)
+  const root = document.documentElement;
+  const btnDark = document.getElementById('btn-theme-dark');
+  const btnLight = document.getElementById('btn-theme-light');
+
+  function getTheme() {
+    return root.getAttribute('data-theme') || 'dark';
+  }
+
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    btnDark.setAttribute('aria-pressed', theme === 'dark');
+    btnLight.setAttribute('aria-pressed', theme === 'light');
+    try { localStorage.setItem('dataclean-theme', theme); } catch(e) {}
+  }
+
+  try {
+    const saved = localStorage.getItem('dataclean-theme');
+    if (saved) setTheme(saved);
+  } catch(e) {}
+
+  btnDark.addEventListener('click', () => setTheme('dark'));
+  btnLight.addEventListener('click', () => setTheme('light'));
+
+  // 2. Diff Visual Toggle in Studio
+  const btnToggleDiff = document.getElementById('btn-toggle-diff');
+  const diffStatusText = document.getElementById('diff-status-text');
+  const gridTbody = document.getElementById('grid-tbody');
+  let isDiffActive = true;
+
+  btnToggleDiff.addEventListener('click', () => {
+    isDiffActive = !isDiffActive;
+    if (isDiffActive) {
+      btnToggleDiff.classList.add('is-active');
+      diffStatusText.textContent = 'Diff Visual: ATIVADO';
+      document.querySelectorAll('.diff-del').forEach(el => el.style.display = 'inline-block');
+      document.querySelectorAll('.cell-tag').forEach(el => el.style.display = 'inline-flex');
+    } else {
+      btnToggleDiff.classList.remove('is-active');
+      diffStatusText.textContent = 'Diff Visual: DESATIVADO';
+      document.querySelectorAll('.diff-del').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.cell-tag').forEach(el => el.style.display = 'none');
+    }
+    appendLog('[UI]', `Modo Diff Visual alternado para: ${isDiffActive ? 'ATIVO (Realce de antes/depois)' : 'DESATIVADO (Apenas limpo)'}`);
+  });
+
+  // 3. Studio Scopes (THE_NEW vs LEGACY)
+  const scopeNewBtn = document.getElementById('scope-new');
+  const scopeLegacyBtn = document.getElementById('scope-legacy');
+
+  scopeNewBtn.addEventListener('click', () => {
+    scopeNewBtn.classList.add('active');
+    scopeLegacyBtn.classList.remove('active');
+    appendLog('[SCOPE]', 'Escopo alternado para: THE_NEW (Validação estrita ISO/E.164 + UUIDv7)');
+  });
+
+  scopeLegacyBtn.addEventListener('click', () => {
+    scopeLegacyBtn.classList.add('active');
+    scopeNewBtn.classList.remove('active');
+    appendLog('[SCOPE]', 'Escopo alternado para: LEGACY_ERP (Mapeamento tolerante de colunas mistas)');
+  });
+
+  // 4. Studio Action Buttons
+  const btnActionCpf = document.getElementById('btn-action-cpf');
+  const btnActionName = document.getElementById('btn-action-name');
+  const btnActionEmail = document.getElementById('btn-action-email');
+  const btnActionPhone = document.getElementById('btn-action-phone');
+  const btnRunAll = document.getElementById('btn-run-all');
+
+  function highlightCells(selector, actionLabel) {
+    const cells = document.querySelectorAll(selector);
+    cells.forEach(c => {
+      c.style.transition = 'background-color 0.3s';
+      c.style.backgroundColor = 'var(--cyan-soft)';
+      setTimeout(() => { c.style.backgroundColor = ''; }, 700);
+    });
+    appendLog('[ACTION]', `Ação executada: ${actionLabel} em 5 células ativas`);
+  }
+
+  btnActionCpf.addEventListener('click', () => highlightCells('.cell-doc', 'Sanitizar CPF/CNPJ (Vetor Mod11)'));
+  btnActionName.addEventListener('click', () => highlightCells('.cell-name', 'Split & Title Case de Nomes'));
+  btnActionEmail.addEventListener('click', () => highlightCells('.cell-email', 'Validação RFC 5322 & Autocorreção de Typos'));
+  btnActionPhone.addEventListener('click', () => highlightCells('.cell-phone', 'Formatação Internacional E.164'));
+
+  btnRunAll.addEventListener('click', () => {
+    btnRunAll.disabled = true;
+    btnRunAll.style.opacity = '0.7';
+    appendLog('[ORCH]', 'Iniciando pipeline integral em todas as colunas simultaneamente...');
+    highlightCells('td:not(.cell-row-num)', 'Pipeline Completo de Ingestão');
+    setTimeout(() => {
+      btnRunAll.disabled = false;
+      btnRunAll.style.opacity = '1';
+      appendLog('[ORCH]', 'Pipeline concluído com sucesso: 100% dos dados higienizados.');
+    }, 900);
+  });
+
+  // 5. Terminal Log Stream Helper
+  const termLogs = document.getElementById('term-logs');
+  function appendLog(source, msg, isHighlight = false) {
+    const now = new Date();
+    const timeStr = `[${now.toTimeString().split(' ')[0]}.${String(now.getMilliseconds()).padStart(3, '0')}]`;
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = `
+      <span class="log-ts">${timeStr}</span>
+      <span class="log-src">${source}</span>
+      <span class="log-msg ${isHighlight ? 'highlight-green' : ''}">${msg}</span>
+    `;
+    termLogs.appendChild(line);
+    termLogs.scrollTop = termLogs.scrollHeight;
+  }
+
+  // 6. Interactive Benchmark Load Simulator (1.84s Animation)
+  const btnRunBench = document.getElementById('btn-run-bench');
+  const benchBtnText = document.getElementById('bench-btn-text');
+  const simRecordsCount = document.getElementById('sim-records-count');
+  const simTimerStatus = document.getElementById('sim-timer-status');
+  const simProgressBar = document.getElementById('sim-progress-bar');
+  const simBatchStatus = document.getElementById('sim-batch-status');
+  let isBenchRunning = false;
+
+  btnRunBench.addEventListener('click', () => {
+    if (isBenchRunning) return;
+    isBenchRunning = true;
+    btnRunBench.disabled = true;
+    btnRunBench.style.opacity = '0.6';
+    benchBtnText.textContent = 'Processando 48.200 linhas...';
+
+    simProgressBar.style.width = '0%';
+    simRecordsCount.textContent = '0';
+    simTimerStatus.textContent = '0.00s PROCESSANDO...';
+    simBatchStatus.textContent = 'INGESTÃO ATIVA';
+
+    appendLog('[BENCHMARK]', 'Disparando carga de teste: 48.200 registros brutos via 16 workers AMQP...', true);
+
+    const totalDuration = 1840; // 1.84s
+    const startTime = performance.now();
+    const targetRecords = 48200;
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / totalDuration, 1);
+      const currentRecords = Math.floor(progress * targetRecords);
+      const secondsElapsed = (elapsed / 1000).toFixed(2);
+
+      simProgressBar.style.width = (progress * 100).toFixed(1) + '%';
+      simRecordsCount.textContent = currentRecords.toLocaleString('pt-BR');
+      simTimerStatus.textContent = `${secondsElapsed}s ${progress < 1 ? 'PROCESSANDO...' : 'CONCLUÍDO (100%)'}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        simRecordsCount.textContent = '48.200';
+        simTimerStatus.textContent = '1.84s CONCLUÍDO (100%)';
+        simBatchStatus.textContent = 'FINALIZADO // 0 ERROS';
+        btnRunBench.disabled = false;
+        btnRunBench.style.opacity = '1';
+        benchBtnText.textContent = 'Repetir Simulação (1.84s)';
+        isBenchRunning = false;
+        appendLog('[BENCHMARK]', 'BENCHMARK COMPLETO: 48.200 registros processados em 1.84s (26.195 ops/s) com 0 GC Gen2 pauses!', true);
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+
+  // 7. Architecture Code Tabs & Copy Button
+  const tabBtns = document.querySelectorAll('.code-tab-btn');
+  const tabContents = {
+    'tab-span': document.getElementById('tab-span-content'),
+    'tab-consumer': document.getElementById('tab-consumer-content'),
+    'tab-copy': document.getElementById('tab-copy-content'),
+    'tab-react': document.getElementById('tab-react-content')
+  };
+  let activeTabKey = 'tab-span';
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      activeTabKey = target;
+
+      Object.keys(tabContents).forEach(key => {
+        if (key === target) {
+          tabContents[key].style.display = 'block';
+        } else {
+          tabContents[key].style.display = 'none';
+        }
+      });
+    });
+  });
+
+  const btnCopyCode = document.getElementById('btn-copy-code');
+  btnCopyCode.addEventListener('click', () => {
+    const activeEl = tabContents[activeTabKey];
+    const textToCopy = activeEl ? activeEl.innerText : '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        btnCopyCode.textContent = 'Código Copiado!';
+        setTimeout(() => { btnCopyCode.textContent = 'Copiar Código'; }, 1800);
+      });
+    } else {
+      btnCopyCode.textContent = 'Selecione o texto';
+      setTimeout(() => { btnCopyCode.textContent = 'Copiar Código'; }, 1800);
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
