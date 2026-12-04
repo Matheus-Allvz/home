@@ -17,6 +17,9 @@
                 ogTitle: "Matheus Alves — Arquiteto Backend & Engenheiro C#",
                 ogDescription: "Sistemas resilientes em C# (.NET 8), RabbitMQ, PostgreSQL e Clean Architecture."
             },
+            a11y: {
+                skip: "Pular para o conteúdo"
+            },
             preloader: {
                 word0: "BEM-VINDO",
                 word1: "AO",
@@ -74,6 +77,7 @@
                 counter: "[01.0 // PROJETOS SELECIONADOS 2024 — 2026]",
                 heading: "REPERTÓRIO DE ENGENHARIA",
                 broadcast: "CLIQUE NO PROJETO PARA SINTONIZAR A TV CRT",
+                keysHint: "OU TECLE 1–6",
                 scrollHint: "ROLE PARA BAIXO PARA MERGULHAR NO PORTAL DE TELEMETRIA",
                 ch1: {
                     badgeTv: "CH-01 // DELA.SAUDE",
@@ -264,6 +268,9 @@
                 ogTitle: "Matheus Alves — Backend Architect & C# Engineer",
                 ogDescription: "Resilient systems in C# (.NET 8), RabbitMQ, PostgreSQL, and Clean Architecture."
             },
+            a11y: {
+                skip: "Skip to content"
+            },
             preloader: {
                 word0: "WELCOME",
                 word1: "TO",
@@ -321,6 +328,7 @@
                 counter: "[01.0 // SELECTED WORKS 2024 — 2026]",
                 heading: "ENGINEERING REPERTORY",
                 broadcast: "CLICK PROJECT TO TUNE VINTAGE CRT TV",
+                keysHint: "OR PRESS 1–6",
                 scrollHint: "SCROLL DOWN TO DIVE INTO TELEMETRY PORTAL",
                 ch1: {
                     badgeTv: "CH-01 // DELA.HEALTH",

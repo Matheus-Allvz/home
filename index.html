@@ -3,30 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus Alves — Backend Engineer &amp; C# .NET 8 Architect</title>
+    <title>Matheus Alves — Engenheiro de Backend &amp; Arquiteto C# .NET 8</title>
     <meta name="description" content="Portfolio de Matheus Alves da Costa: Desenvolvedor Backend C# (.NET 8), Microsserviços, Clean Architecture e Sistemas Distribuídos de Alta Performance.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Matheus Alves — Backend Architect &amp; C# Engineer">
+    <meta property="og:title" content="Matheus Alves — Arquiteto Backend &amp; Engenheiro C#">
     <meta property="og:description" content="Sistemas resilientes em C# (.NET 8), RabbitMQ, PostgreSQL e Clean Architecture.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://matheus-alves.dev/">
-    
+    <meta property="og:site_name" content="Matheus Alves">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://matheus-alves.dev/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Matheus Alves, Backend Engineer C# .NET: cartão em vermelho com o monograma MAC e uma TV CRT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://matheus-alves.dev/">
+    <meta name="theme-color" content="#08090c">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Swaps no-js -> js before paint, so the preloader only exists when JS can dismiss it -->
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Matheus Alves da Costa",
+        "alternateName": "Matheus Alves",
+        "url": "https://matheus-alves.dev/",
+        "jobTitle": "Backend Software Developer (C# .NET)",
+        "worksFor": { "@type": "Organization", "name": "Actuar" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "PUC Goiás" },
+        "knowsAbout": ["C#", ".NET", "RabbitMQ", "PostgreSQL", "Clean Architecture", "CQRS", "Distributed Systems"],
+        "sameAs": ["https://github.com/Matheus-Allvz", "https://www.linkedin.com/in/matheusallvz"]
+    }
+    </script>
+
     <!-- Favicon (Circular Minimalist Monogram M) -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260913_v2">
     <link rel="alternate icon" href="favicon.ico?v=20260913_v2">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preload" as="image" href="img/bruegel-babel.webp" type="image/webp" fetchpriority="high">
     
     <!-- Google Fonts: Syne, Instrument Serif, JetBrains Mono & Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css?v=20261117_v1">
+    <link rel="stylesheet" href="css/style.css?v=20261203_v1">
 </head>
 <body class="editorial-body" data-audio="off">
 
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
     <!-- Initial Loading (Exact 1:1 Daniel Spatzek Portfolio IV Architecture) -->
-    <div class="initloading-container" id="sitePreloader">
+    <div class="initloading-container" id="sitePreloader" aria-hidden="true">
         <div class="initloading-box">
             <div class="initloading-lines-container" id="initloadingLines">
                 <div class="initloading-line"></div>
@@ -86,7 +119,7 @@
     </div>
 
     <!-- Custom Magnetic Cursor with Physics -->
-    <div class="custom-cursor" id="customCursor">
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
         <div class="cursor-dot"></div>
         <div class="cursor-circle"></div>
         <div class="cursor-label" id="cursorLabel">EXPLORE</div>
@@ -101,7 +134,7 @@
     </div>
 
     <!-- Floating Project Hover Reveal Element (for list items) -->
-    <div class="project-hover-preview" id="hoverPreview">
+    <div class="project-hover-preview" id="hoverPreview" aria-hidden="true">
         <div class="preview-inner">
             <div class="preview-header">
                 <span class="preview-tag" id="previewCategory">MICROSERVICES</span>
@@ -157,14 +190,14 @@
                 <a href="#lab" class="nav-link magnetic-item" data-i18n-html="hud.navLab"><span class="num">05.</span>LAB</a>
                 <a href="#contact" class="nav-link magnetic-item nav-link--cta" data-i18n-html="hud.navContact"><span class="num">06.</span>CONTACT</a>
             </nav>
-            <button class="hud-mobile-btn" id="mobileMenuBtn" aria-label="Abrir Menu" data-i18n-attr="aria-label:hud.mobileMenuAria">
+            <button class="hud-mobile-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Abrir Menu" data-i18n-attr="aria-label:hud.mobileMenuAria">
                 <span class="mobile-btn-text">MENU&nbsp;[&nbsp;≡&nbsp;]</span>
             </button>
         </div>
     </header>
 
     <!-- Mobile Editorial Nav Drawer Overlay -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="drawer-header">
             <div class="drawer-brand">
                 <span class="drawer-code">MAC//04.0</span>
@@ -201,12 +234,15 @@
 
     <!-- Classical Masterpiece Artwork Background (Fixed Global Atmosphere behind Hero and TV) -->
     <div class="hero-art-backdrop" id="heroArtBackdrop">
-        <img src="img/bruegel-babel.jpg" alt="Pieter Bruegel - The Tower of Babel" class="hero-bg-painting" id="heroBgPainting">
+        <picture>
+            <source srcset="img/bruegel-babel.webp" type="image/webp">
+            <img src="img/bruegel-babel.jpg" alt="Pieter Bruegel - The Tower of Babel" class="hero-bg-painting" id="heroBgPainting" width="1920" height="1405" fetchpriority="high">
+        </picture>
         <div class="art-gradient-overlay"></div>
     </div>
 
     <!-- Main Content Flow -->
-    <main class="editorial-main">
+    <main class="editorial-main" id="main" tabindex="-1">
 
         <!-- ============================================================
              SECTION 00: HERO / LAUNCHPAD (SUBLIME ARTWORK & KINETIC PARALLAX)
@@ -254,8 +290,8 @@
                         </div>
 
                         <!-- Monumental Display Title with Editorial Stagger -->
-                        <div class="hero-monumental-title" id="heroTitle">
-                            <div class="title-row title-row--1">
+                        <h1 class="hero-monumental-title" id="heroTitle" aria-label="Matheus Alves">
+                            <div class="title-row title-row--1" aria-hidden="true">
                                 <span class="char-block" data-char="M">M</span>
                                 <span class="char-block" data-char="A">A</span>
                                 <span class="char-block" data-char="T">T</span>
@@ -264,14 +300,14 @@
                                 <span class="char-block" data-char="U">U</span>
                                 <span class="char-block" data-char="S">S</span>
                             </div>
-                            <div class="title-row title-row--2">
+                            <div class="title-row title-row--2" aria-hidden="true">
                                 <span class="char-block" data-char="A">A</span>
                                 <span class="char-block" data-char="L">L</span>
                                 <span class="char-block" data-char="V">V</span>
                                 <span class="char-block" data-char="E">E</span>
                                 <span class="char-block" data-char="S">S</span>
                             </div>
-                        </div>
+                        </h1>
 
                         <!-- Hero Subtitle & Core Metrics Row -->
                         <div class="hero-meta-row" id="heroMetaRow">
@@ -349,13 +385,16 @@
                 <!-- The Street Stage: Scaled up by 6.8x during scroll zoom -->
                 <div class="street-stage" id="streetStage">
                     <!-- Realistic Street Scene with Vintage TV on Asphalt Pavement -->
-                    <img src="img/tv-on-street.png" alt="Vintage TV on Street Pavement" class="street-bg-img" id="streetBgImg">
+                    <picture>
+                        <source srcset="img/tv-on-street.webp" type="image/webp">
+                        <img src="img/tv-on-street.png" alt="" class="street-bg-img" id="streetBgImg" width="1920" height="2386">
+                    </picture>
 
                     <!-- The TV Screen Portal: Exact Coordinates on 1920x2386 Image (X=50%, Y=68.73%, 309x236px) -->
                     <div class="tv-screen-portal" id="tvScreenPortal">
                         <div class="tv-live-screen" id="tvLiveScreen">
                             <!-- Authentic Curved Glass Reflection Overlay -->
-                            <img src="img/tv-display-glass.png" alt="CRT Curved Glass Bezel" class="tv-glass-overlay" id="tvGlassOverlay">
+                            <img src="img/tv-display-glass.png" alt="" class="tv-glass-overlay" id="tvGlassOverlay">
                             <div class="tv-scanlines"></div>
                             <div class="tv-static-flicker"></div>
                             
@@ -387,7 +426,7 @@
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch2.recTv">LIVE BENCHMARK</span></span>
                                     </div>
                                     <a href="https://dataclean.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--dataclean" aria-label="Conferir DataClean ao vivo">
-                                        <img class="tv-clip-image" src="img/dataclean-preview.svg" alt="DataClean Suite Interface" />
+                                        <img class="tv-clip-image" loading="lazy" decoding="async" src="img/dataclean-preview.svg" alt="DataClean Suite Interface" />
                                         <div class="tv-clip-overlay">
                                             <span class="tv-clip-badge dc-badge">DEMO AO VIVO</span>
                                             <span class="tv-clip-action">dataclean.matheus-alves.dev ↗</span>
@@ -406,7 +445,7 @@
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch3.recTv">AUTOMATION</span></span>
                                     </div>
                                     <a href="https://lnkd.in/p/d5euu87a" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--meppo" aria-label="Conferir artigo do Meppo no LinkedIn">
-                                        <img class="tv-clip-image" src="img/meppo-preview.svg" alt="Meppo Focus Engine Architecture" />
+                                        <img class="tv-clip-image" loading="lazy" decoding="async" src="img/meppo-preview.svg" alt="Meppo Focus Engine Architecture" />
                                         <div class="tv-clip-overlay">
                                             <span class="tv-clip-badge meppo-badge">ARTIGO // LINKEDIN</span>
                                             <span class="tv-clip-action">lnkd.in/p/d5euu87a ↗</span>
@@ -425,7 +464,7 @@
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch4.recTv">DIAGNÓSTICOS</span></span>
                                     </div>
                                     <a href="https://lnkd.in/p/dZ4gCJhJ" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--actuar" aria-label="Ver post de promoção no LinkedIn">
-                                        <img class="tv-clip-image" src="img/actuar-preview.svg" alt="Actuar Core & RCA Framework" />
+                                        <img class="tv-clip-image" loading="lazy" decoding="async" src="img/actuar-preview.svg" alt="Actuar Core & RCA Framework" />
                                         <div class="tv-clip-overlay">
                                             <span class="tv-clip-badge actuar-badge">PROMOÇÃO N2 // LINKEDIN</span>
                                             <span class="tv-clip-action">lnkd.in/p/dZ4gCJhJ ↗</span>
@@ -444,7 +483,7 @@
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch5.recTv">SPEC &amp; DEMO</span></span>
                                     </div>
                                     <a href="https://pages-identity.matheus-alves.dev/" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--identity" aria-label="Conferir Identity Service ao vivo">
-                                        <img class="tv-clip-image" src="img/identity-preview.svg" alt="Identity Service Multi-Tenant Architecture" />
+                                        <img class="tv-clip-image" loading="lazy" decoding="async" src="img/identity-preview.svg" alt="Identity Service Multi-Tenant Architecture" />
                                         <div class="tv-clip-overlay">
                                             <span class="tv-clip-badge identity-badge">SPEC &amp; DEMO // .NET 10</span>
                                             <span class="tv-clip-action">pages-identity.matheus-alves.dev ↗</span>
@@ -463,7 +502,7 @@
                                         <span class="tv-rec-badge"><span class="rec-dot"></span><span data-i18n="works.ch6.recTv">DEMO AO VIVO</span></span>
                                     </div>
                                     <a href="https://keep.matheus-alves.dev" target="_blank" rel="noopener noreferrer" class="tv-project-clip tv-project-clip--vault" aria-label="Conferir Cofre AES ao vivo">
-                                        <img class="tv-clip-image" src="img/vault-preview.svg" alt="Cofre AES Secrets Vault" />
+                                        <img class="tv-clip-image" loading="lazy" decoding="async" src="img/vault-preview.svg" alt="Cofre AES Secrets Vault" />
                                         <div class="tv-clip-overlay">
                                             <span class="tv-clip-badge vault-badge">DEMO AO VIVO // VAULT</span>
                                             <span class="tv-clip-action">keep.matheus-alves.dev ↗</span>
@@ -508,12 +547,13 @@
                         <div class="lateral-broadcast-indicator">
                             <span class="broadcast-dot"></span>
                             <span class="broadcast-text" data-i18n="works.broadcast">CLICK PROJECT TO TUNE VINTAGE CRT TV</span>
+                            <kbd class="broadcast-keys" data-i18n="works.keysHint">OR PRESS 1–6</kbd>
                         </div>
                     </div>
 
                     <div class="lateral-list" id="lateralList">
                         <!-- Project 01: Dela (Saúde Delas) -->
-                        <article class="lateral-item active" data-channel="01" data-work="dela">
+                        <article class="lateral-item active" data-channel="01" tabindex="0" aria-controls="tvScreenPortal" aria-current="true" data-work="dela">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-01</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch1.badgeLateral">REACT 19 / FASTIFY // FEMTECH</span>
@@ -526,7 +566,7 @@
                         </article>
 
                         <!-- Project 02: DataClean Suite -->
-                        <article class="lateral-item" data-channel="02" data-work="dataclean">
+                        <article class="lateral-item" data-channel="02" tabindex="0" aria-controls="tvScreenPortal" data-work="dataclean">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-02</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch2.badgeLateral">C# .NET 9 // 99.4% GAIN</span>
@@ -539,7 +579,7 @@
                         </article>
 
                         <!-- Project 03: Meppo Focus Engine -->
-                        <article class="lateral-item" data-channel="03" data-work="meppo">
+                        <article class="lateral-item" data-channel="03" tabindex="0" aria-controls="tvScreenPortal" data-work="meppo">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-03</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch3.badgeLateral">C# / JS AUTOMATION</span>
@@ -552,7 +592,7 @@
                         </article>
 
                         <!-- Project 04: Actuar Core & RCA Framework -->
-                        <article class="lateral-item" data-channel="04" data-work="actuar">
+                        <article class="lateral-item" data-channel="04" tabindex="0" aria-controls="tvScreenPortal" data-work="actuar">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-04</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch4.badgeLateral">RABBITMQ / POSTGRES</span>
@@ -565,7 +605,7 @@
                         </article>
 
                         <!-- Project 05: Identity Service -->
-                        <article class="lateral-item" data-channel="05" data-work="identity">
+                        <article class="lateral-item" data-channel="05" tabindex="0" aria-controls="tvScreenPortal" data-work="identity">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-05</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch5.badgeLateral">C# .NET 10 // MULTI-TENANT</span>
@@ -578,7 +618,7 @@
                         </article>
 
                         <!-- Project 06: Cofre AES — Secrets Vault -->
-                        <article class="lateral-item" data-channel="06" data-work="vault">
+                        <article class="lateral-item" data-channel="06" tabindex="0" aria-controls="tvScreenPortal" data-work="vault">
                             <div class="lateral-item__header">
                                 <span class="lateral-item__ch">CH-06</span>
                                 <span class="lateral-item__badge" data-i18n="works.ch6.badgeLateral">FASTAPI // AES-256-GCM</span>
@@ -941,6 +981,8 @@
 
                 <p class="outro-sub" data-i18n="outro.sub">Disponível para desafios de alta complexidade técnica, engenharia de backend C# (.NET 8) e sistemas distribuídos.</p>
 
+                <!-- TODO: (conteúdo) recrutadores costumam procurar um CV em PDF aqui. Se quiser, adicione o arquivo (ex.: /cv-matheus-alves.pdf)
+                     e um quinto .contact-card apontando para ele; não foi criado porque o conteúdo do currículo depende de você. -->
                 <div class="outro-actions-grid">
                     <a href="https://wa.me/5562993123343" target="_blank" rel="noopener noreferrer" class="contact-card magnetic-item">
                         <span class="c-label" data-i18n="outro.whatsapp">WHATSAPP DIRECT</span>
@@ -962,7 +1004,7 @@
 
                     <button class="contact-card contact-card--copy magnetic-item" id="copyEmailBtn" data-email="workingaccount.matheus@gmail.com" type="button" aria-label="Copiar email para a área de transferência">
                         <span class="c-label" data-i18n="outro.email">EMAIL</span>
-                        <span class="c-val">workingaccount.matheus@gmail.com</span>
+                        <!--email_off--><span class="c-val">workingaccount.matheus@gmail.com</span><!--/email_off-->
                         <span class="c-copy-action">
                             <svg class="c-copy-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -992,8 +1034,8 @@
                 <div class="footer-segment footer-segment--dark">
                     <span class="f-title" data-i18n="footer.follow">Follow Architecture:</span>
                     <div class="f-links">
-                        <a href="https://github.com/Matheus-Allvz" target="_blank">GitHub</a>
-                        <a href="https://linkedin.com/in/matheusallvz" target="_blank">LinkedIn</a>
+                        <a href="https://github.com/Matheus-Allvz" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://linkedin.com/in/matheusallvz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     </div>
                 </div>
 
@@ -1013,16 +1055,16 @@
     </main>
 
     <!-- Toast Notification for Email Copy -->
-    <div class="editorial-toast" id="toast">
+    <div class="editorial-toast" id="toast" role="status" aria-live="polite">
         <span class="toast-icon">✓</span>
         <span class="toast-msg" data-i18n="toast.emailCopied">Email copiado para a área de transferência!</span>
     </div>
 
     <!-- Smooth Scroll & GSAP Engine -->
-    <script src="js/lenis.min.js?v=20260930_v1"></script>
-    <script src="js/gsap.min.js?v=20260930_v1"></script>
-    <script src="js/ScrollTrigger.min.js?v=20260930_v1"></script>
-    <script src="js/i18n.js?v=20261117_v1"></script>
-    <script src="js/main.js?v=20261117_v1"></script>
+    <script src="js/lenis.min.js?v=1.3.30"></script>
+    <script src="js/gsap.min.js?v=3.15.1"></script>
+    <script src="js/ScrollTrigger.min.js?v=3.15.1"></script>
+    <script src="js/i18n.js?v=20261203_v1"></script>
+    <script src="js/main.js?v=20261203_v1"></script>
 </body>
 </html>

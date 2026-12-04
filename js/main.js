@@ -65,6 +65,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 200 + (lines.length * 14) + 450);
     };
 
+    // Reduced motion, a repeat visit in the same tab session or no preloader at all:
+    // skip the 4.7s intro so the content is reachable right away.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let introSeen = false;
+    try { introSeen = sessionStorage.getItem('mac:intro') === '1'; sessionStorage.setItem('mac:intro', '1'); } catch (e) {}
+
+    if (preloader && (prefersReducedMotion || introSeen)) {
+        preloader.dataset.dismissed = 'true';
+        preloader.style.display = 'none';
+    } else if (preloader) {
+        // Click or Escape skips the intro
+        preloader.addEventListener('click', dismissPreloader);
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismissPreloader(); });
+    }
+
     // Sequential timing calibrated for exact pacing & impact (Total ~4.5s)
     setTimeout(() => showWord(0), 120);
     setTimeout(() => showWord(1), 650);
@@ -111,23 +126,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileNavDrawer = document.getElementById('mobileNavDrawer');
     const drawerLinks = document.querySelectorAll('.drawer-link');
 
+    // Closed drawer is only transparent: inert keeps its links out of the tab order
+    if (mobileNavDrawer) mobileNavDrawer.inert = true;
+
     if (mobileMenuBtn && mobileNavDrawer) {
         mobileMenuBtn.addEventListener('click', () => {
             mobileNavDrawer.classList.add('open');
+            mobileNavDrawer.inert = false;
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
+            if (drawerCloseBtn) drawerCloseBtn.focus();
         });
     }
 
     const closeDrawer = () => {
-        if (mobileNavDrawer) {
+        if (mobileNavDrawer && mobileNavDrawer.classList.contains('open')) {
             mobileNavDrawer.classList.remove('open');
+            mobileNavDrawer.inert = true;
             document.body.style.overflow = '';
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.focus();
+            }
         }
     };
 
     if (drawerCloseBtn) {
         drawerCloseBtn.addEventListener('click', closeDrawer);
     }
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
 
     drawerLinks.forEach(link => {
         link.addEventListener('click', closeDrawer);
@@ -214,6 +241,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 osc.stop(this.ctx.currentTime + 0.08);
             } catch (e) {}
         }
+
+        // Stamp click: quick rising chirp (was called but never defined -> TypeError)
+        playGlitchChirp() {
+            [520, 780, 1040].forEach((f, i) => setTimeout(() => this.playClick(f, 0.035), i * 45));
+        }
     }
 
     const sound = new SoundEngine();
@@ -284,12 +316,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const kineticStampEl = document.getElementById('kineticStamp');
     if (kineticStampEl) {
-        kineticStampEl.addEventListener('click', () => {
+        const spinStamp = () => {
             sound.playGlitchChirp();
             kineticStampEl.style.animationDuration = '3s';
             setTimeout(() => {
                 kineticStampEl.style.animationDuration = '20s';
             }, 3000);
+        };
+        kineticStampEl.addEventListener('click', spinStamp);
+        kineticStampEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spinStamp(); }
         });
     }
 
@@ -305,8 +341,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lateralItems.length > 0) {
         const tuneChannel = (item) => {
             userHasManuallyTuned = true;
-            lateralItems.forEach(w => w.classList.remove('active'));
+            lateralItems.forEach(w => { w.classList.remove('active'); w.removeAttribute('aria-current'); });
             item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
 
             const chId = item.dataset.channel;
 
@@ -328,9 +365,27 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
+        // click covers touch too; the old touchstart fired twice per tap and
+        // tuned channels while the user was only swiping the list on mobile
         lateralItems.forEach(item => {
             item.addEventListener('click', () => tuneChannel(item));
-            item.addEventListener('touchstart', () => tuneChannel(item), { passive: true });
+            item.addEventListener('keydown', (e) => {
+                if (e.target === item && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    tuneChannel(item);
+                }
+            });
+        });
+
+        // Keys 1-6 work as the TV remote while the works section is on screen
+        const worksSection = document.getElementById('works');
+        window.addEventListener('keydown', (e) => {
+            if (e.metaKey || e.ctrlKey || e.altKey || !worksSection) return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            const item = document.querySelector(`.lateral-item[data-channel="0${e.key}"]`);
+            if (!item) return;
+            const r = worksSection.getBoundingClientRect();
+            if (r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5) tuneChannel(item);
         });
     }
 
@@ -342,10 +397,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const cdWrapper = document.querySelector('.cd-gallery-wrapper');
     if (cdWrapper) {
         cdWrapper.addEventListener('wheel', (e) => {
-            if (e.deltaY !== 0) {
-                e.preventDefault();
-                cdWrapper.scrollLeft += e.deltaY;
-            }
+            // Vertical wheel scrolls the gallery sideways only while it still has room;
+            // at either end the page scrolls again instead of getting stuck.
+            if (e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            const max = cdWrapper.scrollWidth - cdWrapper.clientWidth;
+            const atEnd = e.deltaY > 0 ? cdWrapper.scrollLeft >= max - 1 : cdWrapper.scrollLeft <= 0;
+            if (atEnd) return;
+            e.preventDefault();
+            e.stopPropagation(); // keep Lenis (window listener) from also scrolling the page
+            cdWrapper.scrollLeft += e.deltaY;
         }, { passive: false });
     }
 

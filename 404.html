@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH-404 // Sem sinal — Matheus Alves</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#08090c">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260913_v2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #08090c;
+            --text: #f5f5f7;
+            --muted: #8a90a0;
+            --vermilion: #e6392a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            overflow: hidden;
+        }
+        /* The same set the site footer uses, laid out as a broadcast test card */
+        .bars {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            opacity: 0.24;
+            z-index: 0;
+        }
+        .bars span { transform-origin: top; animation: tune 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .bars span:nth-child(1) { background: #f5f5f7; }
+        .bars span:nth-child(2) { background: #d4af37; animation-delay: 40ms; }
+        .bars span:nth-child(3) { background: #22c55e; animation-delay: 80ms; }
+        .bars span:nth-child(4) { background: #d80093; animation-delay: 120ms; }
+        .bars span:nth-child(5) { background: #ff5500; animation-delay: 160ms; }
+        .bars span:nth-child(6) { background: #e6392a; animation-delay: 200ms; }
+        .bars span:nth-child(7) { background: #7952d4; animation-delay: 240ms; }
+        @keyframes tune { from { transform: scaleY(0); } }
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        main {
+            position: relative;
+            z-index: 2;
+            width: min(640px, 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(8, 9, 12, 0.92);
+            padding: clamp(24px, 6vw, 48px);
+        }
+        .ch {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+        }
+        .ch strong { color: var(--vermilion); }
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(4.5rem, 20vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin: 28px 0 20px;
+        }
+        p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 46ch;
+        }
+        a {
+            display: inline-block;
+            margin-top: 28px;
+            background: var(--vermilion);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 12px 18px;
+        }
+        a:hover { background: #fff; color: #000; }
+        a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            .bars span { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <main>
+        <div class="ch"><strong>CH-404</strong><span data-en="NO SIGNAL">SEM SINAL</span></div>
+        <h1>404</h1>
+        <p data-en="Nothing is broadcasting at this address. The link may be outdated or mistyped.">Nada está sendo transmitido neste endereço. O link pode estar desatualizado ou ter sido digitado errado.</p>
+        <a href="/" data-en="Back to the main channel">Voltar ao canal principal</a>
+    </main>
+    <script>
+        // Same rule as the main site: saved choice first, then the browser language
+        try {
+            var saved = localStorage.getItem('portfolio_lang');
+            var langs = navigator.languages || [navigator.language || ''];
+            var isPt = saved ? saved === 'pt' : langs.some(function (l) { return (l || '').toLowerCase().indexOf('pt') === 0; });
+            if (!isPt) {
+                document.documentElement.lang = 'en';
+                document.title = 'CH-404 // No signal — Matheus Alves';
+                document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.dataset.en; });
+            }
+        } catch (e) {}
+    </script>
+</body>
+</html>

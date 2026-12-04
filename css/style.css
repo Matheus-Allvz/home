@@ -3560,3 +3560,124 @@ body.cursor-hovering .cursor-label {
     border-color: rgba(16, 185, 129, 0.5);
     background: rgba(16, 185, 129, 0.1);
 }
+
+
+/* ==========================================================================
+   2026-12 // ACCESSIBILITY, MOBILE & MOTION PASS
+   ========================================================================== */
+
+/* No JS: the preloader would never be dismissed, so it never shows */
+.no-js .initloading-container {
+    display: none;
+}
+
+/* Keyboard focus in the brand vermilion, only for keyboard users */
+:focus-visible {
+    outline: 2px solid var(--accent-vermilion);
+    outline-offset: 3px;
+}
+.lateral-item:focus-visible {
+    outline-offset: -2px;
+    border-color: var(--accent-vermilion);
+}
+#main:focus {
+    outline: none;
+}
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100000;
+    padding: 8px 14px;
+    background: var(--accent-vermilion);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-150%);
+}
+.skip-link:focus {
+    transform: none;
+}
+
+/* Metric footers are content, not texture: --text-dim was 2.6:1 on the card */
+.metric-footer-tag {
+    color: var(--text-muted);
+}
+
+/* Tablet: the 5th footer segment left an empty black cell in the 3-column grid */
+@media (max-width: 1200px) {
+    .footer-segment--top {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-segment--top {
+        grid-column: auto;
+    }
+    /* The absolute manifesto line sat on top of the badges and the title */
+    .hero-top-manifesto {
+        display: none;
+    }
+}
+
+/* Phones: HUD overflowed and pushed the MENU button off screen.
+   The language toggle stays reachable inside the drawer. */
+@media (max-width: 600px) {
+    .hud-lang-toggle {
+        display: none;
+    }
+    .editorial-hud .hud-right {
+        gap: 0.5rem;
+    }
+}
+@media (max-width: 420px) {
+    .hud-audio-btn [data-i18n="hud.audioLabel"] {
+        display: none;
+    }
+}
+
+/* Reduced motion: keep scroll-linked scenes (driven by the reader),
+   stop everything that loops or flashes on its own */
+@media (prefers-reduced-motion: reduce) {
+    .initloading-container {
+        display: none !important;
+    }
+    .kinetic-stamp,
+    .ticker-track,
+    .status-pulse,
+    .rec-dot,
+    .crt-rec-dot,
+    .broadcast-dot,
+    .hint-arrow,
+    .tv-static-flicker,
+    .glitching,
+    .glitching * {
+        animation: none !important;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* TV remote hint: keys 1-6 tune the CRT, only shown where there is a keyboard pointer */
+.broadcast-keys {
+    display: none;
+    font: inherit;
+    color: var(--text-muted);
+    border: 1px solid var(--border-line-heavy);
+    padding: 0 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .lateral-broadcast-indicator {
+        flex-wrap: wrap;
+    }
+    .broadcast-keys {
+        display: inline;
+        white-space: nowrap;
+    }
+}
